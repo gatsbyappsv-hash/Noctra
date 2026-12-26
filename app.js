@@ -11,9 +11,9 @@
     versionCode: 1,
     releaseDate: 'Diciembre 2026',
     releaseDateEn: 'December 2026',
-    apkSize: '~25 MB',
+    apkSize: '8.1 MB',
     androidMin: 'Android 8.0+',
-    apkDownloadUrl: '#',
+    apkDownloadUrl: './downloads/noctra-beta.apk',
     heroVideoPath: './assets/trailer.mp4',
     trailerLocalPath: './assets/trailer.mp4',
     youtubeTrailerId: '',
@@ -284,7 +284,9 @@
 
     const apkBtn = document.getElementById('apk-download-btn');
     if (apkBtn) {
-      apkBtn.href = CONFIG.apkDownloadUrl || '#';
+      apkBtn.href = CONFIG.apkDownloadUrl || './downloads/noctra-beta.apk';
+      apkBtn.setAttribute('download', 'noctra-beta.apk');
+      apkBtn.removeAttribute('target');
     }
 
     const heroMeta = document.getElementById('hero-meta');

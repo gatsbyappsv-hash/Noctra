@@ -7,11 +7,11 @@ window.NOCTRA_CONFIG = {
   versionCode: 1,
   releaseDate: "Diciembre 2026",
   releaseDateEn: "December 2026",
-  apkSize: "~25 MB",
+  apkSize: "8.1 MB",
   androidMin: "Android 8.0+",
 
-  // Enlace directo al APK (ej. GitHub Releases)
-  apkDownloadUrl: "https://github.com/TU_USUARIO/noctra-web/releases/latest/download/noctra-beta.apk",
+  // Enlace directo al APK compilado dentro del sitio
+  apkDownloadUrl: "./downloads/noctra-beta.apk",
 
   // Animación vertical 9:16 protagonista del Hero (ruta relativa exacta para GitHub Pages)
   heroVideoPath: "./assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4",
