@@ -24,33 +24,31 @@ window.NOCTRA_CONFIG = {
   web3formsAccessKey: "",
   contactEmail: "contacto@noctragame.com",
 
-  // Capturas de pantalla opcionales dentro de assets/
-  // Cuando agregues screen-1.png, screen-2.png o screen-3.png en assets/,
-  // coloca su ruta aquí (ej. "./assets/screen-1.png") para mostrarlas automáticamente.
+  // Capturas reales del juego dentro de assets/
   screenshots: [
     {
       id: "combat",
-      src: "",
-      titleEs: "Combate Nocturno",
-      titleEn: "Night Combat",
-      subtitleEs: "Protege la fogata de oleadas en la oscuridad",
-      subtitleEn: "Defend the campfire from waves in the dark"
+      src: "./assets/screen-1.jpg",
+      titleEs: "DEFIENDE LA HOGUERA",
+      titleEn: "DEFEND THE CAMPFIRE",
+      subtitleEs: "Aguanta oleadas infinitas y protege la luz en la oscuridad",
+      subtitleEn: "Survive endless waves and protect the light in the dark"
     },
     {
       id: "cards",
-      src: "",
-      titleEs: "Cartas de Habilidades",
-      titleEn: "Skill Cards",
-      subtitleEs: "Elige mejoras pixel art al subir de nivel",
-      subtitleEn: "Pick pixel-art upgrades as you level up"
+      src: "./assets/screen-2.jpg",
+      titleEs: "CARTAS DE HABILIDADES",
+      titleEn: "SKILL CARDS",
+      subtitleEs: "Elige mejoras pixel art y armas al subir de nivel",
+      subtitleEn: "Pick pixel-art upgrades and weapons as you level up"
     },
     {
       id: "boss",
-      src: "",
-      titleEs: "Jefe Final",
-      titleEn: "Final Boss",
-      subtitleEs: "Enfrenta al Jefe Ácido y logra el rescate",
-      subtitleEn: "Face the Acid Boss and complete the rescue"
+      src: "./assets/screen-3.jpg",
+      titleEs: "COMBOS Y CAOS NOCTURNO",
+      titleEn: "COMBOS & NIGHT CHAOS",
+      subtitleEs: "Desata habilidades, combos masivos y sobrevive a la horda",
+      subtitleEn: "Unleash skills, massive combos, and survive the horde"
     }
   ],
 

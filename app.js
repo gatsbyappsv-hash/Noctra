@@ -27,8 +27,8 @@
 
   const I18N = {
     es: {
-      pageTitleHome: 'NOCTRA — Beta Oficial Android',
-      pageTitlePrivacy: 'Política de Privacidad — NOCTRA',
+      pageTitleHome: 'NOCTRA Beta Oficial Android',
+      pageTitlePrivacy: 'NOCTRA Política de Privacidad',
       downloadCta: 'DESCARGAR APK (ANDROID)',
       feedbackCta: 'Enviar Feedback',
       howToInstallCta: 'Cómo instalar',
@@ -113,8 +113,8 @@
       privContactEmailLabel: 'Correo electrónico:'
     },
     en: {
-      pageTitleHome: 'NOCTRA — Official Android Beta',
-      pageTitlePrivacy: 'Privacy Policy — NOCTRA',
+      pageTitleHome: 'NOCTRA Official Android Beta',
+      pageTitlePrivacy: 'NOCTRA Privacy Policy',
       downloadCta: 'DOWNLOAD APK (ANDROID)',
       feedbackCta: 'Send Feedback',
       howToInstallCta: 'How to install',
@@ -495,29 +495,34 @@
     return [
       {
         id: 'combat',
-        src: './assets/screen-1.png',
-        titleEs: 'Combate Nocturno',
-        titleEn: 'Night Combat',
-        subtitleEs: 'Protege la fogata de oleadas en la oscuridad',
-        subtitleEn: 'Defend the campfire from waves in the dark'
+        src: './assets/screen-1.jpg',
+        titleEs: 'DEFIENDE LA HOGUERA',
+        titleEn: 'DEFEND THE CAMPFIRE',
+        subtitleEs: 'Aguanta oleadas infinitas y protege la luz en la oscuridad',
+        subtitleEn: 'Survive endless waves and protect the light in the dark'
       },
       {
         id: 'cards',
-        src: './assets/screen-2.png',
-        titleEs: 'Cartas de Habilidades',
-        titleEn: 'Skill Cards',
-        subtitleEs: 'Elige mejoras pixel art al subir de nivel',
-        subtitleEn: 'Pick pixel-art upgrades as you level up'
+        src: './assets/screen-2.jpg',
+        titleEs: 'CARTAS DE HABILIDADES',
+        titleEn: 'SKILL CARDS',
+        subtitleEs: 'Elige mejoras pixel art y armas al subir de nivel',
+        subtitleEn: 'Pick pixel-art upgrades and weapons as you level up'
       },
       {
         id: 'boss',
-        src: './assets/screen-3.png',
-        titleEs: 'Jefe Final',
-        titleEn: 'Final Boss',
-        subtitleEs: 'Enfrenta al Jefe Ácido y logra el rescate',
-        subtitleEn: 'Face the Acid Boss and complete the rescue'
+        src: './assets/screen-3.jpg',
+        titleEs: 'COMBOS Y CAOS NOCTURNO',
+        titleEn: 'COMBOS & NIGHT CHAOS',
+        subtitleEs: 'Desata habilidades, combos masivos y sobrevive a la horda',
+        subtitleEn: 'Unleash skills, massive combos, and survive the horde'
       }
     ];
+  }
+
+  function renderScreenshotFallback(media, item) {
+    const svgMarkup = SCREENSHOT_SVGS[item.id] || SCREENSHOT_SVGS.combat;
+    media.innerHTML = `<div class="shot-placeholder">${svgMarkup}</div>`;
   }
 
   function initScreenshotsGallery() {
@@ -535,17 +540,36 @@
       const media = document.createElement('div');
       media.className = 'shot-card__media';
 
-      const svgMarkup = SCREENSHOT_SVGS[item.id] || SCREENSHOT_SVGS.combat;
-      media.innerHTML = `
-        <div class="shot-placeholder">
-          <div class="shot-placeholder__hud">
-            <span>NOCTRA</span>
-            <span>0${idx + 1}/0${items.length}</span>
-          </div>
-          ${svgMarkup}
-          <span class="shot-placeholder__tag" data-shot-tag>${t('shotPreviewTag')}</span>
-        </div>
-      `;
+      const src = (item.src || '').trim();
+      if (src) {
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'shot-card__trigger';
+        trigger.setAttribute('aria-label', currentLang === 'en' ? item.titleEn : item.titleEs);
+
+        const img = document.createElement('img');
+        img.className = 'shot-card__img';
+        img.src = encodeURI(src);
+        img.alt = currentLang === 'en' ? item.titleEn : item.titleEs;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+
+        img.addEventListener('error', () => {
+          renderScreenshotFallback(media, item);
+        });
+
+        trigger.addEventListener('click', () => {
+          openLightbox(
+            encodeURI(src),
+            currentLang === 'en' ? item.titleEn : item.titleEs
+          );
+        });
+
+        trigger.appendChild(img);
+        media.appendChild(trigger);
+      } else {
+        renderScreenshotFallback(media, item);
+      }
 
       const caption = document.createElement('div');
       caption.className = 'shot-card__caption';
@@ -557,31 +581,6 @@
       card.appendChild(media);
       card.appendChild(caption);
       track.appendChild(card);
-
-      // Comprobar sin generar ruido en consola si la captura real existe (HEAD opcional solo en HTTP/HTTPS)
-      if (item.src && window.location.protocol !== 'file:') {
-        // Sondeo limpio con fetch HEAD solo si el servidor responde 200 OK
-        fetch(encodeURI(item.src), { method: 'HEAD' })
-          .then((res) => {
-            if (!res.ok) return;
-            const img = document.createElement('img');
-            img.className = 'shot-card__img';
-            img.src = encodeURI(item.src);
-            img.alt = currentLang === 'en' ? item.titleEn : item.titleEs;
-            img.loading = 'lazy';
-            img.addEventListener('click', () => {
-              openLightbox(
-                encodeURI(item.src),
-                currentLang === 'en' ? item.titleEn : item.titleEs
-              );
-            });
-            media.innerHTML = '';
-            media.appendChild(img);
-          })
-          .catch(() => {
-            // Mantiene el placeholder pixel art 16-bit
-          });
-      }
     });
 
     updateGalleryText();
@@ -596,16 +595,16 @@
 
       const titleEl = card.querySelector('[data-shot-title]');
       const subEl = card.querySelector('[data-shot-sub]');
-      const tagEl = card.querySelector('[data-shot-tag]');
       const imgEl = card.querySelector('.shot-card__img');
+      const triggerEl = card.querySelector('.shot-card__trigger');
 
       const title = currentLang === 'en' ? item.titleEn : item.titleEs;
       const sub = currentLang === 'en' ? item.subtitleEn : item.subtitleEs;
 
       if (titleEl) titleEl.textContent = title;
       if (subEl) subEl.textContent = sub;
-      if (tagEl) tagEl.textContent = t('shotPreviewTag');
       if (imgEl) imgEl.alt = title;
+      if (triggerEl) triggerEl.setAttribute('aria-label', title);
     });
   }
 
@@ -768,7 +767,7 @@
       const mailLink = document.createElement('a');
       mailLink.className = 'btn btn--cyan btn--sm';
       mailLink.textContent = t('mailtoBtn');
-      const subject = encodeURIComponent(`NOCTRA Feedback — ${CONFIG.version || 'Beta 0.1'}`);
+      const subject = encodeURIComponent(`NOCTRA Feedback (${CONFIG.version || 'Beta 0.1'})`);
       const body = encodeURIComponent(reportText);
       mailLink.href = `mailto:${CONFIG.contactEmail || 'contacto@noctragame.com'}?subject=${subject}&body=${body}`;
 

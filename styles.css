@@ -716,10 +716,10 @@ a:hover {
 
 .gallery-track {
   display: flex;
-  gap: 14px;
+  gap: 16px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding-bottom: 10px;
+  padding: 4px 2px 12px;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -738,15 +738,26 @@ a:hover {
 }
 
 .shot-card {
-  flex: 0 0 74%;
-  max-width: 260px;
-  scroll-snap-align: start;
+  flex: 0 0 248px;
+  min-width: 240px;
+  max-width: 280px;
+  scroll-snap-align: center;
   display: flex;
   flex-direction: column;
-  background-color: var(--surface-2);
-  border: 3px solid var(--border-dim);
+  background-color: var(--surface-1);
+  border: 3px solid #2A395E;
   box-shadow: 5px 5px 0 0 var(--shadow-hard);
   overflow: hidden;
+  transition: border-color 0.08s steps(2), box-shadow 0.08s steps(2), transform 0.08s steps(2);
+}
+
+.shot-card:hover,
+.shot-card:focus-within {
+  border-color: var(--accent-gold);
+  box-shadow:
+    0 0 0 2px var(--accent-gold),
+    6px 6px 0 0 var(--shadow-hard);
+  transform: translateY(-2px);
 }
 
 .shot-card__media {
@@ -754,19 +765,37 @@ a:hover {
   width: 100%;
   aspect-ratio: 9 / 16;
   background-color: var(--bg-deep);
-  border-bottom: 3px solid var(--border-dim);
+  border-bottom: 3px solid #2A395E;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 0;
+  margin: 0;
+}
+
+.shot-card:hover .shot-card__media,
+.shot-card:focus-within .shot-card__media {
+  border-bottom-color: var(--accent-gold);
+}
+
+.shot-card__trigger {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--bg-deep);
+  cursor: zoom-in;
 }
 
 .shot-card__img {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
+  object-position: top center;
   image-rendering: pixelated;
-  cursor: zoom-in;
+  image-rendering: crisp-edges;
 }
 
 .shot-placeholder {
@@ -778,24 +807,6 @@ a:hover {
   justify-content: space-between;
   padding: 14px 12px;
   background-color: var(--bg-night);
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.025) 0 2px,
-      transparent 2px 6px
-    );
-}
-
-.shot-placeholder__hud {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-display);
-  font-size: 0.58rem;
-  color: var(--accent-cyan);
-  border-bottom: 2px solid var(--surface-3);
-  padding-bottom: 6px;
 }
 
 .shot-placeholder__svg {
@@ -805,30 +816,24 @@ a:hover {
   image-rendering: pixelated;
 }
 
-.shot-placeholder__tag {
-  font-family: var(--font-display);
-  font-size: 0.62rem;
-  color: var(--accent-gold);
-  background-color: var(--surface-1);
-  border: 2px solid var(--border-bright);
-  padding: 4px 8px;
-}
-
 .shot-card__caption {
   padding: 10px 12px 12px;
+  background-color: var(--surface-2);
 }
 
 .shot-card__title {
   margin: 0 0 4px;
   font-family: var(--font-display);
-  font-size: 0.78rem;
-  color: var(--text-main);
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: var(--accent-gold);
+  text-transform: uppercase;
 }
 
 .shot-card__sub {
   margin: 0;
   font-size: 0.88rem;
-  color: var(--text-muted);
+  color: var(--text-main);
   line-height: 1.35;
 }
 
@@ -1170,10 +1175,10 @@ a:hover {
 }
 
 .lightbox__dialog {
-  max-width: 420px;
+  max-width: 460px;
   width: 100%;
   background-color: var(--surface-1);
-  border: 4px solid var(--accent-cyan);
+  border: 4px solid var(--accent-gold);
   box-shadow: 8px 8px 0 0 var(--shadow-hard);
   padding: 12px;
 }
@@ -1192,12 +1197,20 @@ a:hover {
   color: var(--accent-gold);
 }
 
+.lightbox__close-btn {
+  min-width: 38px;
+  padding: 7px 11px;
+  font-weight: 700;
+}
+
 .lightbox__img {
   width: 100%;
-  max-height: 75vh;
+  max-height: 82vh;
   object-fit: contain;
   background-color: var(--bg-deep);
-  border: 2px solid var(--border-dim);
+  border: 2px solid #2A395E;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
 /* ==========================================================================
@@ -1401,14 +1414,18 @@ a:hover {
 
   .gallery-track {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 300px));
+    justify-content: center;
+    gap: 18px;
     overflow-x: visible;
-    padding-bottom: 0;
+    padding: 4px 0 0;
   }
 
   .shot-card {
     flex: none;
-    max-width: none;
+    min-width: 0;
+    max-width: 300px;
+    width: 100%;
   }
 }
 
