@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0F1A" />
+  <meta name="description" content="Política de Privacidad oficial de NOCTRA (com.noctragame.app), desarrollado por NOCTRA Games." />
+  <title>Política de Privacidad — NOCTRA</title>
+
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230B0F1A'/%3E%3Crect x='7' y='2' width='2' height='2' fill='%23FFD36B'/%3E%3Crect x='6' y='4' width='4' height='3' fill='%23F0435A'/%3E%3Crect x='5' y='7' width='6' height='4' fill='%23F0435A'/%3E%3Crect x='7' y='6' width='2' height='4' fill='%23FFD36B'/%3E%3Crect x='4' y='11' width='8' height='2' fill='%239FE8FF'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="privacy">
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="pixel-ground-accent" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Barra superior compacta -->
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="brand" href="index.html" aria-label="NOCTRA">
+          <span class="brand__icon" id="brand-icon-slot" aria-hidden="true">
+            <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+              <rect x="7" y="1" width="2" height="2" fill="#FFD36B" />
+              <rect x="6" y="3" width="4" height="2" fill="#F0435A" />
+              <rect x="5" y="5" width="6" height="5" fill="#F0435A" />
+              <rect x="6" y="6" width="4" height="4" fill="#FFD36B" />
+              <rect x="7" y="8" width="2" height="2" fill="#FFF0B8" />
+              <rect x="3" y="11" width="10" height="2" fill="#9FE8FF" />
+              <rect x="5" y="13" width="6" height="1" fill="#455D96" />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__logo">NOCTRA</span>
+            <span class="pixel-badge pixel-badge--gold" data-config="version">BETA 0.1</span>
+          </span>
+        </a>
+
+        <div class="topbar__actions">
+          <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+            <button type="button" class="lang-toggle__btn is-active" data-lang-btn="es" aria-pressed="true">ES</button>
+            <span class="lang-toggle__sep" aria-hidden="true">|</span>
+            <button type="button" class="lang-toggle__btn" data-lang-btn="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="privacy-main">
+      <div class="container">
+        <div class="privacy-back-row">
+          <a class="btn btn--secondary btn--sm" href="index.html" data-i18n="backHome">← VOLVER AL INICIO</a>
+        </div>
+
+        <article class="pixel-panel privacy-doc">
+          <header class="privacy-doc__header">
+            <span class="pixel-badge" data-i18n="privacyBadge">GOOGLE PLAY • DOCUMENTO OFICIAL</span>
+            <h1 class="privacy-doc__title" data-i18n="privacyTitle">Política de Privacidad</h1>
+            <p class="privacy-doc__meta">
+              <span data-i18n="privacyAppLabel">Aplicación:</span> <strong>NOCTRA</strong> (<code>com.noctragame.app</code>) •
+              <span data-i18n="privacyDevLabel">Responsable:</span> <strong>NOCTRA Games</strong> •
+              <span data-i18n="privacyUpdatedLabel">Última actualización:</span> <strong id="privacy-updated-date">Diciembre 2026</strong>
+            </p>
+          </header>
+
+          <section class="privacy-section">
+            <h2 class="privacy-section__title" data-i18n="privSec1Title">1. Información general</h2>
+            <p data-i18n-html="privSec1Body">
+              Esta Política de Privacidad describe cómo <strong>NOCTRA Games</strong> maneja la información relacionada con el videojuego móvil <strong>NOCTRA</strong> (paquete <code>com.noctragame.app</code>) y su sitio web oficial de pruebas Beta.
+            </p>
+          </section>
+
+          <section class="privacy-section">
+            <h2 class="privacy-section__title" data-i18n="privSec2Title">2. Datos almacenados localmente</h2>
+            <p data-i18n-html="privSec2Body">
+              Todo tu progreso dentro del juego —como puntuaciones, desbloqueos, ajustes de sonido o idioma— se guarda <strong>únicamente de forma local en tu dispositivo</strong> mediante almacenamiento local (<code>localStorage</code>). Estos datos no se suben ni se venden a servidores externos.
+            </p>
+          </section>
+
+          <section class="privacy-section">
+            <h2 class="privacy-section__title" data-i18n="privSec3Title">3. Datos que NO recopilamos</h2>
+            <p data-i18n="privSec3Intro">
+              Durante la fase Beta, la aplicación NOCTRA funciona sin cuentas ni rastreo personal invasivo:
+            </p>
+            <ul class="privacy-list">
+              <li data-i18n="privSec3Item1">No requiere registro, inicio de sesión ni creación de cuentas.</li>
+              <li data-i18n="privSec3Item2">No recopila ubicación precisa ni aproximada (GPS).</li>
+              <li data-i18n="privSec3Item3">No accede a tus contactos, cámara, micrófono, fotos ni mensajes.</li>
+              <li data-i18n="privSec3Item4">No recopila información financiera ni datos personales sensibles.</li>
+            </ul>
+          </section>
+
+          <section class="privacy-section">
+            <h2 class="privacy-section__title" data-i18n="privSec4Title">4. Formulario de feedback web</h2>
+            <p data-i18n="privSec4Body">
+              El formulario de feedback disponible en este sitio web es completamente voluntario y no requiere registro. La información que decidas enviarnos (apodo opcional, modelo de celular, reporte de errores o sugerencias) se utiliza exclusivamente para corregir fallos, mejorar el rendimiento y balancear el juego.
+            </p>
+          </section>
+
+          <section class="privacy-section">
+            <h2 class="privacy-section__title" data-i18n="privSec5Title">5. Servicios de terceros futuros</h2>
+            <div class="privacy-callout" data-i18n-html="privSec5Body">
+              <strong>Nota sobre el lanzamiento final en Google Play:</strong> En la versión final publicada en Google Play Store podrán integrarse servicios de terceros de publicidad o analítica (como <strong>Google AdMob</strong> o herramientas de diagnóstico de fallos) para sostener el desarrollo gratuito del juego. Antes de activar cualquiera de estos servicios, esta Política de Privacidad será actualizada detallando los proveedores y opciones de privacidad correspondientes.
+            </div>
+          </section>
+
+          <section class="privacy-section">
+            <h2 class="privacy-section__title" data-i18n="privSec6Title">6. Contacto</h2>
+            <p data-i18n="privSec6Intro">
+              Si tienes preguntas sobre esta Política de Privacidad, sobre la eliminación de datos de un reporte enviado o sobre la Beta de NOCTRA, puedes escribirnos directamente a:
+            </p>
+            <p>
+              <strong data-i18n="privContactEmailLabel">Correo electrónico:</strong>
+              <a id="privacy-contact-email" href="mailto:contacto@noctragame.com">contacto@noctragame.com</a>
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>
+          <span>© 2026 NOCTRA Games</span>
+        </div>
+        <div class="footer__links">
+          <a href="index.html" data-i18n="footerHomeLink">Inicio</a>
+          <span class="footer__sep" aria-hidden="true">•</span>
+          <span class="footer__version" data-config="version">Beta 0.1</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
