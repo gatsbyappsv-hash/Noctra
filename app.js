@@ -1,6 +1,6 @@
 /**
  * NOCTRA — App Controller (Vanilla ES6, zero build steps)
- * Maneja i18n (ES/EN), carga dinámica desde config.js, tráiler 9:16 con fallback,
+ * Maneja i18n (ES/EN), carga dinámica desde config.js, video Hero 9:16 con control de sonido,
  * galería con placeholders pixel art, envío de feedback y fondo nocturno ligero.
  */
 (function () {
@@ -14,7 +14,8 @@
     apkSize: '~25 MB',
     androidMin: 'Android 8.0+',
     apkDownloadUrl: '#',
-    trailerLocalPath: 'assets/trailer.mp4',
+    heroVideoPath: './assets/trailer.mp4',
+    trailerLocalPath: './assets/trailer.mp4',
     youtubeTrailerId: '',
     web3formsAccessKey: '',
     contactEmail: 'contacto@noctragame.com',
@@ -28,18 +29,15 @@
     es: {
       pageTitleHome: 'NOCTRA — Beta Oficial Android',
       pageTitlePrivacy: 'Política de Privacidad — NOCTRA',
-      heroKicker: 'ARCADE PIXEL ART 16-BIT • ANDROID',
-      heroSubtitle: 'La noche no perdona. Protege la fogata, elige cartas de poder y sobrevive hasta el rescate.',
       downloadCta: 'DESCARGAR APK (ANDROID)',
       feedbackCta: 'Enviar Feedback',
       howToInstallCta: 'Cómo instalar',
       heroNotice: 'Versión de prueba cerrada para amigos y testers',
-      mediaTitle: 'Gameplay y Capturas',
+      soundOff: '🔇 ACTIVAR SONIDO',
+      soundOn: '🔊 SONIDO',
       mediaBadge: 'VERTICAL 9:16',
       shotsTitle: 'Capturas de pantalla',
       shotsSwipeHint: 'DESLIZA →',
-      trailerComingSoon: 'TRÁILER PRÓXIMAMENTE',
-      trailerComingSub: 'Estamos grabando gameplay nocturno en 16-bit. ¡Muy pronto aquí!',
       installTitle: 'Cómo instalar en 3 pasos',
       installBadge: 'ANDROID APK',
       installDesc: 'Como es una Beta fuera de Play Store, Android te pedirá un permiso extra la primera vez. Toma menos de 1 minuto:',
@@ -117,18 +115,15 @@
     en: {
       pageTitleHome: 'NOCTRA — Official Android Beta',
       pageTitlePrivacy: 'Privacy Policy — NOCTRA',
-      heroKicker: '16-BIT PIXEL ART ARCADE • ANDROID',
-      heroSubtitle: 'The night shows no mercy. Guard the campfire, draft skill cards, and survive until rescue.',
       downloadCta: 'DOWNLOAD APK (ANDROID)',
       feedbackCta: 'Send Feedback',
       howToInstallCta: 'How to install',
       heroNotice: 'Closed beta test build for friends & testers',
-      mediaTitle: 'Gameplay & Screenshots',
+      soundOff: '🔇 UNMUTE SOUND',
+      soundOn: '🔊 SOUND',
       mediaBadge: 'VERTICAL 9:16',
       shotsTitle: 'Screenshots',
       shotsSwipeHint: 'SWIPE →',
-      trailerComingSoon: 'TRAILER COMING SOON',
-      trailerComingSub: 'Capturing crisp 16-bit night survival footage. Dropping very soon!',
       installTitle: 'Install in 3 easy steps',
       installBadge: 'ANDROID APK',
       installDesc: 'Since this Beta is outside Google Play, Android asks for one quick permission the first time. Takes under a minute:',
@@ -206,7 +201,7 @@
   };
 
   let currentLang = getSavedLang();
-  let trailerResolvedState = 'pending'; // 'youtube' | 'local' | 'fallback'
+  let isHeroSoundOn = false;
 
   function getSavedLang() {
     try {
@@ -272,12 +267,11 @@
       btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
     });
 
-    // Update dynamic config-bound labels
     hydrateConfigBindings();
 
     if (page === 'home') {
+      updateAudioToggleLabel();
       renderChangelog();
-      updateTrailerFallbackCopy();
       updateGalleryText();
     }
   }
@@ -331,142 +325,93 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Optional Brand Icon Upgrade (assets/icon.png if available)
+     2. Hero Animation 9:16 (Autoplay Muted Loop + Retro Audio Toggle)
      ------------------------------------------------------------------------ */
-  function probeOptionalIcon() {
-    const img = new Image();
-    img.onload = () => {
-      const slot = document.getElementById('brand-icon-slot');
-      if (slot) {
-        slot.innerHTML = '';
-        const iconEl = document.createElement('img');
-        iconEl.src = 'assets/icon.png';
-        iconEl.alt = 'NOCTRA';
-        slot.appendChild(iconEl);
-      }
-      const fav = document.getElementById('site-favicon');
-      if (fav) {
-        fav.type = 'image/png';
-        fav.href = 'assets/icon.png';
-      }
-    };
-    img.src = 'assets/icon.png';
+  function updateAudioToggleLabel() {
+    const btn = document.getElementById('hero-audio-toggle');
+    if (!btn) return;
+    btn.textContent = isHeroSoundOn ? t('soundOn') : t('soundOff');
+    btn.setAttribute('aria-pressed', isHeroSoundOn ? 'true' : 'false');
   }
 
-  /* ------------------------------------------------------------------------
-     3. Vertical 9:16 Trailer Player (YouTube / Local MP4 / Pixel Fallback)
-     ------------------------------------------------------------------------ */
-  function renderTrailerFallback(container) {
-    trailerResolvedState = 'fallback';
-    container.innerHTML = `
-      <div class="trailer-fallback">
-        <svg class="trailer-fallback__art" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
-          <!-- Estrellas -->
-          <rect x="4" y="4" width="2" height="2" fill="#9FE8FF" />
-          <rect x="25" y="5" width="2" height="2" fill="#FFD36B" />
-          <rect x="14" y="3" width="1" height="1" fill="#E8EBEF" />
-          <rect x="27" y="13" width="1" height="1" fill="#9FE8FF" />
-          <!-- Luna -->
-          <rect x="22" y="6" width="4" height="1" fill="#9FE8FF" />
-          <rect x="21" y="7" width="3" height="4" fill="#9FE8FF" />
-          <rect x="22" y="11" width="4" height="1" fill="#9FE8FF" />
-          <!-- Suelo -->
-          <rect x="2" y="25" width="28" height="4" fill="#19233C" />
-          <rect x="2" y="25" width="28" height="1" fill="#2B3B63" />
-          <!-- Fogata -->
-          <rect x="15" y="11" width="2" height="2" fill="#FFD36B" />
-          <rect x="14" y="13" width="4" height="3" fill="#F0435A" />
-          <rect x="12" y="16" width="8" height="5" fill="#F0435A" />
-          <rect x="13" y="17" width="6" height="4" fill="#FFD36B" />
-          <rect x="15" y="19" width="2" height="2" fill="#FFF0B8" />
-          <rect x="10" y="22" width="12" height="2" fill="#455D96" />
-          <rect x="11" y="24" width="10" height="1" fill="#2B3B63" />
-          <!-- Silueta héroe -->
-          <rect x="6" y="19" width="3" height="3" fill="#9FE8FF" />
-          <rect x="6" y="22" width="3" height="3" fill="#E8EBEF" />
-          <!-- Ojos enemigos en la noche -->
-          <rect x="23" y="20" width="2" height="1" fill="#F0435A" />
-          <rect x="26" y="20" width="2" height="1" fill="#F0435A" />
+  function initHeroVideo() {
+    const frame = document.getElementById('hero-video-frame');
+    const video = document.getElementById('hero-video');
+    const audioBtn = document.getElementById('hero-audio-toggle');
+    if (!frame || !video) return;
+
+    const rawPath = (CONFIG.heroVideoPath || CONFIG.trailerLocalPath || '').trim();
+    if (!rawPath) {
+      renderHeroVideoFallback(frame);
+      return;
+    }
+
+    // Asegurar propiedades críticas para autoplay inmediato en Android Chrome e iOS Safari
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('autoplay', '');
+    video.setAttribute('loop', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('preload', 'auto');
+
+    const tryPlay = () => {
+      const p = video.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          // Si el navegador exige gesto previo, se reintentará al activar sonido o tocar el video
+        });
+      }
+    };
+
+    video.addEventListener('loadeddata', tryPlay, { once: true });
+    video.addEventListener('canplay', tryPlay, { once: true });
+
+    video.addEventListener('error', () => {
+      renderHeroVideoFallback(frame);
+    });
+
+    // Codificar caracteres especiales Unicode (como '…') manteniendo rutas relativas limpias
+    video.src = encodeURI(rawPath);
+    video.load();
+    tryPlay();
+
+    if (audioBtn) {
+      audioBtn.addEventListener('click', () => {
+        isHeroSoundOn = !isHeroSoundOn;
+        video.muted = !isHeroSoundOn;
+        if (isHeroSoundOn) {
+          video.volume = 1;
+        }
+        tryPlay();
+        updateAudioToggleLabel();
+      });
+    }
+  }
+
+  function renderHeroVideoFallback(frame) {
+    frame.innerHTML = `
+      <div class="hero-video-fallback">
+        <svg width="72" height="72" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="11" y="2" width="2" height="2" fill="#FFD36B" />
+          <rect x="10" y="5" width="4" height="3" fill="#F0435A" />
+          <rect x="8" y="8" width="8" height="4" fill="#F0435A" />
+          <rect x="7" y="12" width="10" height="4" fill="#F0435A" />
+          <rect x="9" y="9" width="6" height="7" fill="#FFD36B" />
+          <rect x="10" y="12" width="4" height="4" fill="#FFF0B8" />
+          <rect x="5" y="17" width="14" height="2" fill="#455D96" />
         </svg>
-        <div class="trailer-fallback__tag" id="trailer-fallback-tag">${t('trailerComingSoon')}</div>
-        <p class="trailer-fallback__sub" id="trailer-fallback-sub">${t('trailerComingSub')}</p>
+        <p class="hero-video-fallback__title">NOCTRA</p>
+        <span class="pixel-badge pixel-badge--gold">${CONFIG.version || 'BETA 0.1'}</span>
       </div>
     `;
   }
 
-  function updateTrailerFallbackCopy() {
-    if (trailerResolvedState !== 'fallback') return;
-    const tag = document.getElementById('trailer-fallback-tag');
-    const sub = document.getElementById('trailer-fallback-sub');
-    if (tag) tag.textContent = t('trailerComingSoon');
-    if (sub) sub.textContent = t('trailerComingSub');
-  }
-
-  function initTrailer() {
-    const container = document.getElementById('trailer-container');
-    if (!container) return;
-
-    const ytId = (CONFIG.youtubeTrailerId || '').trim();
-    if (ytId) {
-      trailerResolvedState = 'youtube';
-      const iframe = document.createElement('iframe');
-      iframe.src =
-        'https://www.youtube-nocookie.com/embed/' +
-        encodeURIComponent(ytId) +
-        '?rel=0&modestbranding=1&playsinline=1';
-      iframe.title = 'NOCTRA Gameplay Trailer';
-      iframe.allow =
-        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      iframe.allowFullscreen = true;
-      iframe.loading = 'lazy';
-      container.innerHTML = '';
-      container.appendChild(iframe);
-      return;
-    }
-
-    // Mostrar fallback limpio primero para evitar parpadeos o errores si aún no existe el mp4
-    renderTrailerFallback(container);
-
-    const localPath = (CONFIG.trailerLocalPath || '').trim();
-    if (!localPath) return;
-
-    const probeVideo = document.createElement('video');
-    probeVideo.controls = true;
-    probeVideo.playsInline = true;
-    probeVideo.setAttribute('playsinline', '');
-    probeVideo.preload = 'metadata';
-    probeVideo.style.position = 'absolute';
-    probeVideo.style.width = '1px';
-    probeVideo.style.height = '1px';
-    probeVideo.style.opacity = '0';
-    probeVideo.style.pointerEvents = 'none';
-    probeVideo.setAttribute('aria-hidden', 'true');
-
-    let settled = false;
-    const activateVideo = () => {
-      if (settled) return;
-      settled = true;
-      trailerResolvedState = 'local';
-      probeVideo.removeAttribute('style');
-      probeVideo.removeAttribute('aria-hidden');
-      container.innerHTML = '';
-      container.appendChild(probeVideo);
-    };
-
-    probeVideo.addEventListener('loadedmetadata', activateVideo);
-    probeVideo.addEventListener('canplay', activateVideo);
-    probeVideo.addEventListener('error', () => {
-      if (settled) return;
-      settled = true;
-      probeVideo.remove();
-    });
-
-    container.appendChild(probeVideo);
-    probeVideo.src = localPath;
-  }
-
   /* ------------------------------------------------------------------------
-     4. Screenshots Gallery with 16-Bit Pixel Art Fallbacks & Lightbox
+     3. Screenshots Gallery with 16-Bit Pixel Art Fallbacks & Lightbox
      ------------------------------------------------------------------------ */
   const SCREENSHOT_SVGS = {
     combat: `
@@ -475,20 +420,16 @@
         <rect x="6" y="6" width="2" height="2" fill="#9FE8FF" />
         <rect x="38" y="9" width="2" height="2" fill="#FFD36B" />
         <rect x="20" y="5" width="1" height="1" fill="#E8EBEF" />
-        <!-- Arena circular pixelada -->
         <rect x="8" y="34" width="32" height="20" fill="#12192B" />
         <rect x="12" y="32" width="24" height="24" fill="#19233C" />
-        <!-- Fogata central -->
         <rect x="22" y="37" width="4" height="3" fill="#F0435A" />
         <rect x="21" y="40" width="6" height="5" fill="#F0435A" />
         <rect x="22" y="41" width="4" height="4" fill="#FFD36B" />
         <rect x="20" y="45" width="8" height="2" fill="#455D96" />
-        <!-- Héroe + disparo cian -->
         <rect x="16" y="42" width="3" height="5" fill="#E8EBEF" />
         <rect x="16" y="40" width="3" height="2" fill="#9FE8FF" />
         <rect x="14" y="30" width="2" height="4" fill="#9FE8FF" />
         <rect x="14" y="22" width="2" height="4" fill="#9FE8FF" />
-        <!-- Oleada enemigos arriba -->
         <rect x="11" y="14" width="6" height="5" fill="#F0435A" />
         <rect x="12" y="16" width="1" height="1" fill="#FFD36B" />
         <rect x="15" y="16" width="1" height="1" fill="#FFD36B" />
@@ -501,16 +442,13 @@
     cards: `
       <svg class="shot-placeholder__svg" viewBox="0 0 48 64" shape-rendering="crispEdges" aria-hidden="true">
         <rect width="48" height="64" fill="#0B0F1A" />
-        <!-- Título LEVEL UP -->
         <rect x="10" y="7" width="28" height="5" fill="#FFD36B" />
         <rect x="12" y="9" width="24" height="1" fill="#0B0F1A" />
-        <!-- Carta 1 -->
         <rect x="4" y="18" width="12" height="26" fill="#19233C" />
         <rect x="4" y="18" width="12" height="2" fill="#9FE8FF" />
         <rect x="4" y="42" width="12" height="2" fill="#9FE8FF" />
         <rect x="8" y="24" width="4" height="6" fill="#9FE8FF" />
         <rect x="6" y="34" width="8" height="2" fill="#E8EBEF" />
-        <!-- Carta 2 (Destacada dorada) -->
         <rect x="18" y="15" width="12" height="30" fill="#223052" />
         <rect x="18" y="15" width="12" height="2" fill="#FFD36B" />
         <rect x="18" y="43" width="12" height="2" fill="#FFD36B" />
@@ -518,13 +456,11 @@
         <rect x="21" y="25" width="6" height="4" fill="#F0435A" />
         <rect x="20" y="34" width="8" height="2" fill="#FFF0B8" />
         <rect x="21" y="38" width="6" height="2" fill="#FFD36B" />
-        <!-- Carta 3 -->
         <rect x="32" y="18" width="12" height="26" fill="#19233C" />
         <rect x="32" y="18" width="12" height="2" fill="#F0435A" />
         <rect x="32" y="42" width="12" height="2" fill="#F0435A" />
         <rect x="36" y="24" width="4" height="6" fill="#F0435A" />
         <rect x="34" y="34" width="8" height="2" fill="#E8EBEF" />
-        <!-- Barra inferior -->
         <rect x="8" y="52" width="32" height="4" fill="#12192B" />
         <rect x="9" y="53" width="22" height="2" fill="#9FE8FF" />
       </svg>
@@ -532,10 +468,8 @@
     boss: `
       <svg class="shot-placeholder__svg" viewBox="0 0 48 64" shape-rendering="crispEdges" aria-hidden="true">
         <rect width="48" height="64" fill="#0B0F1A" />
-        <!-- Barra de vida jefe -->
         <rect x="6" y="6" width="36" height="5" fill="#19233C" />
         <rect x="7" y="7" width="26" height="3" fill="#F0435A" />
-        <!-- Jefe Ácido -->
         <rect x="14" y="16" width="20" height="14" fill="#69F0AE" />
         <rect x="12" y="20" width="24" height="10" fill="#1F7A4D" />
         <rect x="15" y="18" width="18" height="10" fill="#69F0AE" />
@@ -544,11 +478,9 @@
         <rect x="18" y="22" width="2" height="1" fill="#F0435A" />
         <rect x="28" y="22" width="2" height="1" fill="#F0435A" />
         <rect x="19" y="26" width="10" height="2" fill="#0B0F1A" />
-        <!-- Gotas ácidas -->
         <rect x="14" y="34" width="3" height="4" fill="#69F0AE" />
         <rect x="24" y="37" width="3" height="4" fill="#69F0AE" />
         <rect x="33" y="33" width="3" height="4" fill="#69F0AE" />
-        <!-- Héroe abajo -->
         <rect x="22" y="49" width="4" height="6" fill="#E8EBEF" />
         <rect x="22" y="47" width="4" height="2" fill="#FFD36B" />
         <rect x="8" y="57" width="32" height="3" fill="#19233C" />
@@ -563,7 +495,7 @@
     return [
       {
         id: 'combat',
-        src: 'assets/screen-1.png',
+        src: './assets/screen-1.png',
         titleEs: 'Combate Nocturno',
         titleEn: 'Night Combat',
         subtitleEs: 'Protege la fogata de oleadas en la oscuridad',
@@ -571,7 +503,7 @@
       },
       {
         id: 'cards',
-        src: 'assets/screen-2.png',
+        src: './assets/screen-2.png',
         titleEs: 'Cartas de Habilidades',
         titleEn: 'Skill Cards',
         subtitleEs: 'Elige mejoras pixel art al subir de nivel',
@@ -579,7 +511,7 @@
       },
       {
         id: 'boss',
-        src: 'assets/screen-3.png',
+        src: './assets/screen-3.png',
         titleEs: 'Jefe Final',
         titleEn: 'Final Boss',
         subtitleEs: 'Enfrenta al Jefe Ácido y logra el rescate',
@@ -618,7 +550,7 @@
       const caption = document.createElement('div');
       caption.className = 'shot-card__caption';
       caption.innerHTML = `
-        <h4 class="shot-card__title" data-shot-title></h4>
+        <h3 class="shot-card__title" data-shot-title></h3>
         <p class="shot-card__sub" data-shot-sub></p>
       `;
 
@@ -626,25 +558,29 @@
       card.appendChild(caption);
       track.appendChild(card);
 
-      // Sondear si la captura real ya existe en assets/
-      if (item.src) {
-        const probe = new Image();
-        probe.onload = () => {
-          const img = document.createElement('img');
-          img.className = 'shot-card__img';
-          img.src = item.src;
-          img.alt = currentLang === 'en' ? item.titleEn : item.titleEs;
-          img.loading = 'lazy';
-          img.addEventListener('click', () => {
-            openLightbox(
-              item.src,
-              currentLang === 'en' ? item.titleEn : item.titleEs
-            );
+      // Comprobar sin generar ruido en consola si la captura real existe (HEAD opcional solo en HTTP/HTTPS)
+      if (item.src && window.location.protocol !== 'file:') {
+        // Sondeo limpio con fetch HEAD solo si el servidor responde 200 OK
+        fetch(encodeURI(item.src), { method: 'HEAD' })
+          .then((res) => {
+            if (!res.ok) return;
+            const img = document.createElement('img');
+            img.className = 'shot-card__img';
+            img.src = encodeURI(item.src);
+            img.alt = currentLang === 'en' ? item.titleEn : item.titleEs;
+            img.loading = 'lazy';
+            img.addEventListener('click', () => {
+              openLightbox(
+                encodeURI(item.src),
+                currentLang === 'en' ? item.titleEn : item.titleEs
+              );
+            });
+            media.innerHTML = '';
+            media.appendChild(img);
+          })
+          .catch(() => {
+            // Mantiene el placeholder pixel art 16-bit
           });
-          media.innerHTML = '';
-          media.appendChild(img);
-        };
-        probe.src = item.src;
       }
     });
 
@@ -705,7 +641,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Changelog List (Dynamic from config.js)
+     4. Changelog List (Dynamic from config.js)
      ------------------------------------------------------------------------ */
   function renderChangelog() {
     const list = document.getElementById('changelog-list');
@@ -738,7 +674,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Feedback Form (Web3Forms + Automatic Copy / Mailto Fallback)
+     5. Feedback Form (Web3Forms + Automatic Copy / Mailto Fallback)
      ------------------------------------------------------------------------ */
   function getChoiceLabel(group, value) {
     const map = {
@@ -760,7 +696,7 @@
     const isEn = currentLang === 'en';
     const lines = [
       `=== NOCTRA FEEDBACK (${CONFIG.version || 'Beta 0.1'}) ===`,
-      `${isEn ? 'Tester' : 'Tester'}: ${data.name || (isEn ? 'Anonymous' : 'Anónimo')}`,
+      `Tester: ${data.name || (isEn ? 'Anonymous' : 'Anónimo')}`,
       `${isEn ? 'Device' : 'Celular'}: ${data.device || (isEn ? 'Not specified' : 'No especificado')}`,
       `${isEn ? 'Difficulty' : 'Dificultad'}: ${data.difficultyLabel}`,
       `${isEn ? 'Performance' : 'Rendimiento'}: ${data.performanceLabel}`,
@@ -861,7 +797,6 @@
     const form = document.getElementById('feedback-form');
     if (!form) return;
 
-    // Selectable pixel buttons for Difficulty and Performance
     form.querySelectorAll('[data-choice-group]').forEach((groupEl) => {
       const groupName = groupEl.getAttribute('data-choice-group');
       const hiddenInput = document.getElementById('fb-' + groupName);
@@ -913,7 +848,6 @@
       const formattedReport = buildFormattedReport(payloadData);
       const accessKey = (CONFIG.web3formsAccessKey || '').trim();
 
-      // Si no hay Web3Forms access key, mostrar respaldo automático de copiar + mailto
       if (!accessKey) {
         renderFeedbackStatus(
           'fallback',
@@ -980,7 +914,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Lightweight 16-Bit Nocturnal Sky Canvas (Stars + Rising Campfire Embers)
+     6. Lightweight 16-Bit Nocturnal Sky Canvas (Stars + Rising Campfire Embers)
      ------------------------------------------------------------------------ */
   function initNightSky() {
     const canvas = document.getElementById('sky-canvas');
@@ -997,7 +931,6 @@
     const embers = [];
 
     function resize() {
-      // Escala pixelada 1:2 para look retro nítido y consumo mínimo de CPU/GPU
       const scale = 2;
       width = Math.max(160, Math.floor(window.innerWidth / scale));
       height = Math.max(240, Math.floor(window.innerHeight / scale));
@@ -1077,7 +1010,7 @@
 
     if (!reducedMotion) {
       let lastTime = 0;
-      const frameInterval = 1000 / 20; // 20 FPS estilo 16-bit súper liviano
+      const frameInterval = 1000 / 20;
       function loop(now) {
         if (!document.hidden && now - lastTime >= frameInterval) {
           lastTime = now;
@@ -1096,11 +1029,10 @@
     const page = document.body.getAttribute('data-page');
 
     initLanguageToggle();
-    probeOptionalIcon();
     initNightSky();
 
     if (page === 'home') {
-      initTrailer();
+      initHeroVideo();
       initScreenshotsGallery();
       initLightbox();
       initFeedbackForm();

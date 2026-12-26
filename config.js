@@ -1,6 +1,6 @@
 ﻿/**
- * NOCTRA â€” ConfiguraciÃ³n central del sitio oficial y Beta Tester Hub
- * Edita este archivo para actualizar versiÃ³n, enlaces de descarga, trÃ¡iler y formulario.
+ * NOCTRA — Configuración central del sitio oficial y Beta Tester Hub
+ * Edita este archivo para actualizar versión, enlaces de descarga, video Hero y formulario.
  */
 window.NOCTRA_CONFIG = {
   version: "Beta 0.1",
@@ -11,26 +11,26 @@ window.NOCTRA_CONFIG = {
   androidMin: "Android 8.0+",
 
   // Enlace directo al APK (ej. GitHub Releases)
-  apkDownloadUrl: "https://github.com/gatsbyappsv-hash/Noctra/releases/latest/download/noctra-beta.apk",
+  apkDownloadUrl: "https://github.com/TU_USUARIO/noctra-web/releases/latest/download/noctra-beta.apk",
 
-  // Video vertical 9:16:
-  // - Si rellenas `youtubeTrailerId` (ej. "dQw4w9WgXcQ"), se incrusta YouTube en formato vertical 9:16.
-  // - Si estÃ¡ vacÃ­o, se intenta cargar `trailerLocalPath`.
-  // - Si tampoco existe el archivo local, se muestra el marco pixel art "TRÃILER PRÃ“XIMAMENTE".
-  trailerLocalPath: "assets/trailer.mp4",
+  // Animación vertical 9:16 protagonista del Hero (ruta relativa exacta para GitHub Pages)
+  heroVideoPath: "./assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4",
+  trailerLocalPath: "./assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4",
   youtubeTrailerId: "",
 
   // Feedback (Web3Forms):
-  // - ObtÃ©n una clave gratuita en https://web3forms.com/ y pÃ©gala aquÃ­.
-  // - Si queda vacÃ­a, el formulario ofrece copiar el reporte formateado o abrir correo (mailto:).
+  // - Obtén una clave gratuita en https://web3forms.com/ y pégala aquí.
+  // - Si queda vacía, el formulario ofrece copiar el reporte formateado o abrir correo (mailto:).
   web3formsAccessKey: "",
   contactEmail: "contacto@noctragame.com",
 
   // Capturas de pantalla opcionales dentro de assets/
+  // Cuando agregues screen-1.png, screen-2.png o screen-3.png en assets/,
+  // coloca su ruta aquí (ej. "./assets/screen-1.png") para mostrarlas automáticamente.
   screenshots: [
     {
       id: "combat",
-      src: "assets/screen-1.png",
+      src: "",
       titleEs: "Combate Nocturno",
       titleEn: "Night Combat",
       subtitleEs: "Protege la fogata de oleadas en la oscuridad",
@@ -38,7 +38,7 @@ window.NOCTRA_CONFIG = {
     },
     {
       id: "cards",
-      src: "assets/screen-2.png",
+      src: "",
       titleEs: "Cartas de Habilidades",
       titleEn: "Skill Cards",
       subtitleEs: "Elige mejoras pixel art al subir de nivel",
@@ -46,18 +46,18 @@ window.NOCTRA_CONFIG = {
     },
     {
       id: "boss",
-      src: "assets/screen-3.png",
+      src: "",
       titleEs: "Jefe Final",
       titleEn: "Final Boss",
-      subtitleEs: "Enfrenta al Jefe Ãcido y logra el rescate",
+      subtitleEs: "Enfrenta al Jefe Ácido y logra el rescate",
       subtitleEn: "Face the Acid Boss and complete the rescue"
     }
   ],
 
-  // Novedades de esta versiÃ³n Beta (4 cambios actuales en ES y EN)
+  // Novedades de esta versión Beta (4 cambios actuales en ES y EN)
   changelog: [
     {
-      es: "Defensa nocturna junto a la fogata: protege la llama central mientras resistes oleadas cada vez mÃ¡s intensas.",
+      es: "Defensa nocturna junto a la fogata: protege la llama central mientras resistes oleadas cada vez más intensas.",
       en: "Campfire night defense: guard the central flame while surviving increasingly intense waves."
     },
     {
@@ -65,13 +65,12 @@ window.NOCTRA_CONFIG = {
       en: "Level-up skills and ability cards: combine active and passive upgrades to shape your build each run."
     },
     {
-      es: "Jefe Ãcido y secuencia de rescate: nuevo enfrentamiento final con patrones de ataque y misiÃ³n de rescate.",
+      es: "Jefe Ácido y secuencia de rescate: nuevo enfrentamiento final con patrones de ataque y misión de rescate.",
       en: "Acid Boss & rescue sequence: new boss encounter with unique attack patterns and a rescue objective."
     },
     {
-      es: "Controles tÃ¡ctiles verticales optimizados para jugar con una sola mano en pantallas Android.",
+      es: "Controles táctiles verticales optimizados para jugar con una sola mano en pantallas Android.",
       en: "Vertical touch controls tuned for responsive one-handed gameplay on Android screens."
     }
   ]
 };
-

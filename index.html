@@ -58,38 +58,37 @@
     </header>
 
     <main id="top">
-      <!-- 2. HERO PRINCIPAL -->
+      <!-- 2. HERO PRINCIPAL: ANIMACIÓN NOCTRA 9:16 PROTAGONISTA + CTA INMEDIATO -->
       <section class="hero" aria-labelledby="hero-title">
         <div class="container">
           <div class="hero__box">
-            <div class="hero__emblem" aria-hidden="true">
-              <svg class="hero__flame" viewBox="0 0 24 24" shape-rendering="crispEdges">
-                <!-- Luna pixelada pequeña -->
-                <rect x="18" y="2" width="3" height="1" fill="#9FE8FF" />
-                <rect x="17" y="3" width="2" height="3" fill="#9FE8FF" />
-                <rect x="18" y="6" width="3" height="1" fill="#9FE8FF" />
-                <!-- Chispa -->
-                <rect x="11" y="2" width="2" height="2" fill="#FFD36B" />
-                <rect x="7" y="5" width="2" height="2" fill="#F0435A" />
-                <!-- Llama 16-bit -->
-                <rect x="10" y="5" width="4" height="3" fill="#F0435A" />
-                <rect x="8" y="8" width="8" height="4" fill="#F0435A" />
-                <rect x="7" y="12" width="10" height="4" fill="#F0435A" />
-                <rect x="9" y="9" width="6" height="7" fill="#FFD36B" />
-                <rect x="10" y="12" width="4" height="4" fill="#FFF0B8" />
-                <!-- Leños -->
-                <rect x="5" y="17" width="14" height="2" fill="#455D96" />
-                <rect x="6" y="19" width="12" height="2" fill="#2B3B63" />
-                <rect x="8" y="17" width="8" height="1" fill="#9FE8FF" />
-              </svg>
+            <h1 class="sr-only" id="hero-title">NOCTRA — Beta Oficial Android</h1>
+
+            <!-- Marco compacto 9:16 con la animación oficial en autoplay loop -->
+            <div class="hero-stage">
+              <div class="hero-video-frame" id="hero-video-frame">
+                <video
+                  id="hero-video"
+                  class="hero-video-frame__video"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="auto"
+                  aria-label="Animación oficial de NOCTRA Beta Android"
+                ></video>
+
+                <button
+                  type="button"
+                  id="hero-audio-toggle"
+                  class="audio-toggle-btn"
+                  aria-pressed="false"
+                  data-i18n="soundOff"
+                >🔇 ACTIVAR SONIDO</button>
+              </div>
             </div>
 
-            <span class="hero__kicker" data-i18n="heroKicker">ARCADE PIXEL ART 16-BIT • ANDROID</span>
-            <h1 class="hero__title" id="hero-title">NOCTRA</h1>
-            <p class="hero__subtitle" data-i18n="heroSubtitle">
-              La noche no perdona. Protege la fogata, elige cartas de poder y sobrevive hasta el rescate.
-            </p>
-
+            <!-- CTA principal inmediatamente visible debajo del video -->
             <div class="hero__cta-wrap">
               <a
                 id="apk-download-btn"
@@ -132,52 +131,23 @@
         </div>
       </section>
 
-      <!-- 3. TRÁILER VERTICAL (9:16) Y CAPTURAS -->
-      <section class="section" id="media" aria-labelledby="media-title">
+      <!-- 3. CAPTURAS DE PANTALLA -->
+      <section class="section" id="screenshots" aria-labelledby="shots-section-title">
         <div class="container">
           <div class="section__header">
             <div class="section__title-group">
               <span class="section__marker section__marker--danger" aria-hidden="true"></span>
-              <h2 class="section__title" id="media-title" data-i18n="mediaTitle">Gameplay y Capturas</h2>
+              <h2 class="section__title" id="shots-section-title" data-i18n="shotsTitle">Capturas de pantalla</h2>
             </div>
             <span class="pixel-badge" data-i18n="mediaBadge">VERTICAL 9:16</span>
           </div>
 
-          <div class="media-grid">
-            <!-- Reproductor vertical 9:16 dentro de consola/celular pixel art -->
-            <div class="trailer-block">
-              <div class="handheld-frame">
-                <div class="handheld-frame__top" aria-hidden="true">
-                  <span class="handheld-frame__led">REC • 16-BIT</span>
-                  <span class="handheld-frame__speaker">
-                    <span></span><span></span><span></span>
-                  </span>
-                </div>
+          <div class="gallery-header">
+            <span class="gallery-header__hint" data-i18n="shotsSwipeHint">DESLIZA →</span>
+          </div>
 
-                <div class="trailer-screen" id="trailer-container">
-                  <!-- Renderizado dinámicamente por app.js -->
-                </div>
-
-                <div class="handheld-frame__bottom" aria-hidden="true">
-                  <span class="handheld-frame__label">NOCTRA POCKET</span>
-                  <span class="handheld-frame__btns">
-                    <span></span><span></span>
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Galería horizontal en móvil / 3 columnas en PC -->
-            <div>
-              <div class="gallery-header">
-                <h3 class="gallery-header__title" data-i18n="shotsTitle">Capturas de pantalla</h3>
-                <span class="gallery-header__hint" data-i18n="shotsSwipeHint">DESLIZA →</span>
-              </div>
-
-              <div class="gallery-track" id="screenshots-gallery">
-                <!-- Renderizado dinámicamente por app.js -->
-              </div>
-            </div>
+          <div class="gallery-track" id="screenshots-gallery">
+            <!-- Renderizado dinámicamente por app.js -->
           </div>
         </div>
       </section>
