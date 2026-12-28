@@ -1,28 +1,28 @@
 [
   {
-    "id": "v1-2-1-soundtrack-merchant-polish",
-    "version": "v1.2.1",
+    "id": "v1-2-2-audio-shop-hospital",
+    "version": "v1.2.2",
     "date": "2026-12-28",
     "tag": "MAJOR UPDATE",
     "image": "https://gatsbyappsv-hash.github.io/Noctra/assets/branding/banner-hero.png",
     "localImage": "./assets/branding/banner-hero.png",
-    "titleEs": "Banda Sonora 16-bit, Mercader & Pulido Pre-Lanzamiento",
-    "titleEn": "16-bit Soundtrack, Merchant Overhaul & Pre-Launch Polish",
-    "summaryEs": "Nueva banda sonora industrial 16-bit dinámica con crossfade suave, pantalla de carga 100% propia de la radio de emergencia, pista en sangre y lógica estricta de códigos en el Hospital, cartas orgánicas en la manta del Mercader con tour guiado y fix definitivo de Nora.",
-    "summaryEn": "New dynamic 16-bit industrial soundtrack with smooth crossfades, 100% original emergency radio loading screen, Hospital Floor 4F blood clue & terminal puzzle logic, organic hero cards inside the Merchant's burgundy cloth + guided tour, and critical Nora fix.",
+    "titleEs": "Audio 16-bit, Tienda Renovada y Mejoras del Hospital",
+    "titleEn": "16-Bit Soundtrack, Shop Overhaul & Hospital Updates",
+    "summaryEs": "Banda sonora dinámica estilo industrial synth-metal, nueva pantalla de carga propia de NOCTRA, Tienda del Mercader rediseñada con cartas en la manta y recorrido guiado, pista en sangre en 4F y fix definitivo de Nora.",
+    "summaryEn": "Dynamic industrial synth-metal soundtrack, custom NOCTRA loading screen, Merchant Shop overhaul with organic cards inside the cloth & guided tour, Hospital Floor 4F blood clue, and critical Nora fix.",
     "highlightsEs": [
-      "Banda sonora dinámica 16-bit en todo el juego (menú, ciudad, hospital oscuro y escape), botón mute pixel art y pausa automática en segundo plano.",
-      "Pantalla de carga 100% propia con diorama circular de la radio de emergencia y animación pixel art NOW LOADING...",
-      "Hospital Nivel 3: pista en sangre en Piso 4F ([🖥️] = [🔑] / 4F → 1F), escaleras bloqueadas hasta leer cada terminal y teclado de 1F mostrando '?' en dígitos pendientes.",
-      "Tienda del Mercader: cartas orgánicas compactas dentro del marco dorado de la manta con zoom interior y tour interactivo de 6 pasos.",
-      "Fix de Nora y Safe-Area Android: Nora ya no equipa ni dispara armas principales ni recibe cartas de arma; cabeceras ajustadas al notch/barra de estado."
+      "Banda sonora dinámica estilo industrial synth-metal (menú, ciudad, oscuridad y huida) con botón de silencio.",
+      "Nueva pantalla de carga animada propia de NOCTRA y mejor ajuste de pantalla superior en Android.",
+      "Tienda del Mercader rediseñada: cartas de héroes integradas en la manta con zoom y recorrido interactivo.",
+      "Hospital Nivel 3: pista visual en sangre en el piso 4F y teclado que solo muestra dígitos descubiertos.",
+      "Fix de Nora: ya no equipa, muestra ni dispara armas principales ni recibe cartas exclusivas de arma."
     ],
     "highlightsEn": [
-      "Dynamic 16-bit soundtrack across all modes (menu, city, dark hospital, escape) with pixel-art mute toggle and background auto-pause.",
-      "100% original loading screen featuring the emergency radio diorama and animated pixel-art NOW LOADING... text.",
-      "Hospital Level 3: Floor 4F blood pictogram clue ([🖥️] = [🔑] / 4F → 1F), locked stairwells until each terminal is read, and 1F keypad '?' masking.",
-      "Merchant Shop: compact organic cards strictly fitted inside the golden-stitched burgundy mat with in-mat zoom and a 6-step guided Merchant tour.",
-      "Nora fix & Android Safe-Area: Nora no longer holds/fires firearms or receives primary-weapon cards; top bars padded cleanly for Android status bars."
+      "Dynamic industrial synth-metal soundtrack (menu, city, darkness & escape) with mute toggle.",
+      "Brand-new custom NOCTRA loading screen and improved Android top safe-area layout.",
+      "Merchant Shop overhaul: organic hero cards fitted inside the cloth with zoom and interactive guided tour.",
+      "Hospital Level 3: blood clue on floor 4F and keypad displaying only discovered digits.",
+      "Nora bug fix: she no longer equips, displays, or fires primary weapons or rolls weapon-only upgrades."
     ]
   },
   {

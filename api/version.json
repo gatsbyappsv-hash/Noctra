@@ -1,8 +1,8 @@
 {
-  "latestWebVersion": "1.2.1",
-  "minNativeVersionCode": 3,
-  "bundleUrl": "https://gatsbyappsv-hash.github.io/Noctra/updates/noctra-web-1.2.1.zip",
-  "apkUrl": "https://gatsbyappsv-hash.github.io/Noctra/downloads/NOCTRA-v1.2.1.apk",
-  "changelogEs": "Banda sonora dinámica 16-bit, pantalla de carga original de la radio, pista en sangre y códigos del Hospital, cartas orgánicas en la manta + tour del Mercader y fix de Nora.",
-  "changelogEn": "Dynamic 16-bit soundtrack, original emergency radio loading screen, Hospital blood clue & terminal puzzle, organic cloth cards + Merchant tour, and Nora fix."
+  "latestWebVersion": "1.2.2",
+  "minNativeVersionCode": 2,
+  "bundleUrl": "https://gatsbyappsv-hash.github.io/Noctra/updates/noctra-web-1.2.2.zip",
+  "apkUrl": "https://gatsbyappsv-hash.github.io/Noctra/downloads/NOCTRA-v1.2.2.apk",
+  "changelogEs": "Audio 16-bit dinámico, nueva pantalla de carga propia, Tienda del Mercader renovada (cartas en manta + tour), pista en sangre en Hospital 4F y fix de Nora.",
+  "changelogEn": "Dynamic 16-bit soundtrack, custom NOCTRA loading screen, Merchant Shop overhaul (cloth cards + tour), Hospital 4F blood clue & Nora fix."
 }

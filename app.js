@@ -6,17 +6,17 @@
 (function () {
   'use strict';
 
-  const ASSET_VERSION = '1.2.3';
+  const ASSET_VERSION = '1.2.2';
 
   const CONFIG = window.NOCTRA_CONFIG || {
-    version: 'v1.2.1',
-    versionCode: 3,
+    version: 'v1.2.2',
+    versionCode: 4,
     releaseDate: '28 Diciembre 2026',
     releaseDateEn: 'December 28, 2026',
     apkSize: '29.4 MB',
     androidMin: 'Android 8.0+',
-    apkDownloadUrl: './downloads/NOCTRA-v1.2.1.apk',
-    apkFileName: 'NOCTRA-v1.2.1.apk',
+    apkDownloadUrl: './downloads/NOCTRA-v1.2.2.apk',
+    apkFileName: 'NOCTRA-v1.2.2.apk',
     newsApiUrl: './api/news.json',
     heroVideoPath: './assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4',
     trailerLocalPath: './assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4',
@@ -34,7 +34,7 @@
       navGameplay: 'CAPTURAS',
       navUpdates: 'UPDATES',
       navInstall: 'INSTALAR',
-      heroBadge: 'ANDROID BETA · v1.2.1',
+      heroBadge: 'ANDROID BETA · v1.2.2',
       heroHook: 'Sobrevive a la noche. 9 héroes, oscuridad total y terror pixel art 16-bit para Android.',
       downloadPrefix: 'DESCARGAR APK',
       heroSubmeta: 'Android 8.0+ · Actualizaciones automáticas dentro del juego',
@@ -127,7 +127,7 @@
       navGameplay: 'GAMEPLAY',
       navUpdates: 'UPDATES',
       navInstall: 'INSTALL',
-      heroBadge: 'ANDROID BETA · v1.2.1',
+      heroBadge: 'ANDROID BETA · v1.2.2',
       heroHook: 'Survive the night. 9 heroes, pitch-black survival horror in 16-bit pixel art for Android.',
       downloadPrefix: 'DOWNLOAD APK',
       heroSubmeta: 'Android 8.0+ · Automatic in-app updates',
@@ -268,10 +268,10 @@
   }
 
   function hydrateConfigBindings() {
-    const versionText = CONFIG.version || 'v1.2.1';
+    const versionText = CONFIG.version || 'v1.2.2';
     const sizeText = CONFIG.apkSize || '29.4 MB';
-    const apkHref = CONFIG.apkDownloadUrl || './downloads/NOCTRA-v1.2.1.apk';
-    const apkFile = CONFIG.apkFileName || 'NOCTRA-v1.2.1.apk';
+    const apkHref = CONFIG.apkDownloadUrl || './downloads/NOCTRA-v1.2.2.apk';
+    const apkFile = CONFIG.apkFileName || 'NOCTRA-v1.2.2.apk';
 
     document.querySelectorAll('[data-config="version"]').forEach((el) => {
       el.textContent = versionText;
@@ -604,29 +604,31 @@
      ------------------------------------------------------------------------ */
   let cachedNewsItems = [
     {
-      id: 'v1-2-1-soundtrack-merchant-polish',
-      version: 'v1.2.1',
+      id: 'v1-2-2-audio-shop-hospital',
+      version: 'v1.2.2',
       date: '2026-12-28',
       tag: 'MAJOR UPDATE',
       localImage: './assets/branding/banner-hero.png',
       image: './assets/branding/banner-hero.png',
-      titleEs: 'Banda Sonora 16-bit, Mercader & Pulido Pre-Lanzamiento',
-      titleEn: '16-bit Soundtrack, Merchant Overhaul & Pre-Launch Polish',
+      titleEs: 'Audio 16-bit, Tienda Renovada y Mejoras del Hospital',
+      titleEn: '16-Bit Soundtrack, Shop Overhaul & Hospital Updates',
       summaryEs:
-        'Nueva banda sonora industrial 16-bit dinámica, pantalla de carga original de la radio de emergencia, pista en sangre y códigos del Hospital, cartas orgánicas en la manta + tour del Mercader y fix de Nora.',
+        'Banda sonora dinámica estilo industrial synth-metal, nueva pantalla de carga propia de NOCTRA, Tienda del Mercader rediseñada con cartas en la manta y recorrido guiado, pista en sangre en 4F y fix definitivo de Nora.',
       summaryEn:
-        'New dynamic 16-bit industrial soundtrack, 100% original emergency radio loading screen, Hospital Floor 4F blood clue & terminal locks, organic cloth hero cards + Merchant tour, and Nora fix.',
+        'Dynamic industrial synth-metal soundtrack, custom NOCTRA loading screen, Merchant Shop overhaul with organic cards inside the cloth & guided tour, Hospital Floor 4F blood clue, and critical Nora fix.',
       highlightsEs: [
-        'Banda sonora dinámica 16-bit con crossfade suave, botón mute pixel art y pausa automática en segundo plano.',
-        'Nueva pantalla de carga 100% propia con diorama circular de radio de emergencia y animación NOW LOADING...',
-        'Hospital Nivel 3: pista en sangre en 4F ([🖥️] = [🔑] / 4F → 1F), escaleras bloqueadas hasta leer la terminal y teclado con "?".',
-        'Tienda del Mercader: cartas orgánicas dentro de la manta borgoña con zoom interior, tour guiado de 6 pasos y fix de Nora.'
+        'Banda sonora dinámica estilo industrial synth-metal (menú, ciudad, oscuridad y huida) con botón de silencio.',
+        'Nueva pantalla de carga animada propia de NOCTRA y mejor ajuste de pantalla superior en Android.',
+        'Tienda del Mercader rediseñada: cartas de héroes integradas en la manta con zoom y recorrido interactivo.',
+        'Hospital Nivel 3: pista visual en sangre en el piso 4F y teclado que solo muestra dígitos descubiertos.',
+        'Fix de Nora: ya no equipa, muestra ni dispara armas principales ni recibe cartas exclusivas de arma.'
       ],
       highlightsEn: [
-        'Dynamic 16-bit soundtrack with smooth crossfades, pixel-art mute toggle, and automatic background pause.',
-        '100% original loading screen with the emergency radio diorama and animated NOW LOADING... text.',
-        'Hospital Level 3: Floor 4F blood clue ([🖥️] = [🔑] / 4F → 1F), locked stairwells until floor terminal is read, and "?" keypad hints.',
-        'Merchant Shop: organic cards strictly inside the burgundy cloth mat with in-mat zoom, 6-step guided tour, and Nora fix.'
+        'Dynamic industrial synth-metal soundtrack (menu, city, darkness & escape) with mute toggle.',
+        'Brand-new custom NOCTRA loading screen and improved Android top safe-area layout.',
+        'Merchant Shop overhaul: organic hero cards fitted inside the cloth with zoom and interactive guided tour.',
+        'Hospital Level 3: blood clue on floor 4F and keypad displaying only discovered digits.',
+        'Nora bug fix: she no longer equips, displays, or fires primary weapons or rolls weapon-only upgrades.'
       ]
     },
     {
@@ -728,7 +730,7 @@
 
     const fTitle = isEn ? featured.titleEn : featured.titleEs;
     const fSummary = isEn ? featured.summaryEn : featured.summaryEs;
-    const fHighlights = ((isEn ? featured.highlightsEn : featured.highlightsEs) || []).slice(0, 4);
+    const fHighlights = ((isEn ? featured.highlightsEn : featured.highlightsEs) || []).slice(0, 5);
     const fImg = resolveNewsImg(featured);
 
     featuredSlot.innerHTML = `
