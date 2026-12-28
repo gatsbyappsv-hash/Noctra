@@ -3,45 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0B0F1A" />
+  <meta name="theme-color" content="#090D16" />
   <meta name="description" content="Política de Privacidad oficial de NOCTRA (com.noctragame.app), desarrollado por NOCTRA Games." />
   <title>NOCTRA Política de Privacidad</title>
 
-  <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230B0F1A'/%3E%3Crect x='7' y='2' width='2' height='2' fill='%23FFD36B'/%3E%3Crect x='6' y='4' width='4' height='3' fill='%23F0435A'/%3E%3Crect x='5' y='7' width='6' height='4' fill='%23F0435A'/%3E%3Crect x='7' y='6' width='2' height='4' fill='%23FFD36B'/%3E%3Crect x='4' y='11' width='8' height='2' fill='%239FE8FF'/%3E%3C/svg%3E" />
+  <link id="site-favicon" rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="privacy">
   <canvas id="sky-canvas" aria-hidden="true"></canvas>
-  <div class="pixel-ground-accent" aria-hidden="true"></div>
 
   <div class="page-shell">
-    <!-- Barra superior compacta -->
-    <header class="topbar">
-      <div class="container topbar__inner">
-        <a class="brand" href="index.html" aria-label="NOCTRA">
-          <span class="brand__icon" id="brand-icon-slot" aria-hidden="true">
-            <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
-              <rect x="7" y="1" width="2" height="2" fill="#FFD36B" />
-              <rect x="6" y="3" width="4" height="2" fill="#F0435A" />
-              <rect x="5" y="5" width="6" height="5" fill="#F0435A" />
-              <rect x="6" y="6" width="4" height="4" fill="#FFD36B" />
-              <rect x="7" y="8" width="2" height="2" fill="#FFF0B8" />
-              <rect x="3" y="11" width="10" height="2" fill="#9FE8FF" />
-              <rect x="5" y="13" width="6" height="1" fill="#455D96" />
-            </svg>
-          </span>
-          <span class="brand__text">
-            <span class="brand__logo">NOCTRA</span>
-            <span class="pixel-badge pixel-badge--gold" data-config="version">BETA 0.1</span>
-          </span>
+    <header class="navbar">
+      <div class="container navbar__inner">
+        <a class="navbar__brand" href="index.html" aria-label="NOCTRA">
+          <img
+            src="./assets/branding/logo-apk.png"
+            alt="NOCTRA"
+            width="28"
+            height="28"
+            class="navbar__logo-img pixel-art"
+          />
+          <span class="navbar__title">NOCTRA</span>
         </a>
 
-        <div class="topbar__actions">
+        <div class="navbar__right">
           <div class="lang-toggle" role="group" aria-label="Idioma / Language">
             <button type="button" class="lang-toggle__btn is-active" data-lang-btn="es" aria-pressed="true">ES</button>
             <span class="lang-toggle__sep" aria-hidden="true">|</span>
@@ -57,21 +52,21 @@
           <a class="btn btn--secondary btn--sm" href="index.html" data-i18n="backHome">← VOLVER AL INICIO</a>
         </div>
 
-        <article class="pixel-panel privacy-doc">
+        <article class="privacy-doc">
           <header class="privacy-doc__header">
-            <span class="pixel-badge" data-i18n="privacyBadge">GOOGLE PLAY • DOCUMENTO OFICIAL</span>
+            <span class="badge badge--cyan" data-i18n="privacyBadge">GOOGLE PLAY · DOCUMENTO OFICIAL</span>
             <h1 class="privacy-doc__title" data-i18n="privacyTitle">Política de Privacidad</h1>
             <p class="privacy-doc__meta">
-              <span data-i18n="privacyAppLabel">Aplicación:</span> <strong>NOCTRA</strong> (<code>com.noctragame.app</code>) •
-              <span data-i18n="privacyDevLabel">Responsable:</span> <strong>NOCTRA Games</strong> •
-              <span data-i18n="privacyUpdatedLabel">Última actualización:</span> <strong id="privacy-updated-date">Diciembre 2026</strong>
+              <span data-i18n="privacyAppLabel">Aplicación:</span> <strong>NOCTRA</strong> (<code>com.noctragame.app</code>) ·
+              <span data-i18n="privacyDevLabel">Responsable:</span> <strong>NOCTRA Games</strong> ·
+              <span data-i18n="privacyUpdatedLabel">Última actualización:</span> <strong id="privacy-updated-date">27 Diciembre 2026</strong>
             </p>
           </header>
 
           <section class="privacy-section">
             <h2 class="privacy-section__title" data-i18n="privSec1Title">1. Información general</h2>
             <p data-i18n-html="privSec1Body">
-              Esta Política de Privacidad describe cómo <strong>NOCTRA Games</strong> maneja la información relacionada con el videojuego móvil <strong>NOCTRA</strong> (paquete <code>com.noctragame.app</code>) y su sitio web oficial de pruebas Beta.
+              Esta Política de Privacidad describe cómo <strong>NOCTRA Games</strong> maneja la información relacionada con el videojuego móvil <strong>NOCTRA</strong> (paquete <code>com.noctragame.app</code>) y su sitio web oficial.
             </p>
           </section>
 
@@ -112,7 +107,7 @@
           <section class="privacy-section">
             <h2 class="privacy-section__title" data-i18n="privSec6Title">6. Contacto</h2>
             <p data-i18n="privSec6Intro">
-              Si tienes preguntas sobre esta Política de Privacidad, sobre la eliminación de datos de un reporte enviado o sobre la Beta de NOCTRA, puedes escribirnos directamente a:
+              Si tienes preguntas sobre esta Política de Privacidad, sobre la eliminación de datos de un reporte enviado o sobre NOCTRA, puedes escribirnos directamente a:
             </p>
             <p>
               <strong data-i18n="privContactEmailLabel">Correo electrónico:</strong>
@@ -125,13 +120,9 @@
 
     <footer class="footer">
       <div class="container footer__inner">
-        <div>
-          <span>© 2026 NOCTRA Games</span>
-        </div>
+        <span class="footer__brand">NOCTRA · <span data-config="version">v1.2.0</span></span>
         <div class="footer__links">
-          <a href="index.html" data-i18n="footerHomeLink">Inicio</a>
-          <span class="footer__sep" aria-hidden="true">•</span>
-          <span class="footer__version" data-config="version">Beta 0.1</span>
+          <a class="footer__link" href="index.html" data-i18n="footerHomeLink">Inicio</a>
         </div>
       </div>
     </footer>

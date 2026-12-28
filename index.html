@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0B0F1A" />
-  <meta name="description" content="NOCTRA v1.2.0: Juego indie arcade pixel art 16-bit de supervivencia nocturna vertical para Android. Descarga el APK oficial y consulta las actualizaciones." />
+  <meta name="theme-color" content="#090D16" />
+  <meta name="description" content="NOCTRA v1.2.0: Sobrevive a la noche. 9 héroes, oscuridad total y terror pixel art 16-bit para Android. Descarga el APK oficial y consulta las actualizaciones." />
   <meta property="og:title" content="NOCTRA — Juego Oficial Android (v1.2.0)" />
   <meta property="og:description" content="Defiende la fogata, cruza la azotea del hospital y escapa del laboratorio de Strain Zero en pixel art 16-bit." />
   <meta property="og:type" content="website" />
@@ -20,36 +20,38 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
 
-  <!-- Google Fonts: Silkscreen + Pixelify Sans -->
+  <!-- Google Fonts: Silkscreen (pixel titles/buttons) + Inter (clean readable copy) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="home">
-  <!-- Fondo liviano de cielo nocturno con estrellas y brasas pixeladas -->
   <canvas id="sky-canvas" aria-hidden="true"></canvas>
-  <div class="pixel-ground-accent" aria-hidden="true"></div>
 
   <div class="page-shell">
-    <!-- 1. BARRA SUPERIOR COMPACTA -->
-    <header class="topbar">
-      <div class="container topbar__inner">
-        <a class="brand" href="#top" aria-label="NOCTRA">
-          <span class="brand__icon" id="brand-icon-slot">
-            <img src="./assets/branding/logo-apk.png" alt="NOCTRA Logo" class="brand__logo-img" />
-          </span>
-          <span class="brand__text">
-            <span class="brand__logo">NOCTRA</span>
-            <span class="pixel-badge pixel-badge--gold" data-config="version">v1.2.0</span>
-          </span>
+    <!-- STICKY COMPACT NAVBAR (56px) -->
+    <header class="navbar">
+      <div class="container navbar__inner">
+        <a class="navbar__brand" href="#top" aria-label="NOCTRA">
+          <img
+            src="./assets/branding/logo-apk.png"
+            alt="NOCTRA"
+            width="28"
+            height="28"
+            class="navbar__logo-img pixel-art"
+          />
+          <span class="navbar__title">NOCTRA</span>
         </a>
 
-        <div class="topbar__actions">
-          <nav class="topbar__nav" aria-label="Navegación">
-            <a class="topbar__nav-link" href="#updates" data-i18n="navUpdates">UPDATES / NEWS</a>
+        <div class="navbar__right">
+          <nav class="navbar__links" aria-label="Navegación principal">
+            <a class="navbar__link" href="#gameplay" data-i18n="navGameplay">GAMEPLAY</a>
+            <a class="navbar__link" href="#updates" data-i18n="navUpdates">UPDATES</a>
+            <a class="navbar__link" href="#install" data-i18n="navInstall">INSTALAR</a>
           </nav>
+
           <div class="lang-toggle" role="group" aria-label="Idioma / Language">
             <button type="button" class="lang-toggle__btn is-active" data-lang-btn="es" aria-pressed="true">ES</button>
             <span class="lang-toggle__sep" aria-hidden="true">|</span>
@@ -60,357 +62,286 @@
     </header>
 
     <main id="top">
-      <!-- 2. PORTADA OFICIAL 16:9 + HERO KEY-ART + CTA DESCARGA v1.2.0 -->
+      <!-- BLOQUE 1: UN SOLO HERO LIMPIO (Above the Fold en 390x844 y 1280x800) -->
       <section class="hero" aria-labelledby="hero-title">
-        <div class="container">
-          <div class="hero__box">
-            <h1 class="sr-only" id="hero-title">NOCTRA v1.2.0 Oficial Android</h1>
+        <div class="hero__visual">
+          <img
+            class="hero__img pixel-art"
+            src="./assets/branding/banner-hero.png"
+            alt="NOCTRA — Pixel art 16-bit survival horror"
+            fetchpriority="high"
+          />
+        </div>
 
-            <!-- Portada oficial limpia 16:9 (NOCTRA) -->
-            <div class="brand-cover pixel-panel">
-              <img
-                class="brand-cover__img"
-                src="./assets/branding/portada-noctra.png"
-                alt="NOCTRA — Portada Oficial 16-bit"
-              />
-            </div>
+        <div class="container hero__content">
+          <span class="badge badge--gold" id="hero-badge" data-i18n="heroBadge">ANDROID BETA · v1.2.0</span>
+          <h1 class="hero__title" id="hero-title">NOCTRA</h1>
+          <p class="hero__hook" data-i18n="heroHook">
+            Sobrevive a la noche. 9 héroes, oscuridad total y terror pixel art 16-bit para Android.
+          </p>
 
-            <!-- Key-Art oficial 16:9 + Animación vertical 9:16 -->
-            <div class="hero-media-grid">
-              <div class="hero-keyart pixel-card">
-                <img
-                  class="hero-keyart__img"
-                  src="./assets/branding/banner-hero.png"
-                  alt="NOCTRA — Sobrevivientes alrededor de la fogata"
-                />
-                <div class="hero-keyart__caption">
-                  <span class="pixel-badge pixel-badge--gold" data-config="version">v1.2.0</span>
-                  <span class="hero-keyart__sub" data-i18n="heroKeyartCaption">3 NIVELES DE HISTORIA • SUPERVIVENCIA INFINITA • 9 HÉROES</span>
-                </div>
-              </div>
+          <div class="hero__cta-box">
+            <a
+              id="apk-download-btn"
+              class="btn btn--primary hero__cta-btn"
+              href="./downloads/NOCTRA-v1.2.0.apk"
+              download="NOCTRA-v1.2.0.apk"
+            >
+              <svg class="btn__icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="7" y="1" width="2" height="8" fill="#090D16" />
+                <rect x="5" y="7" width="6" height="2" fill="#090D16" />
+                <rect x="6" y="9" width="4" height="2" fill="#090D16" />
+                <rect x="7" y="11" width="2" height="1" fill="#090D16" />
+                <rect x="2" y="13" width="12" height="2" fill="#090D16" />
+              </svg>
+              <span id="apk-download-label">DESCARGAR APK · v1.2.0 (17.8 MB)</span>
+            </a>
 
-              <div class="hero-stage">
-                <div class="hero-video-frame" id="hero-video-frame">
-                  <video
-                    id="hero-video"
-                    class="hero-video-frame__video"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="auto"
-                    aria-label="Animación oficial de NOCTRA Android"
-                  ></video>
-
-                  <button
-                    type="button"
-                    id="hero-audio-toggle"
-                    class="audio-toggle-btn"
-                    aria-pressed="false"
-                    data-i18n="soundOff"
-                  >🔇 ACTIVAR SONIDO</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- CTA principal inmediatamente visible -->
-            <div class="hero__cta-wrap">
-              <a
-                id="apk-download-btn"
-                class="btn btn--gold btn--block hero__cta-primary"
-                href="./downloads/NOCTRA-v1.2.0.apk"
-                download="NOCTRA-v1.2.0.apk"
-              >
-                <svg class="btn__icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-                  <rect x="7" y="1" width="2" height="8" fill="#0B0F1A" />
-                  <rect x="5" y="7" width="6" height="2" fill="#0B0F1A" />
-                  <rect x="6" y="9" width="4" height="2" fill="#0B0F1A" />
-                  <rect x="7" y="11" width="2" height="1" fill="#0B0F1A" />
-                  <rect x="2" y="13" width="12" height="2" fill="#0B0F1A" />
-                </svg>
-                <span data-i18n="downloadCta">DESCARGAR APK v1.2.0 (ANDROID)</span>
-              </a>
-
-              <p class="hero__meta" id="hero-meta">v1.2.0 • Android 8.0+</p>
-
-              <div class="hero__secondary-row">
-                <a class="btn btn--secondary btn--sm" href="#updates">
-                  <span data-i18n="navUpdates">UPDATES / NEWS</span>
-                </a>
-                <a class="btn btn--secondary btn--sm" href="#feedback">
-                  <svg class="btn__icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-                    <rect x="2" y="3" width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" />
-                    <rect x="4" y="6" width="8" height="2" fill="currentColor" />
-                    <rect x="4" y="11" width="3" height="3" fill="currentColor" />
-                  </svg>
-                  <span data-i18n="feedbackCta">Enviar Feedback</span>
-                </a>
-                <a class="btn btn--secondary btn--sm" href="#install-guide">
-                  <span data-i18n="howToInstallCta">Cómo instalar</span>
-                </a>
-              </div>
-            </div>
-
-            <p class="hero__notice">
-              <span class="hero__notice-dot" aria-hidden="true"></span>
-              <span data-i18n="heroNotice">Actualizaciones OTA automáticas dentro de la app • Android APK oficial</span>
+            <p class="hero__submeta" data-i18n="heroSubmeta">
+              Android 8.0+ · Actualizaciones automáticas dentro del juego
             </p>
           </div>
         </div>
       </section>
 
-      <!-- 2.5 NUEVA SECCIÓN DINÁMICA: UPDATES / NEWS (consume api/news.json) -->
+      <!-- BLOQUE 2: CAPTURAS REALES DEL JUEGO -->
+      <section class="section" id="gameplay" aria-labelledby="gameplay-title">
+        <div class="container">
+          <div class="section__head">
+            <div>
+              <h2 class="section__title" id="gameplay-title" data-i18n="gameplayTitle">CAPTURAS</h2>
+              <p class="section__subtitle" data-i18n="gameplaySub">
+                Gameplay real capturado en Android. Toca cualquier captura para ampliarla.
+              </p>
+            </div>
+            <span class="badge badge--cyan">16-BIT · 9:16</span>
+          </div>
+
+          <div class="carousel-shell">
+            <div class="gallery-track" id="screenshots-gallery">
+              <!-- Renderizado dinámicamente desde config.js -->
+            </div>
+
+            <div class="carousel-controls" id="carousel-controls">
+              <button type="button" class="carousel-arrow" id="carousel-prev" aria-label="Anterior">‹</button>
+              <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Capturas"></div>
+              <button type="button" class="carousel-arrow" id="carousel-next" aria-label="Siguiente">›</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOQUE 3: UPDATES / NEWS COMPACTO Y ESCANEABLE (api/news.json) -->
       <section class="section" id="updates" aria-labelledby="updates-title">
         <div class="container">
-          <div class="section__header">
-            <div class="section__title-group">
-              <span class="section__marker section__marker--gold" aria-hidden="true"></span>
+          <div class="section__head">
+            <div>
               <h2 class="section__title" id="updates-title" data-i18n="updatesSectionTitle">UPDATES / NEWS</h2>
+              <p class="section__subtitle" data-i18n="updatesSub">
+                Novedades oficiales y notas de parche cargadas en vivo.
+              </p>
             </div>
-            <span class="pixel-badge pixel-badge--gold" data-config="version">v1.2.0</span>
+            <span class="badge badge--gold" data-config="version">v1.2.0</span>
           </div>
 
-          <div id="featured-update-slot" class="featured-update-slot">
-            <!-- Renderizado dinámicamente desde api/news.json por app.js -->
+          <div id="featured-update-slot">
+            <!-- Última actualización destacada (v1.2.0) -->
           </div>
 
-          <div class="updates-history-head">
-            <h3 class="updates-history-title" data-i18n="updatesHistoryTitle">HISTORIAL DE ACTUALIZACIONES</h3>
-          </div>
-          <div id="updates-history-grid" class="updates-history-grid">
-            <!-- Renderizado dinámicamente desde api/news.json por app.js -->
+          <div class="updates-history" id="updates-history-wrap">
+            <h3 class="updates-history__heading" data-i18n="updatesHistoryTitle">HISTORIAL DE ACTUALIZACIONES</h3>
+            <div id="updates-history-list" class="updates-history">
+              <!-- Filas colapsables (acordeón) para versiones anteriores -->
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 3. CAPTURAS DE PANTALLA -->
-      <section class="section" id="screenshots" aria-labelledby="shots-section-title">
+      <!-- BLOQUE 4: INSTALACIÓN RÁPIDA (3 PASOS) + BARRA DE FEEDBACK EN MODAL -->
+      <section class="section" id="install" aria-labelledby="install-title">
         <div class="container">
-          <div class="section__header">
-            <div class="section__title-group">
-              <span class="section__marker section__marker--danger" aria-hidden="true"></span>
-              <h2 class="section__title" id="shots-section-title" data-i18n="shotsTitle">Capturas de pantalla</h2>
+          <div class="section__head">
+            <div>
+              <h2 class="section__title" id="install-title" data-i18n="installTitle">INSTALACIÓN RÁPIDA</h2>
+              <p class="section__subtitle" data-i18n="installSub">
+                Instala el APK en menos de un minuto en cualquier celular Android.
+              </p>
             </div>
-            <span class="pixel-badge" data-i18n="mediaBadge">VERTICAL 9:16</span>
+            <span class="badge badge--gold">ANDROID APK</span>
           </div>
 
-          <div class="gallery-header">
-            <span class="gallery-header__hint" data-i18n="shotsSwipeHint">DESLIZA →</span>
-          </div>
-
-          <div class="gallery-track" id="screenshots-gallery">
-            <!-- Renderizado dinámicamente por app.js -->
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. GUÍA DE INSTALACIÓN EN 3 PASOS -->
-      <section class="section" id="install-guide" aria-labelledby="install-title">
-        <div class="container">
-          <div class="section__header">
-            <div class="section__title-group">
-              <span class="section__marker" aria-hidden="true"></span>
-              <h2 class="section__title" id="install-title" data-i18n="installTitle">Cómo instalar en 3 pasos</h2>
-            </div>
-            <span class="pixel-badge pixel-badge--gold" data-i18n="installBadge">ANDROID APK</span>
-          </div>
-
-          <p class="section__desc" data-i18n="installDesc">
-            Como es una Beta fuera de Play Store, Android te pedirá un permiso extra la primera vez. Toma menos de 1 minuto:
-          </p>
-
-          <div class="steps-grid">
-            <article class="pixel-card step-card">
-              <div class="step-card__num" aria-hidden="true">01</div>
+          <div class="install-card">
+            <article class="install-step">
+              <div class="install-step__num" aria-hidden="true">1</div>
               <div>
-                <h3 class="step-card__title" data-i18n="step1Title">Descarga el APK</h3>
-                <p class="step-card__body" data-i18n-html="step1Body">
-                  Toca el botón dorado. Si Chrome muestra <em>"Es posible que el archivo sea dañino"</em>, toca <strong>Descargar de todos modos</strong> (es normal en betas fuera de Play Store).
+                <h3 class="install-step__title" data-i18n="step1Title">Descarga el APK</h3>
+                <p class="install-step__body" data-i18n-html="step1Body">
+                  Toca el botón dorado arriba y elige <strong>Descargar de todos modos</strong> si Chrome muestra un aviso estándar.
                 </p>
               </div>
             </article>
 
-            <article class="pixel-card step-card">
-              <div class="step-card__num" aria-hidden="true">02</div>
+            <article class="install-step">
+              <div class="install-step__num" aria-hidden="true">2</div>
               <div>
-                <h3 class="step-card__title" data-i18n="step2Title">Permite la instalación</h3>
-                <p class="step-card__body" data-i18n-html="step2Body">
-                  Abre el archivo descargado; si Android lo solicita, activa <strong>Instalar apps desconocidas</strong> para tu navegador.
+                <h3 class="install-step__title" data-i18n="step2Title">Permite apps desconocidas</h3>
+                <p class="install-step__body" data-i18n-html="step2Body">
+                  Abre el archivo descargado y activa <strong>Instalar apps desconocidas</strong> para tu navegador la primera vez.
                 </p>
               </div>
             </article>
 
-            <article class="pixel-card step-card">
-              <div class="step-card__num" aria-hidden="true">03</div>
+            <article class="install-step">
+              <div class="install-step__num" aria-hidden="true">3</div>
               <div>
-                <h3 class="step-card__title" data-i18n="step3Title">Instala y juega</h3>
-                <p class="step-card__body" data-i18n-html="step3Body">
-                  Toca <strong>Instalar</strong> y listo. Las futuras actualizaciones se instalarán encima sin borrar tu progreso.
+                <h3 class="install-step__title" data-i18n="step3Title">Instala y juega</h3>
+                <p class="install-step__body" data-i18n-html="step3Body">
+                  Toca <strong>Instalar</strong> y listo. Las futuras actualizaciones se descargan automáticamente dentro del juego.
                 </p>
               </div>
             </article>
           </div>
-        </div>
-      </section>
 
-      <!-- 5. NOVEDADES DE ESTA BETA (CHANGELOG) -->
-      <section class="section" id="changelog" aria-labelledby="changelog-title">
-        <div class="container">
-          <div class="section__header">
-            <div class="section__title-group">
-              <span class="section__marker section__marker--cyan" aria-hidden="true"></span>
-              <h2 class="section__title" id="changelog-title" data-i18n="changelogTitle">Novedades de esta Beta</h2>
-            </div>
-          </div>
-
-          <div class="pixel-panel changelog-box">
-            <div class="changelog-meta">
-              <span class="pixel-badge pixel-badge--gold" data-config="version">BETA 0.1</span>
-              <span class="pixel-badge" id="changelog-date">Diciembre 2026</span>
-            </div>
-            <ul class="changelog-list" id="changelog-list">
-              <!-- Cargado dinámicamente desde config.js -->
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. FORMULARIO RÁPIDO DE FEEDBACK -->
-      <section class="section" id="feedback" aria-labelledby="feedback-title">
-        <div class="container">
-          <div class="section__header">
-            <div class="section__title-group">
-              <span class="section__marker section__marker--danger" aria-hidden="true"></span>
-              <h2 class="section__title" id="feedback-title" data-i18n="feedbackTitle">Enviar Feedback</h2>
-            </div>
-            <span class="pixel-badge pixel-badge--danger" data-i18n="feedbackBadge">SIN REGISTRO</span>
-          </div>
-
-          <p class="section__desc" data-i18n="feedbackDesc">
-            Tu opinión ayuda a balancear el juego y corregir errores antes del lanzamiento oficial.
-          </p>
-
-          <div class="pixel-panel feedback-panel">
-            <form id="feedback-form" class="feedback-form" novalidate>
-              <div class="form-row-2">
-                <div class="field">
-                  <label class="field__label" for="fb-name">
-                    <span data-i18n="fieldNameLabel">Tu nombre o apodo</span>
-                    <span class="field__optional" data-i18n="fieldOptional">(opcional)</span>
-                  </label>
-                  <input
-                    id="fb-name"
-                    name="name"
-                    type="text"
-                    class="field__input"
-                    maxlength="60"
-                    autocomplete="nickname"
-                    data-i18n-placeholder="fieldNamePlaceholder"
-                    placeholder="Ej. Alex, Player1..."
-                  />
-                </div>
-
-                <div class="field">
-                  <label class="field__label" for="fb-device" data-i18n="fieldDeviceLabel">
-                    Modelo de celular
-                  </label>
-                  <input
-                    id="fb-device"
-                    name="device"
-                    type="text"
-                    class="field__input"
-                    maxlength="80"
-                    data-i18n-placeholder="fieldDevicePlaceholder"
-                    placeholder="Ej. Samsung A54, Redmi Note 12, Moto G"
-                  />
-                </div>
-              </div>
-
-              <!-- Dificultad -->
-              <div class="field">
-                <span class="field__label" id="difficulty-label" data-i18n="fieldDifficultyLabel">Dificultad</span>
-                <input type="hidden" id="fb-difficulty" name="difficulty" value="" />
-                <div class="choice-group" role="group" aria-labelledby="difficulty-label" data-choice-group="difficulty">
-                  <button type="button" class="choice-btn choice-btn--cyan" data-choice-value="easy" aria-pressed="false" data-i18n="diffEasy">Muy fácil</button>
-                  <button type="button" class="choice-btn" data-choice-value="fair" aria-pressed="false" data-i18n="diffFair">Justa</button>
-                  <button type="button" class="choice-btn choice-btn--danger" data-choice-value="hard" aria-pressed="false" data-i18n="diffHard">Muy difícil</button>
-                </div>
-              </div>
-
-              <!-- Rendimiento / Fluidez -->
-              <div class="field">
-                <span class="field__label" id="performance-label" data-i18n="fieldPerformanceLabel">Rendimiento / Fluidez</span>
-                <input type="hidden" id="fb-performance" name="performance" value="" />
-                <div class="choice-group" role="group" aria-labelledby="performance-label" data-choice-group="performance">
-                  <button type="button" class="choice-btn choice-btn--cyan" data-choice-value="smooth" aria-pressed="false" data-i18n="perfSmooth">Fluido</button>
-                  <button type="button" class="choice-btn" data-choice-value="slight-lag" aria-pressed="false" data-i18n="perfLag">Lag leve</button>
-                  <button type="button" class="choice-btn choice-btn--danger" data-choice-value="crash" aria-pressed="false" data-i18n="perfCrash">Se traba / Cierra</button>
-                </div>
-              </div>
-
-              <div class="field">
-                <label class="field__label" for="fb-bugs" data-i18n="fieldBugsLabel">
-                  ¿Encontraste algún error o bug?
-                </label>
-                <textarea
-                  id="fb-bugs"
-                  name="bugs"
-                  class="field__textarea"
-                  maxlength="1200"
-                  data-i18n-placeholder="fieldBugsPlaceholder"
-                  placeholder="Cuéntanos qué pasó y en qué momento de la partida..."
-                ></textarea>
-              </div>
-
-              <div class="field">
-                <label class="field__label" for="fb-ideas" data-i18n="fieldIdeasLabel">
-                  ¿Qué mejorarías o agregarías?
-                </label>
-                <textarea
-                  id="fb-ideas"
-                  name="ideas"
-                  class="field__textarea"
-                  maxlength="1200"
-                  data-i18n-placeholder="fieldIdeasPlaceholder"
-                  placeholder="Cartas, enemigos, controles, sonido, ritmo..."
-                ></textarea>
-              </div>
-
-              <button type="submit" id="fb-submit-btn" class="btn btn--danger btn--block">
-                <span data-i18n="submitBtn">ENVIAR REPORTE DE BETA</span>
-              </button>
-            </form>
-
-            <!-- Estado de confirmación o respaldo automático copiar / mailto -->
-            <div id="feedback-status" class="feedback-status" hidden aria-live="polite"></div>
+          <!-- Barra discreta de comunidad / feedback modal -->
+          <div class="community-bar">
+            <p class="community-bar__copy">
+              <strong data-i18n="communityTitle">¿Encontraste un bug o tienes sugerencias?</strong>
+              <span data-i18n="communityDesc">Envíanos tu reporte sin registro en menos de 30 segundos.</span>
+            </p>
+            <button type="button" id="open-feedback-btn" class="btn btn--secondary btn--sm" data-i18n="openFeedbackBtn">
+              REPORTAR BUG / FEEDBACK
+            </button>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- 7. FOOTER -->
+    <!-- FOOTER MINIMALISTA -->
     <footer class="footer">
       <div class="container footer__inner">
-        <div>
-          <span>© 2026 NOCTRA Games</span>
-        </div>
+        <span class="footer__brand">NOCTRA · <span data-config="version">v1.2.0</span></span>
         <div class="footer__links">
-          <a href="privacy.html" data-i18n="privacyLink">Política de Privacidad</a>
-          <span class="footer__sep" aria-hidden="true">•</span>
-          <span class="footer__version" data-config="version">Beta 0.1</span>
+          <a
+            id="footer-apk-link"
+            class="footer__link"
+            href="./downloads/NOCTRA-v1.2.0.apk"
+            download="NOCTRA-v1.2.0.apk"
+            data-i18n="footerDownloadLink"
+          >Descargar APK</a>
+          <a class="footer__link" href="privacy.html" data-i18n="privacyLink">Política de Privacidad</a>
         </div>
       </div>
     </footer>
   </div>
 
-  <!-- Lightbox para ver capturas reales en pantalla completa -->
-  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
-    <div class="lightbox__dialog">
-      <div class="lightbox__bar">
-        <span id="lightbox-caption" class="lightbox__caption"></span>
-        <button type="button" id="lightbox-close" class="btn btn--secondary btn--sm lightbox__close-btn" aria-label="Cerrar">X</button>
+  <!-- MODAL DE FEEDBACK / REPORTAR BUG -->
+  <div id="feedback-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title">
+    <div class="modal__dialog">
+      <div class="modal__head">
+        <h2 class="modal__title" id="feedback-modal-title" data-i18n="feedbackModalTitle">REPORTAR BUG / FEEDBACK</h2>
+        <button type="button" id="feedback-modal-close" class="modal__close" aria-label="Cerrar">X</button>
       </div>
-      <img id="lightbox-img" class="lightbox__img" src="" alt="" />
+
+      <form id="feedback-form" class="feedback-form" novalidate>
+        <div class="form-row-2">
+          <div class="field">
+            <label class="field__label" for="fb-name">
+              <span data-i18n="fieldNameLabel">Tu nombre o apodo</span>
+              <span class="field__optional" data-i18n="fieldOptional">(opcional)</span>
+            </label>
+            <input
+              id="fb-name"
+              name="name"
+              type="text"
+              class="field__input"
+              maxlength="60"
+              autocomplete="nickname"
+              data-i18n-placeholder="fieldNamePlaceholder"
+              placeholder="Ej. Alex, Player1..."
+            />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="fb-device" data-i18n="fieldDeviceLabel">
+              Modelo de celular
+            </label>
+            <input
+              id="fb-device"
+              name="device"
+              type="text"
+              class="field__input"
+              maxlength="80"
+              data-i18n-placeholder="fieldDevicePlaceholder"
+              placeholder="Ej. Samsung A54, Redmi Note 12..."
+            />
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field__label" id="difficulty-label" data-i18n="fieldDifficultyLabel">Dificultad</span>
+          <input type="hidden" id="fb-difficulty" name="difficulty" value="" />
+          <div class="choice-group" role="group" aria-labelledby="difficulty-label" data-choice-group="difficulty">
+            <button type="button" class="choice-btn choice-btn--cyan" data-choice-value="easy" aria-pressed="false" data-i18n="diffEasy">Muy fácil</button>
+            <button type="button" class="choice-btn" data-choice-value="fair" aria-pressed="false" data-i18n="diffFair">Justa</button>
+            <button type="button" class="choice-btn choice-btn--danger" data-choice-value="hard" aria-pressed="false" data-i18n="diffHard">Muy difícil</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field__label" id="performance-label" data-i18n="fieldPerformanceLabel">Rendimiento / Fluidez</span>
+          <input type="hidden" id="fb-performance" name="performance" value="" />
+          <div class="choice-group" role="group" aria-labelledby="performance-label" data-choice-group="performance">
+            <button type="button" class="choice-btn choice-btn--cyan" data-choice-value="smooth" aria-pressed="false" data-i18n="perfSmooth">Fluido</button>
+            <button type="button" class="choice-btn" data-choice-value="slight-lag" aria-pressed="false" data-i18n="perfLag">Lag leve</button>
+            <button type="button" class="choice-btn choice-btn--danger" data-choice-value="crash" aria-pressed="false" data-i18n="perfCrash">Se traba / Cierra</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="fb-bugs" data-i18n="fieldBugsLabel">
+            ¿Encontraste algún error o bug?
+          </label>
+          <textarea
+            id="fb-bugs"
+            name="bugs"
+            class="field__textarea"
+            maxlength="1200"
+            data-i18n-placeholder="fieldBugsPlaceholder"
+            placeholder="Cuéntanos qué pasó y en qué momento de la partida..."
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="fb-ideas" data-i18n="fieldIdeasLabel">
+            ¿Qué mejorarías o agregarías?
+          </label>
+          <textarea
+            id="fb-ideas"
+            name="ideas"
+            class="field__textarea"
+            maxlength="1200"
+            data-i18n-placeholder="fieldIdeasPlaceholder"
+            placeholder="Cartas, enemigos, controles, sonido, ritmo..."
+          ></textarea>
+        </div>
+
+        <button type="submit" id="fb-submit-btn" class="btn btn--danger btn--block">
+          <span data-i18n="submitBtn">ENVIAR REPORTE</span>
+        </button>
+      </form>
+
+      <div id="feedback-status" class="feedback-status" hidden aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX DE CAPTURAS -->
+  <div id="lightbox" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="modal__dialog modal__dialog--lightbox">
+      <div class="modal__head">
+        <span id="lightbox-caption" class="modal__title"></span>
+        <button type="button" id="lightbox-close" class="modal__close" aria-label="Cerrar">X</button>
+      </div>
+      <img id="lightbox-img" class="lightbox__img pixel-art" src="" alt="" />
     </div>
   </div>
 
