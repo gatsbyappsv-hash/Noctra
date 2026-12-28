@@ -1,10 +1,12 @@
 /**
- * NOCTRA — App Controller (Vanilla ES6, zero build steps)
- * Maneja i18n (ES/EN), carrusel táctil de capturas con lightbox, feed dinámico api/news.json
- * con historial colapsable, modal de feedback (Web3Forms + Copy/Mailto) y cielo nocturno sutil.
+ * NOCTRA — App Controller (v1.2.2 • Vanilla ES6, zero build steps)
+ * Maneja video Hero 9:16 con control de sonido, i18n (ES/EN), carrusel limpio 1-por-vista,
+ * feed dinámico ./api/news.json con respaldo embebido, modal de feedback y cielo sutil.
  */
 (function () {
   'use strict';
+
+  const ASSET_VERSION = '1.2.2';
 
   const CONFIG = window.NOCTRA_CONFIG || {
     version: 'v1.2.0',
@@ -16,6 +18,8 @@
     apkDownloadUrl: './downloads/NOCTRA-v1.2.0.apk',
     apkFileName: 'NOCTRA-v1.2.0.apk',
     newsApiUrl: './api/news.json',
+    heroVideoPath: './assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4',
+    trailerLocalPath: './assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4',
     web3formsAccessKey: '',
     contactEmail: 'contacto@noctragame.com',
     screenshots: []
@@ -27,13 +31,15 @@
     es: {
       pageTitleHome: 'NOCTRA',
       pageTitlePrivacy: 'NOCTRA',
-      navGameplay: 'GAMEPLAY',
+      navGameplay: 'CAPTURAS',
       navUpdates: 'UPDATES',
       navInstall: 'INSTALAR',
-      heroBadge: 'BETA ANDROID · v1.2.0',
+      heroBadge: 'ANDROID BETA · v1.2.0',
       heroHook: 'Sobrevive a la noche. 9 héroes, oscuridad total y terror pixel art 16-bit para Android.',
       downloadPrefix: 'DESCARGAR APK',
       heroSubmeta: 'Android 8.0+ · Actualizaciones automáticas dentro del juego',
+      soundOff: '🔇 ACTIVAR SONIDO',
+      soundOn: '🔊 SILENCIAR',
       gameplayTitle: 'CAPTURAS',
       gameplaySub: 'Gameplay real capturado en Android. Toca cualquier captura para ampliarla.',
       prevSlideLabel: 'Captura anterior',
@@ -41,7 +47,7 @@
       updatesSectionTitle: 'UPDATES / NEWS',
       updatesSub: 'Novedades oficiales y notas de parche cargadas en vivo.',
       updatesHistoryTitle: 'HISTORIAL DE ACTUALIZACIONES',
-      installTitle: 'INSTALACIÓN RÁPIDA',
+      installTitle: 'CÓMO INSTALAR EN 3 PASOS',
       installSub: 'Instala el APK en menos de un minuto en cualquier celular Android.',
       step1Title: 'Descarga el APK',
       step1Body: 'Toca el botón dorado arriba y elige <strong>Descargar de todos modos</strong> si Chrome muestra un aviso estándar.',
@@ -125,6 +131,8 @@
       heroHook: 'Survive the night. 9 heroes, pitch-black survival horror in 16-bit pixel art for Android.',
       downloadPrefix: 'DOWNLOAD APK',
       heroSubmeta: 'Android 8.0+ · Automatic in-app updates',
+      soundOff: '🔇 ENABLE SOUND',
+      soundOn: '🔊 MUTE',
       gameplayTitle: 'GAMEPLAY',
       gameplaySub: 'Real Android gameplay screenshots. Tap any image to view fullscreen.',
       prevSlideLabel: 'Previous screenshot',
@@ -132,7 +140,7 @@
       updatesSectionTitle: 'UPDATES / NEWS',
       updatesSub: 'Official releases and live patch notes.',
       updatesHistoryTitle: 'UPDATE HISTORY',
-      installTitle: 'QUICK INSTALL',
+      installTitle: 'INSTALL IN 3 STEPS',
       installSub: 'Install the APK in under a minute on any Android phone.',
       step1Title: 'Download the APK',
       step1Body: 'Tap the gold button above and choose <strong>Download anyway</strong> if Chrome shows a standard warning.',
@@ -209,6 +217,7 @@
   };
 
   let currentLang = getSavedLang();
+  let isHeroSoundOn = false;
   let activeSlideIndex = 0;
 
   function getSavedLang() {
@@ -251,6 +260,13 @@
   /* ------------------------------------------------------------------------
      1. Language & Config Hydration
      ------------------------------------------------------------------------ */
+  function updateAudioToggleLabel() {
+    const btn = document.getElementById('hero-audio-toggle');
+    if (!btn) return;
+    btn.textContent = isHeroSoundOn ? t('soundOn') : t('soundOff');
+    btn.setAttribute('aria-pressed', isHeroSoundOn ? 'true' : 'false');
+  }
+
   function hydrateConfigBindings() {
     const versionText = CONFIG.version || 'v1.2.0';
     const sizeText = CONFIG.apkSize || '17.8 MB';
@@ -263,10 +279,7 @@
 
     const heroBadge = document.getElementById('hero-badge');
     if (heroBadge) {
-      heroBadge.textContent =
-        currentLang === 'en'
-          ? `ANDROID BETA · ${versionText}`
-          : `BETA ANDROID · ${versionText}`;
+      heroBadge.textContent = `ANDROID BETA · ${versionText}`;
     }
 
     const apkBtn = document.getElementById('apk-download-btn');
@@ -304,8 +317,9 @@
     if (prevBtn) prevBtn.setAttribute('aria-label', t('prevSlideLabel'));
     if (nextBtn) nextBtn.setAttribute('aria-label', t('nextSlideLabel'));
 
-    const closeBtns = document.querySelectorAll('.modal__close');
-    closeBtns.forEach((btn) => btn.setAttribute('aria-label', t('closeLabel')));
+    document.querySelectorAll('.modal__close').forEach((btn) => {
+      btn.setAttribute('aria-label', t('closeLabel'));
+    });
   }
 
   function applyTranslations() {
@@ -343,6 +357,7 @@
     hydrateConfigBindings();
 
     if (page === 'home') {
+      updateAudioToggleLabel();
       renderUpdatesSection();
       updateGalleryText();
     }
@@ -362,7 +377,62 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Screenshots Carousel (Clean Cards, No Clipped Text, Swipe + Arrows + Dots)
+     2. Hero Video 9:16 FIRST (Autoplay Muted Loop + Sound Toggle)
+     ------------------------------------------------------------------------ */
+  function initHeroVideo() {
+    const frame = document.getElementById('hero-video-frame');
+    const video = document.getElementById('hero-video');
+    const audioBtn = document.getElementById('hero-audio-toggle');
+    if (!frame || !video) return;
+
+    const rawPath = (
+      CONFIG.heroVideoPath ||
+      CONFIG.trailerLocalPath ||
+      './assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4'
+    ).trim();
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('autoplay', '');
+    video.setAttribute('loop', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('preload', 'auto');
+
+    const tryPlay = () => {
+      const p = video.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          // Reintentará al interactuar con el botón de sonido
+        });
+      }
+    };
+
+    video.addEventListener('loadeddata', tryPlay, { once: true });
+    video.addEventListener('canplay', tryPlay, { once: true });
+
+    video.src = encodeURI(rawPath);
+    video.load();
+    tryPlay();
+
+    if (audioBtn) {
+      audioBtn.addEventListener('click', () => {
+        isHeroSoundOn = !isHeroSoundOn;
+        video.muted = !isHeroSoundOn;
+        if (isHeroSoundOn) {
+          video.volume = 1;
+        }
+        tryPlay();
+        updateAudioToggleLabel();
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Screenshots Carousel (100% Width Slide on Mobile, Zero Clipped Cards)
      ------------------------------------------------------------------------ */
   function getScreenshotsList() {
     if (Array.isArray(CONFIG.screenshots) && CONFIG.screenshots.length > 0) {
@@ -408,10 +478,10 @@
   function scrollToSlide(index) {
     const track = document.getElementById('screenshots-gallery');
     if (!track) return;
-    const cards = track.querySelectorAll('.shot-card');
-    if (!cards.length) return;
-    const clamped = (index + cards.length) % cards.length;
-    const target = cards[clamped];
+    const slides = track.querySelectorAll('.shot-slide');
+    if (!slides.length) return;
+    const clamped = (index + slides.length) % slides.length;
+    const target = slides[clamped];
     track.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
     updateCarouselDots(clamped);
   }
@@ -428,6 +498,9 @@
     if (dotsWrap) dotsWrap.innerHTML = '';
 
     items.forEach((item, idx) => {
+      const slide = document.createElement('div');
+      slide.className = 'shot-slide';
+
       const card = document.createElement('article');
       card.className = 'shot-card';
       card.dataset.shotIndex = String(idx);
@@ -463,7 +536,8 @@
 
       card.appendChild(media);
       card.appendChild(caption);
-      track.appendChild(card);
+      slide.appendChild(card);
+      track.appendChild(slide);
 
       if (dotsWrap) {
         const dot = document.createElement('button');
@@ -490,11 +564,9 @@
       () => {
         if (scrollTimer) window.clearTimeout(scrollTimer);
         scrollTimer = window.setTimeout(() => {
-          const cards = track.querySelectorAll('.shot-card');
-          if (!cards.length) return;
-          const step = cards[0].offsetWidth + 16;
-          if (step > 0) {
-            const idx = Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / step)));
+          const width = track.clientWidth;
+          if (width > 0) {
+            const idx = Math.max(0, Math.min(items.length - 1, Math.round(track.scrollLeft / width)));
             updateCarouselDots(idx);
           }
         }, 60);
@@ -528,7 +600,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Dynamic UPDATES / NEWS (api/news.json — Featured v1.2.0 + Accordion)
+     4. Dynamic UPDATES / NEWS (./api/news.json?v=1.2.2 + Guaranteed Fallback)
      ------------------------------------------------------------------------ */
   let cachedNewsItems = [
     {
@@ -608,7 +680,14 @@
   ];
 
   function resolveNewsImg(item) {
-    return item.localImage || item.image || '';
+    if (item.localImage) return item.localImage;
+    if (item.image) {
+      // Convertir cualquier URL absoluta a ruta relativa local para compatibilidad /Noctra/ y local
+      const match = String(item.image).match(/assets\/branding\/[^?#]+$/i);
+      if (match) return './' + match[0];
+      return item.image;
+    }
+    return './assets/branding/banner-hero.png';
   }
 
   function renderUpdatesSection() {
@@ -654,7 +733,6 @@
       historyWrap.hidden = history.length === 0;
     }
 
-    // Preserve currently expanded accordion IDs when switching ES/EN
     const openIds = new Set();
     historyList.querySelectorAll('details[open][data-update-id]').forEach((d) => {
       openIds.add(d.getAttribute('data-update-id'));
@@ -666,8 +744,6 @@
         const summary = isEn ? item.summaryEn : item.summaryEs;
         const highlights = (isEn ? item.highlightsEn : item.highlightsEs) || [];
         const imgSrc = resolveNewsImg(item);
-        // Evitar repetir la misma imagen gigante del Hero (banner-hero.png) en v1.0.0
-        const showThumb = Boolean(imgSrc) && !/banner-hero\.png/i.test(imgSrc);
         const isOpen = openIds.has(item.id) ? ' open' : '';
 
         return `
@@ -682,12 +758,10 @@
                 <span class="history-item__chevron" aria-hidden="true">▾</span>
               </span>
             </summary>
-            <div class="history-item__content${showThumb ? ' history-item__content--with-thumb' : ''}">
-              ${
-                showThumb
-                  ? `<div class="history-item__thumb"><img class="pixel-art" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" loading="lazy" /></div>`
-                  : ''
-              }
+            <div class="history-item__content history-item__content--with-thumb">
+              <div class="history-item__thumb">
+                <img class="pixel-art" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" loading="lazy" />
+              </div>
               <div class="history-item__text">
                 <p class="history-item__desc">${escapeHtml(summary)}</p>
                 <ul class="patch-list">
@@ -702,8 +776,10 @@
   }
 
   function initUpdatesSection() {
+    // Render inmediato desde respaldo embebido: la sección JAMÁS queda vacía
     renderUpdatesSection();
-    const url = (CONFIG.newsApiUrl || './api/news.json') + '?t=' + Date.now();
+    const baseApi = (CONFIG.newsApiUrl || './api/news.json').replace(/^\//, './');
+    const url = `${baseApi}?v=${ASSET_VERSION}`;
     fetch(url, { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -713,12 +789,12 @@
         }
       })
       .catch(() => {
-        // Mantiene fallback embebido si se abre offline/file://
+        // Mantiene respaldo embebido
       });
   }
 
   /* ------------------------------------------------------------------------
-     4. Modals (Lightbox & Feedback Modal)
+     5. Modals (Lightbox & Feedback Modal)
      ------------------------------------------------------------------------ */
   function syncBodyModalLock() {
     const anyOpen = Array.from(document.querySelectorAll('.modal')).some((m) => !m.hidden);
@@ -783,7 +859,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Feedback Form (Web3Forms + Automatic Copy / Mailto Fallback)
+     6. Feedback Form (Web3Forms + Automatic Copy / Mailto Fallback)
      ------------------------------------------------------------------------ */
   function getChoiceLabel(group, value) {
     const map = {
@@ -1007,7 +1083,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Subtle Nocturnal Starfield Canvas (Lightweight 16-Bit Atmosphere)
+     7. Subtle Nocturnal Starfield Canvas
      ------------------------------------------------------------------------ */
   function initNightSky() {
     const canvas = document.getElementById('sky-canvas');
@@ -1087,6 +1163,7 @@
     initNightSky();
 
     if (page === 'home') {
+      initHeroVideo();
       initUpdatesSection();
       initScreenshotsGallery();
       initModals();

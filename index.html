@@ -20,18 +20,18 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
 
-  <!-- Google Fonts: Silkscreen (pixel titles/buttons) + Inter (clean readable copy) -->
+  <!-- Google Fonts: Silkscreen (pixel titles/badges/CTAs) + Inter (clean readable copy) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=1.2.2" />
 </head>
 <body data-page="home">
   <canvas id="sky-canvas" aria-hidden="true"></canvas>
 
   <div class="page-shell">
-    <!-- STICKY COMPACT NAVBAR (56px) -->
+    <!-- STICKY COMPACT NAVBAR (56px, 1 sola fila) -->
     <header class="navbar">
       <div class="container navbar__inner">
         <a class="navbar__brand" href="#top" aria-label="NOCTRA">
@@ -47,7 +47,7 @@
 
         <div class="navbar__right">
           <nav class="navbar__links" aria-label="Navegación principal">
-            <a class="navbar__link" href="#gameplay" data-i18n="navGameplay">GAMEPLAY</a>
+            <a class="navbar__link" href="#gameplay" data-i18n="navGameplay">CAPTURAS</a>
             <a class="navbar__link" href="#updates" data-i18n="navUpdates">UPDATES</a>
             <a class="navbar__link" href="#install" data-i18n="navInstall">INSTALAR</a>
           </nav>
@@ -62,49 +62,68 @@
     </header>
 
     <main id="top">
-      <!-- BLOQUE 1: UN SOLO HERO LIMPIO (Above the Fold en 390x844 y 1280x800) -->
+      <!-- BLOQUE 1: VIDEO OFICIAL DE NOCTRA COMO ELEMENTO #1 DEL HERO + CTA DORADO -->
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero__visual">
-          <img
-            class="hero__img pixel-art"
-            src="./assets/branding/banner-hero.png"
-            alt="NOCTRA — Pixel art 16-bit survival horror"
-            fetchpriority="high"
-          />
-        </div>
+        <div class="container hero__layout">
+          <!-- Video protagonista 9:16 primero arriba -->
+          <div class="hero__media">
+            <div class="hero-video-frame" id="hero-video-frame">
+              <video
+                id="hero-video"
+                class="hero-video-frame__video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                poster="./assets/branding/banner-hero.png"
+                aria-label="Video oficial de NOCTRA Android"
+              ></video>
 
-        <div class="container hero__content">
-          <span class="badge badge--gold" id="hero-badge" data-i18n="heroBadge">ANDROID BETA · v1.2.0</span>
-          <h1 class="hero__title" id="hero-title">NOCTRA</h1>
-          <p class="hero__hook" data-i18n="heroHook">
-            Sobrevive a la noche. 9 héroes, oscuridad total y terror pixel art 16-bit para Android.
-          </p>
+              <button
+                type="button"
+                id="hero-audio-toggle"
+                class="audio-toggle-btn"
+                aria-pressed="false"
+                data-i18n="soundOff"
+              >🔇 ACTIVAR SONIDO</button>
+            </div>
+          </div>
 
-          <div class="hero__cta-box">
-            <a
-              id="apk-download-btn"
-              class="btn btn--primary hero__cta-btn"
-              href="./downloads/NOCTRA-v1.2.0.apk"
-              download="NOCTRA-v1.2.0.apk"
-            >
-              <svg class="btn__icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-                <rect x="7" y="1" width="2" height="8" fill="#090D16" />
-                <rect x="5" y="7" width="6" height="2" fill="#090D16" />
-                <rect x="6" y="9" width="4" height="2" fill="#090D16" />
-                <rect x="7" y="11" width="2" height="1" fill="#090D16" />
-                <rect x="2" y="13" width="12" height="2" fill="#090D16" />
-              </svg>
-              <span id="apk-download-label">DESCARGAR APK · v1.2.0 (17.8 MB)</span>
-            </a>
-
-            <p class="hero__submeta" data-i18n="heroSubmeta">
-              Android 8.0+ · Actualizaciones automáticas dentro del juego
+          <!-- Insignia, título, gancho corto y CTA dorado sólido -->
+          <div class="hero__info">
+            <span class="badge badge--gold" id="hero-badge" data-i18n="heroBadge">ANDROID BETA · v1.2.0</span>
+            <h1 class="hero__title" id="hero-title">NOCTRA</h1>
+            <p class="hero__hook" data-i18n="heroHook">
+              Sobrevive a la noche. 9 héroes, oscuridad total y terror pixel art 16-bit para Android.
             </p>
+
+            <div class="hero__cta-box">
+              <a
+                id="apk-download-btn"
+                class="btn-download-apk"
+                href="./downloads/NOCTRA-v1.2.0.apk"
+                download="NOCTRA-v1.2.0.apk"
+              >
+                <svg class="btn__icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="7" y="1" width="2" height="8" fill="#090D16" />
+                  <rect x="5" y="7" width="6" height="2" fill="#090D16" />
+                  <rect x="6" y="9" width="4" height="2" fill="#090D16" />
+                  <rect x="7" y="11" width="2" height="1" fill="#090D16" />
+                  <rect x="2" y="13" width="12" height="2" fill="#090D16" />
+                </svg>
+                <span id="apk-download-label">DESCARGAR APK · v1.2.0 (17.8 MB)</span>
+              </a>
+
+              <p class="hero__submeta" data-i18n="heroSubmeta">
+                Android 8.0+ · Actualizaciones automáticas dentro del juego
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- BLOQUE 2: CAPTURAS REALES DEL JUEGO -->
+      <!-- BLOQUE 2: CAPTURAS REALES DEL JUEGO (1 tarjeta limpia centrada en móvil, 3 cols en PC) -->
       <section class="section" id="gameplay" aria-labelledby="gameplay-title">
         <div class="container">
           <div class="section__head">
@@ -123,15 +142,15 @@
             </div>
 
             <div class="carousel-controls" id="carousel-controls">
-              <button type="button" class="carousel-arrow" id="carousel-prev" aria-label="Anterior">‹</button>
+              <button type="button" class="carousel-arrow" id="carousel-prev" aria-label="Captura anterior">◀</button>
               <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Capturas"></div>
-              <button type="button" class="carousel-arrow" id="carousel-next" aria-label="Siguiente">›</button>
+              <button type="button" class="carousel-arrow" id="carousel-next" aria-label="Siguiente captura">▶</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- BLOQUE 3: UPDATES / NEWS COMPACTO Y ESCANEABLE (api/news.json) -->
+      <!-- BLOQUE 3: UPDATES / NEWS (./api/news.json + respaldo embebido garantizado) -->
       <section class="section" id="updates" aria-labelledby="updates-title">
         <div class="container">
           <div class="section__head">
@@ -145,24 +164,24 @@
           </div>
 
           <div id="featured-update-slot">
-            <!-- Última actualización destacada (v1.2.0) -->
+            <!-- Tarjeta destacada v1.2.0 -->
           </div>
 
           <div class="updates-history" id="updates-history-wrap">
             <h3 class="updates-history__heading" data-i18n="updatesHistoryTitle">HISTORIAL DE ACTUALIZACIONES</h3>
-            <div id="updates-history-list" class="updates-history">
-              <!-- Filas colapsables (acordeón) para versiones anteriores -->
+            <div id="updates-history-list" class="updates-history__list">
+              <!-- Acordeón estilizado v1.1.0 y v1.0.0 -->
             </div>
           </div>
         </div>
       </section>
 
-      <!-- BLOQUE 4: INSTALACIÓN RÁPIDA (3 PASOS) + BARRA DE FEEDBACK EN MODAL -->
+      <!-- BLOQUE 4: CÓMO INSTALAR EN 3 PASOS + MODAL DE FEEDBACK -->
       <section class="section" id="install" aria-labelledby="install-title">
         <div class="container">
           <div class="section__head">
             <div>
-              <h2 class="section__title" id="install-title" data-i18n="installTitle">INSTALACIÓN RÁPIDA</h2>
+              <h2 class="section__title" id="install-title" data-i18n="installTitle">CÓMO INSTALAR EN 3 PASOS</h2>
               <p class="section__subtitle" data-i18n="installSub">
                 Instala el APK en menos de un minuto en cualquier celular Android.
               </p>
@@ -170,10 +189,10 @@
             <span class="badge badge--gold">ANDROID APK</span>
           </div>
 
-          <div class="install-card">
-            <article class="install-step">
-              <div class="install-step__num" aria-hidden="true">1</div>
-              <div>
+          <div class="install-grid">
+            <article class="install-step-card">
+              <div class="install-step__badge" aria-hidden="true">1</div>
+              <div class="install-step__content">
                 <h3 class="install-step__title" data-i18n="step1Title">Descarga el APK</h3>
                 <p class="install-step__body" data-i18n-html="step1Body">
                   Toca el botón dorado arriba y elige <strong>Descargar de todos modos</strong> si Chrome muestra un aviso estándar.
@@ -181,9 +200,9 @@
               </div>
             </article>
 
-            <article class="install-step">
-              <div class="install-step__num" aria-hidden="true">2</div>
-              <div>
+            <article class="install-step-card">
+              <div class="install-step__badge" aria-hidden="true">2</div>
+              <div class="install-step__content">
                 <h3 class="install-step__title" data-i18n="step2Title">Permite apps desconocidas</h3>
                 <p class="install-step__body" data-i18n-html="step2Body">
                   Abre el archivo descargado y activa <strong>Instalar apps desconocidas</strong> para tu navegador la primera vez.
@@ -191,9 +210,9 @@
               </div>
             </article>
 
-            <article class="install-step">
-              <div class="install-step__num" aria-hidden="true">3</div>
-              <div>
+            <article class="install-step-card">
+              <div class="install-step__badge" aria-hidden="true">3</div>
+              <div class="install-step__content">
                 <h3 class="install-step__title" data-i18n="step3Title">Instala y juega</h3>
                 <p class="install-step__body" data-i18n-html="step3Body">
                   Toca <strong>Instalar</strong> y listo. Las futuras actualizaciones se descargan automáticamente dentro del juego.
@@ -202,7 +221,7 @@
             </article>
           </div>
 
-          <!-- Barra discreta de comunidad / feedback modal -->
+          <!-- Barra discreta de feedback (abre modal) -->
           <div class="community-bar">
             <p class="community-bar__copy">
               <strong data-i18n="communityTitle">¿Encontraste un bug o tienes sugerencias?</strong>
@@ -228,7 +247,7 @@
             download="NOCTRA-v1.2.0.apk"
             data-i18n="footerDownloadLink"
           >Descargar APK</a>
-          <a class="footer__link" href="privacy.html" data-i18n="privacyLink">Política de Privacidad</a>
+          <a class="footer__link" href="./privacy.html" data-i18n="privacyLink">Política de Privacidad</a>
         </div>
       </div>
     </footer>
@@ -345,7 +364,7 @@
     </div>
   </div>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="./config.js?v=1.2.2"></script>
+  <script src="./app.js?v=1.2.2"></script>
 </body>
 </html>
