@@ -1,18 +1,18 @@
 ﻿/**
- * NOCTRA — Configuración central del sitio oficial y Updates Hub (v1.2.0)
+ * NOCTRA — Configuración central del sitio oficial y Updates Hub (v1.2.1)
  * Edita este archivo para actualizar versión, enlaces de descarga, video Hero y formulario.
  */
 window.NOCTRA_CONFIG = {
-  version: "v1.2.0",
-  versionCode: 2,
-  releaseDate: "27 Diciembre 2026",
-  releaseDateEn: "December 27, 2026",
-  apkSize: "17.8 MB",
+  version: "v1.2.1",
+  versionCode: 3,
+  releaseDate: "28 Diciembre 2026",
+  releaseDateEn: "December 28, 2026",
+  apkSize: "29.4 MB",
   androidMin: "Android 8.0+",
 
-  // Enlace directo al APK v1.2.0 compilado dentro del sitio
-  apkDownloadUrl: "./downloads/NOCTRA-v1.2.0.apk",
-  apkFileName: "NOCTRA-v1.2.0.apk",
+  // Enlace directo al APK v1.2.1 compilado dentro del sitio
+  apkDownloadUrl: "./downloads/NOCTRA-v1.2.1.apk",
+  apkFileName: "NOCTRA-v1.2.1.apk",
   newsApiUrl: "./api/news.json",
 
   // Animación vertical 9:16 protagonista del Hero
@@ -52,20 +52,20 @@ window.NOCTRA_CONFIG = {
 
   changelog: [
     {
-      es: "Nivel 3 completo — Escape del Hospital: 10 pisos a oscuras (8 arquitecturas hospitalarias únicas 8F–1F, Laboratorio Strain Zero B1 y Parking Lot B2).",
-      en: "Full Level 3 — Hospital Escape: 10 pitch-dark floors (8 unique hospital layouts 8F–1F, B1 Strain Zero Lab, and B2 Parking Lot)."
+      es: "Banda sonora industrial 16-bit dinámica con crossfade suave, botón mute en lobby/pausa y pausa automática en segundo plano.",
+      en: "Dynamic 16-bit industrial soundtrack with smooth crossfades, lobby/pause mute button, and automatic background pause."
     },
     {
-      es: "Nivel 2 mejorado: 1 bidón = 1 generador, final con diálogo dinámico al 3/3 y huida por la puerta de la caseta.",
-      en: "Level 2 upgraded: strict 1 jerrycan = 1 generator, 3/3 dynamic hero dialogue, and stairwell door escape ending."
+      es: "Nueva pantalla de carga 100% propia de la radio de emergencia + safe-area superior optimizado para Android.",
+      en: "New 100% original emergency radio loading screen + Android upper safe-area layout fix."
     },
     {
-      es: "Dificultad real con Corredores rápidos, Brutos resistentes, navegación interior BFS y mecánica anti-camper de 5 segundos.",
-      en: "True high difficulty with fast Sprinters, knockback-resistant Brutes, indoor BFS pathfinding, and 5-second anti-camper hordes."
+      es: "Tienda del Mercader renovada: cartas orgánicas dentro de la manta borgoña con zoom interior y tour guiado de 6 pasos.",
+      en: "Overhauled Merchant Shop: organic hero cards fitted inside the burgundy cloth mat with in-mat zoom and 6-step guided tour."
     },
     {
-      es: "Identidad oficial (logo N dorado), pantalla de carga animada y sistema de actualizaciones in-game (OTA + Noticias).",
-      en: "Official branding (golden N icon), animated loading screen, and live in-game OTA updates + News feed."
+      es: "Hospital Nivel 3 (pista en sangre en 4F, bloqueo de escaleras y teclado con '?') y fix definitivo de Nora sin armas.",
+      en: "Hospital Level 3 (Floor 4F blood clue, terminal stairwell locks & '?' keypad hints) and definitive Nora no-weapons fix."
     }
   ]
 };

@@ -6,17 +6,17 @@
 (function () {
   'use strict';
 
-  const ASSET_VERSION = '1.2.2';
+  const ASSET_VERSION = '1.2.3';
 
   const CONFIG = window.NOCTRA_CONFIG || {
-    version: 'v1.2.0',
-    versionCode: 2,
-    releaseDate: '27 Diciembre 2026',
-    releaseDateEn: 'December 27, 2026',
-    apkSize: '17.8 MB',
+    version: 'v1.2.1',
+    versionCode: 3,
+    releaseDate: '28 Diciembre 2026',
+    releaseDateEn: 'December 28, 2026',
+    apkSize: '29.4 MB',
     androidMin: 'Android 8.0+',
-    apkDownloadUrl: './downloads/NOCTRA-v1.2.0.apk',
-    apkFileName: 'NOCTRA-v1.2.0.apk',
+    apkDownloadUrl: './downloads/NOCTRA-v1.2.1.apk',
+    apkFileName: 'NOCTRA-v1.2.1.apk',
     newsApiUrl: './api/news.json',
     heroVideoPath: './assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4',
     trailerLocalPath: './assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4',
@@ -34,7 +34,7 @@
       navGameplay: 'CAPTURAS',
       navUpdates: 'UPDATES',
       navInstall: 'INSTALAR',
-      heroBadge: 'ANDROID BETA · v1.2.0',
+      heroBadge: 'ANDROID BETA · v1.2.1',
       heroHook: 'Sobrevive a la noche. 9 héroes, oscuridad total y terror pixel art 16-bit para Android.',
       downloadPrefix: 'DESCARGAR APK',
       heroSubmeta: 'Android 8.0+ · Actualizaciones automáticas dentro del juego',
@@ -127,7 +127,7 @@
       navGameplay: 'GAMEPLAY',
       navUpdates: 'UPDATES',
       navInstall: 'INSTALL',
-      heroBadge: 'ANDROID BETA · v1.2.0',
+      heroBadge: 'ANDROID BETA · v1.2.1',
       heroHook: 'Survive the night. 9 heroes, pitch-black survival horror in 16-bit pixel art for Android.',
       downloadPrefix: 'DOWNLOAD APK',
       heroSubmeta: 'Android 8.0+ · Automatic in-app updates',
@@ -268,10 +268,10 @@
   }
 
   function hydrateConfigBindings() {
-    const versionText = CONFIG.version || 'v1.2.0';
-    const sizeText = CONFIG.apkSize || '17.8 MB';
-    const apkHref = CONFIG.apkDownloadUrl || './downloads/NOCTRA-v1.2.0.apk';
-    const apkFile = CONFIG.apkFileName || 'NOCTRA-v1.2.0.apk';
+    const versionText = CONFIG.version || 'v1.2.1';
+    const sizeText = CONFIG.apkSize || '29.4 MB';
+    const apkHref = CONFIG.apkDownloadUrl || './downloads/NOCTRA-v1.2.1.apk';
+    const apkFile = CONFIG.apkFileName || 'NOCTRA-v1.2.1.apk';
 
     document.querySelectorAll('[data-config="version"]').forEach((el) => {
       el.textContent = versionText;
@@ -603,6 +603,32 @@
      4. Dynamic UPDATES / NEWS (./api/news.json?v=1.2.2 + Guaranteed Fallback)
      ------------------------------------------------------------------------ */
   let cachedNewsItems = [
+    {
+      id: 'v1-2-1-soundtrack-merchant-polish',
+      version: 'v1.2.1',
+      date: '2026-12-28',
+      tag: 'MAJOR UPDATE',
+      localImage: './assets/branding/banner-hero.png',
+      image: './assets/branding/banner-hero.png',
+      titleEs: 'Banda Sonora 16-bit, Mercader & Pulido Pre-Lanzamiento',
+      titleEn: '16-bit Soundtrack, Merchant Overhaul & Pre-Launch Polish',
+      summaryEs:
+        'Nueva banda sonora industrial 16-bit dinámica, pantalla de carga original de la radio de emergencia, pista en sangre y códigos del Hospital, cartas orgánicas en la manta + tour del Mercader y fix de Nora.',
+      summaryEn:
+        'New dynamic 16-bit industrial soundtrack, 100% original emergency radio loading screen, Hospital Floor 4F blood clue & terminal locks, organic cloth hero cards + Merchant tour, and Nora fix.',
+      highlightsEs: [
+        'Banda sonora dinámica 16-bit con crossfade suave, botón mute pixel art y pausa automática en segundo plano.',
+        'Nueva pantalla de carga 100% propia con diorama circular de radio de emergencia y animación NOW LOADING...',
+        'Hospital Nivel 3: pista en sangre en 4F ([🖥️] = [🔑] / 4F → 1F), escaleras bloqueadas hasta leer la terminal y teclado con "?".',
+        'Tienda del Mercader: cartas orgánicas dentro de la manta borgoña con zoom interior, tour guiado de 6 pasos y fix de Nora.'
+      ],
+      highlightsEn: [
+        'Dynamic 16-bit soundtrack with smooth crossfades, pixel-art mute toggle, and automatic background pause.',
+        '100% original loading screen with the emergency radio diorama and animated NOW LOADING... text.',
+        'Hospital Level 3: Floor 4F blood clue ([🖥️] = [🔑] / 4F → 1F), locked stairwells until floor terminal is read, and "?" keypad hints.',
+        'Merchant Shop: organic cards strictly inside the burgundy cloth mat with in-mat zoom, 6-step guided tour, and Nora fix.'
+      ]
+    },
     {
       id: 'v1-2-0-hospital-escape',
       version: 'v1.2.0',

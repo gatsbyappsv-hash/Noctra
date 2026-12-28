@@ -1,5 +1,31 @@
 [
   {
+    "id": "v1-2-1-soundtrack-merchant-polish",
+    "version": "v1.2.1",
+    "date": "2026-12-28",
+    "tag": "MAJOR UPDATE",
+    "image": "https://gatsbyappsv-hash.github.io/Noctra/assets/branding/banner-hero.png",
+    "localImage": "./assets/branding/banner-hero.png",
+    "titleEs": "Banda Sonora 16-bit, Mercader & Pulido Pre-Lanzamiento",
+    "titleEn": "16-bit Soundtrack, Merchant Overhaul & Pre-Launch Polish",
+    "summaryEs": "Nueva banda sonora industrial 16-bit dinámica con crossfade suave, pantalla de carga 100% propia de la radio de emergencia, pista en sangre y lógica estricta de códigos en el Hospital, cartas orgánicas en la manta del Mercader con tour guiado y fix definitivo de Nora.",
+    "summaryEn": "New dynamic 16-bit industrial soundtrack with smooth crossfades, 100% original emergency radio loading screen, Hospital Floor 4F blood clue & terminal puzzle logic, organic hero cards inside the Merchant's burgundy cloth + guided tour, and critical Nora fix.",
+    "highlightsEs": [
+      "Banda sonora dinámica 16-bit en todo el juego (menú, ciudad, hospital oscuro y escape), botón mute pixel art y pausa automática en segundo plano.",
+      "Pantalla de carga 100% propia con diorama circular de la radio de emergencia y animación pixel art NOW LOADING...",
+      "Hospital Nivel 3: pista en sangre en Piso 4F ([🖥️] = [🔑] / 4F → 1F), escaleras bloqueadas hasta leer cada terminal y teclado de 1F mostrando '?' en dígitos pendientes.",
+      "Tienda del Mercader: cartas orgánicas compactas dentro del marco dorado de la manta con zoom interior y tour interactivo de 6 pasos.",
+      "Fix de Nora y Safe-Area Android: Nora ya no equipa ni dispara armas principales ni recibe cartas de arma; cabeceras ajustadas al notch/barra de estado."
+    ],
+    "highlightsEn": [
+      "Dynamic 16-bit soundtrack across all modes (menu, city, dark hospital, escape) with pixel-art mute toggle and background auto-pause.",
+      "100% original loading screen featuring the emergency radio diorama and animated pixel-art NOW LOADING... text.",
+      "Hospital Level 3: Floor 4F blood pictogram clue ([🖥️] = [🔑] / 4F → 1F), locked stairwells until each terminal is read, and 1F keypad '?' masking.",
+      "Merchant Shop: compact organic cards strictly fitted inside the golden-stitched burgundy mat with in-mat zoom and a 6-step guided Merchant tour.",
+      "Nora fix & Android Safe-Area: Nora no longer holds/fires firearms or receives primary-weapon cards; top bars padded cleanly for Android status bars."
+    ]
+  },
+  {
     "id": "v1-2-0-hospital-escape",
     "version": "v1.2.0",
     "date": "2026-12-27",

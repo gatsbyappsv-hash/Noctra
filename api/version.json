@@ -1,8 +1,8 @@
 {
-  "latestWebVersion": "1.2.0",
-  "minNativeVersionCode": 2,
-  "bundleUrl": "https://gatsbyappsv-hash.github.io/Noctra/updates/noctra-web-1.2.0.zip",
-  "apkUrl": "https://gatsbyappsv-hash.github.io/Noctra/downloads/NOCTRA-v1.2.0.apk",
-  "changelogEs": "Logo oficial, pantalla de carga animada, Nivel 2: Azotea del Hospital, Nivel 3: Escape del Hospital (10 pisos + Strain Zero + Parking) y actualizaciones in-game.",
-  "changelogEn": "Official logo, animated loading screen, Level 2: Hospital Rooftop, Level 3: Hospital Escape (10 floors + Strain Zero + Parking) & in-game updates."
+  "latestWebVersion": "1.2.1",
+  "minNativeVersionCode": 3,
+  "bundleUrl": "https://gatsbyappsv-hash.github.io/Noctra/updates/noctra-web-1.2.1.zip",
+  "apkUrl": "https://gatsbyappsv-hash.github.io/Noctra/downloads/NOCTRA-v1.2.1.apk",
+  "changelogEs": "Banda sonora dinámica 16-bit, pantalla de carga original de la radio, pista en sangre y códigos del Hospital, cartas orgánicas en la manta + tour del Mercader y fix de Nora.",
+  "changelogEn": "Dynamic 16-bit soundtrack, original emergency radio loading screen, Hospital blood clue & terminal puzzle, organic cloth cards + Merchant tour, and Nora fix."
 }
