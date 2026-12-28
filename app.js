@@ -25,8 +25,8 @@
 
   const I18N = {
     es: {
-      pageTitleHome: 'NOCTRA v1.2.0 — Oficial Android',
-      pageTitlePrivacy: 'NOCTRA Política de Privacidad',
+      pageTitleHome: 'NOCTRA',
+      pageTitlePrivacy: 'NOCTRA',
       navGameplay: 'GAMEPLAY',
       navUpdates: 'UPDATES',
       navInstall: 'INSTALAR',
@@ -116,8 +116,8 @@
       privContactEmailLabel: 'Correo electrónico:'
     },
     en: {
-      pageTitleHome: 'NOCTRA v1.2.0 — Official Android',
-      pageTitlePrivacy: 'NOCTRA Privacy Policy',
+      pageTitleHome: 'NOCTRA',
+      pageTitlePrivacy: 'NOCTRA',
       navGameplay: 'GAMEPLAY',
       navUpdates: 'UPDATES',
       navInstall: 'INSTALL',
