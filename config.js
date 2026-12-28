@@ -1,30 +1,28 @@
 ﻿/**
- * NOCTRA — Configuración central del sitio oficial y Beta Tester Hub
+ * NOCTRA — Configuración central del sitio oficial y Updates Hub (v1.2.0)
  * Edita este archivo para actualizar versión, enlaces de descarga, video Hero y formulario.
  */
 window.NOCTRA_CONFIG = {
-  version: "Beta 0.1",
-  versionCode: 1,
-  releaseDate: "Diciembre 2026",
-  releaseDateEn: "December 2026",
-  apkSize: "8.1 MB",
+  version: "v1.2.0",
+  versionCode: 2,
+  releaseDate: "27 Diciembre 2026",
+  releaseDateEn: "December 27, 2026",
+  apkSize: "17.8 MB",
   androidMin: "Android 8.0+",
 
-  // Enlace directo al APK compilado dentro del sitio
-  apkDownloadUrl: "./downloads/noctra-beta.apk",
+  // Enlace directo al APK v1.2.0 compilado dentro del sitio
+  apkDownloadUrl: "./downloads/NOCTRA-v1.2.0.apk",
+  apkFileName: "NOCTRA-v1.2.0.apk",
+  newsApiUrl: "./api/news.json",
 
-  // Animación vertical 9:16 protagonista del Hero (ruta relativa exacta para GitHub Pages)
+  // Animación vertical 9:16 protagonista del Hero
   heroVideoPath: "./assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4",
   trailerLocalPath: "./assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4",
   youtubeTrailerId: "",
 
-  // Feedback (Web3Forms):
-  // - Obtén una clave gratuita en https://web3forms.com/ y pégala aquí.
-  // - Si queda vacía, el formulario ofrece copiar el reporte formateado o abrir correo (mailto:).
   web3formsAccessKey: "",
   contactEmail: "contacto@noctragame.com",
 
-  // Capturas reales del juego dentro de assets/
   screenshots: [
     {
       id: "combat",
@@ -52,23 +50,22 @@ window.NOCTRA_CONFIG = {
     }
   ],
 
-  // Novedades de esta versión Beta (4 cambios actuales en ES y EN)
   changelog: [
     {
-      es: "Defensa nocturna junto a la fogata: protege la llama central mientras resistes oleadas cada vez más intensas.",
-      en: "Campfire night defense: guard the central flame while surviving increasingly intense waves."
+      es: "Nivel 3 completo — Escape del Hospital: 10 pisos a oscuras (8 arquitecturas hospitalarias únicas 8F–1F, Laboratorio Strain Zero B1 y Parking Lot B2).",
+      en: "Full Level 3 — Hospital Escape: 10 pitch-dark floors (8 unique hospital layouts 8F–1F, B1 Strain Zero Lab, and B2 Parking Lot)."
     },
     {
-      es: "Habilidades y cartas de subida de nivel: combina mejoras activas y pasivas para armar tu estrategia en cada partida.",
-      en: "Level-up skills and ability cards: combine active and passive upgrades to shape your build each run."
+      es: "Nivel 2 mejorado: 1 bidón = 1 generador, final con diálogo dinámico al 3/3 y huida por la puerta de la caseta.",
+      en: "Level 2 upgraded: strict 1 jerrycan = 1 generator, 3/3 dynamic hero dialogue, and stairwell door escape ending."
     },
     {
-      es: "Jefe Ácido y secuencia de rescate: nuevo enfrentamiento final con patrones de ataque y misión de rescate.",
-      en: "Acid Boss & rescue sequence: new boss encounter with unique attack patterns and a rescue objective."
+      es: "Dificultad real con Corredores rápidos, Brutos resistentes, navegación interior BFS y mecánica anti-camper de 5 segundos.",
+      en: "True high difficulty with fast Sprinters, knockback-resistant Brutes, indoor BFS pathfinding, and 5-second anti-camper hordes."
     },
     {
-      es: "Controles táctiles verticales optimizados para jugar con una sola mano en pantallas Android.",
-      en: "Vertical touch controls tuned for responsive one-handed gameplay on Android screens."
+      es: "Identidad oficial (logo N dorado), pantalla de carga animada y sistema de actualizaciones in-game (OTA + Noticias).",
+      en: "Official branding (golden N icon), animated loading screen, and live in-game OTA updates + News feed."
     }
   ]
 };

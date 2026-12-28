@@ -27,12 +27,18 @@
 
   const I18N = {
     es: {
-      pageTitleHome: 'NOCTRA Beta Oficial Android',
+      pageTitleHome: 'NOCTRA v1.2.0 — Oficial Android',
       pageTitlePrivacy: 'NOCTRA Política de Privacidad',
-      downloadCta: 'DESCARGAR APK (ANDROID)',
+      navUpdates: 'UPDATES / NEWS',
+      heroKeyartCaption: '3 NIVELES DE HISTORIA • SUPERVIVENCIA INFINITA • 9 HÉROES',
+      updatesSectionTitle: 'UPDATES / NEWS',
+      updatesHistoryTitle: 'HISTORIAL DE ACTUALIZACIONES',
+      patchNotesLabel: 'NOTAS DEL PARCHE',
+      downloadApkShort: 'DESCARGAR APK',
+      downloadCta: 'DESCARGAR APK v1.2.0 (ANDROID)',
       feedbackCta: 'Enviar Feedback',
       howToInstallCta: 'Cómo instalar',
-      heroNotice: 'Versión de prueba cerrada para amigos y testers',
+      heroNotice: 'Actualizaciones OTA automáticas dentro de la app • Android APK oficial',
       soundOff: '🔇 ACTIVAR SONIDO',
       soundOn: '🔊 SONIDO',
       mediaBadge: 'VERTICAL 9:16',
@@ -113,12 +119,18 @@
       privContactEmailLabel: 'Correo electrónico:'
     },
     en: {
-      pageTitleHome: 'NOCTRA Official Android Beta',
+      pageTitleHome: 'NOCTRA v1.2.0 — Official Android',
       pageTitlePrivacy: 'NOCTRA Privacy Policy',
-      downloadCta: 'DOWNLOAD APK (ANDROID)',
+      navUpdates: 'UPDATES / NEWS',
+      heroKeyartCaption: '3 STORY LEVELS • ENDLESS SURVIVAL • 9 HEROES',
+      updatesSectionTitle: 'UPDATES / NEWS',
+      updatesHistoryTitle: 'UPDATE HISTORY',
+      patchNotesLabel: 'PATCH NOTES',
+      downloadApkShort: 'DOWNLOAD APK',
+      downloadCta: 'DOWNLOAD APK v1.2.0 (ANDROID)',
       feedbackCta: 'Send Feedback',
       howToInstallCta: 'How to install',
-      heroNotice: 'Closed beta test build for friends & testers',
+      heroNotice: 'Automatic in-app OTA updates • Official Android APK',
       soundOff: '🔇 UNMUTE SOUND',
       soundOn: '🔊 SOUND',
       mediaBadge: 'VERTICAL 9:16',
@@ -272,20 +284,21 @@
     if (page === 'home') {
       updateAudioToggleLabel();
       renderChangelog();
+      renderUpdatesSection();
       updateGalleryText();
     }
   }
 
   function hydrateConfigBindings() {
-    const versionText = CONFIG.version || 'Beta 0.1';
+    const versionText = CONFIG.version || 'v1.2.0';
     document.querySelectorAll('[data-config="version"]').forEach((el) => {
       el.textContent = versionText;
     });
 
     const apkBtn = document.getElementById('apk-download-btn');
     if (apkBtn) {
-      apkBtn.href = CONFIG.apkDownloadUrl || './downloads/noctra-beta.apk';
-      apkBtn.setAttribute('download', 'noctra-beta.apk');
+      apkBtn.href = CONFIG.apkDownloadUrl || './downloads/NOCTRA-v1.2.0.apk';
+      apkBtn.setAttribute('download', CONFIG.apkFileName || 'NOCTRA-v1.2.0.apk');
       apkBtn.removeAttribute('target');
     }
 
@@ -1024,6 +1037,196 @@
   }
 
   /* ------------------------------------------------------------------------
+     Dynamic UPDATES / NEWS Section (consumes ./api/news.json + local fallback)
+     ------------------------------------------------------------------------ */
+  let cachedNewsItems = [
+    {
+      id: 'v1-2-0-hospital-escape',
+      version: 'v1.2.0',
+      date: '2026-12-27',
+      tag: 'MAJOR UPDATE',
+      localImage: './assets/branding/news-strainzero.png',
+      image: './assets/branding/news-strainzero.png',
+      titleEs: 'Escape del Hospital & Strain Zero',
+      titleEn: 'Hospital Escape & Strain Zero',
+      summaryEs:
+        'Descenso de 10 pisos sin linterna, arquitectura real de hospital con barricadas y camillas, puzzle de códigos (// ENTER CODE \\\\), cámara destrozada de Strain Zero, huida en el Parking Lot y sistema de actualizaciones dentro del juego.',
+      summaryEn:
+        '10-floor descent with no flashlight, real hospital architecture with barricades and gurneys, security code puzzle (// ENTER CODE \\\\), shattered Strain Zero containment lab, Parking Lot escape, and live in-game updates.',
+      highlightsEs: [
+        'Nivel 3 completo: 8 planos arquitectónicos únicos (8F–1F) con habitaciones, quirófanos, urgencias, UCI y cuartos de servidores.',
+        'Puzzle de código aleatorio de 4 dígitos (// ENTER CODE \\\\) en 4 terminales y teclado pixel art 16-bit en el Piso 1F.',
+        'Laboratorio B1 de Strain Zero con tanque destrozado, rastro verde mutágeno y diálogo dinámico del héroe.',
+        'Estacionamiento subterráneo B2 con horda intensa y huida en la camioneta de escape.',
+        'Logo oficial de NOCTRA, pantalla de carga animada y actualizaciones OTA dentro del juego.'
+      ],
+      highlightsEn: [
+        'Full Level 3: 8 unique hospital floorplans (8F–1F) with patient wards, operating rooms, ER, ICU, and server bays.',
+        'Randomized 4-digit security code puzzle (// ENTER CODE \\\\) across 4 terminals and a 16-bit pixel keypad on Floor 1F.',
+        'B1 Strain Zero Laboratory with the shattered containment tank, glowing green ooze trail, and dynamic hero dialogue.',
+        'B2 Underground Parking climax horde and escape pickup truck extraction.',
+        'Official NOCTRA logo, animated loading screen, and in-game OTA update system.'
+      ]
+    },
+    {
+      id: 'v1-1-0-hospital-rooftop',
+      version: 'v1.1.0',
+      date: '2026-12-25',
+      tag: 'NEW LEVEL',
+      localImage: './assets/branding/news-rooftop.png',
+      image: './assets/branding/news-rooftop.png',
+      titleEs: 'Apagón en la Azotea + Cinemática Aérea',
+      titleEn: 'Rooftop Blackout + Aerial Cutscene',
+      summaryEs:
+        'Cinemática del helicóptero con retratos dinámicos de los 9 héroes, choque en la azotea del hospital, oscuridad total bajo el faro rojo de la antena gigante, 3 generadores con gasolina 1:1 y mecánica anti-camper de 5 segundos.',
+      summaryEn:
+        'Helicopter aerial cutscene with dynamic portraits for all 9 heroes, hospital rooftop crash landing, total darkness under the giant red antenna beacon, 3 generators with strict 1:1 fuel logic, and the 5-second anti-camper mechanic.',
+      highlightsEs: [
+        'Cinemática aérea animada a 60 FPS al completar Nivel 1 con diálogos RPG de los 9 personajes jugables.',
+        'Nivel 2: Azotea del Hospital en forma de Π, linterna rota y pulso global rojo de la antena.',
+        'Sistema estricto 1 bidón = 1 generador (60 s acumulables) y nuevo final entrando por la puerta de la caseta.',
+        'Dificultad elevada con Corredores, Brutos resistentes y horda anti-camper al quedarse 5 segundos quieto.'
+      ],
+      highlightsEn: [
+        '60 FPS animated helicopter cutscene after Level 1 with dynamic RPG dialogues for all 9 playable heroes.',
+        'Level 2: Π-shaped Hospital Rooftop with broken flashlight and full-map red antenna alarm pulse.',
+        'Strict 1 jerrycan = 1 generator logic (60s cumulative fueling) and stairwell door unlock escape ending.',
+        'Raised difficulty featuring Sprinters, knockback-resistant Brutes, and 5-second anti-camper ambush hordes.'
+      ]
+    },
+    {
+      id: 'v1-0-0-outbreak-launch',
+      version: 'v1.0.0',
+      date: '2026-12-20',
+      tag: 'LAUNCH',
+      localImage: './assets/branding/banner-hero.png',
+      image: './assets/branding/banner-hero.png',
+      titleEs: 'El Brote & Tienda del Mercader',
+      titleEn: 'The Outbreak & Merchant Shop',
+      summaryEs: 'Lanzamiento inicial con Nivel 1, modo Survival, 9 héroes jugables, sistema de armas y máquina Gachapon.',
+      summaryEn: 'Initial launch with Level 1, endless Survival mode, 9 playable heroes, Armory weapon system, and Gachapon machine.',
+      highlightsEs: [
+        'Nivel 1 ("El Brote"): mantén viva la fogata 3:30 minutos hasta el rescate en helicóptero.',
+        'Modo Supervivencia infinito con oleadas progresivas y jefes cada 20 niveles.',
+        '9 héroes desbloqueables con ultimates exclusivas, Armería en pared de madera, Sobres de armas y Gachapon.'
+      ],
+      highlightsEn: [
+        'Level 1 ("The Outbreak"): keep the campfire burning for 3:30 until helicopter extraction.',
+        'Endless Survival mode with escalating waves and bosses every 20 player levels.',
+        '9 unlockable heroes with unique ultimates, Wooden Wall Armory, Weapon Packs, and Gachapon.'
+      ]
+    }
+  ];
+
+  function escapeNewsHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function resolveNewsImg(item) {
+    return item.localImage || item.image || './assets/branding/banner-hero.png';
+  }
+
+  function renderUpdatesSection() {
+    const featuredSlot = document.getElementById('featured-update-slot');
+    const historyGrid = document.getElementById('updates-history-grid');
+    if (!featuredSlot || !historyGrid || !cachedNewsItems.length) return;
+
+    const isEn = currentLang === 'en';
+    const featured = cachedNewsItems[0];
+    const history = cachedNewsItems.slice(1);
+    const apkHref = CONFIG.apkDownloadUrl || './downloads/NOCTRA-v1.2.0.apk';
+    const apkFile = CONFIG.apkFileName || 'NOCTRA-v1.2.0.apk';
+
+    const fTitle = isEn ? featured.titleEn : featured.titleEs;
+    const fSummary = isEn ? featured.summaryEn : featured.summaryEs;
+    const fHighlights = (isEn ? featured.highlightsEn : featured.highlightsEs) || [];
+
+    featuredSlot.innerHTML = `
+      <article class="pixel-panel featured-update">
+        <div class="featured-update__media">
+          <img
+            class="featured-update__img"
+            src="${escapeNewsHtml(resolveNewsImg(featured))}"
+            alt="${escapeNewsHtml(fTitle)}"
+          />
+          <span class="pixel-badge pixel-badge--gold featured-update__badge">${escapeNewsHtml(featured.tag)}</span>
+        </div>
+        <div class="featured-update__content">
+          <div class="featured-update__meta">
+            <span class="pixel-badge">${escapeNewsHtml(featured.version)}</span>
+            <span class="updates-date">${escapeNewsHtml(featured.date)}</span>
+          </div>
+          <h3 class="featured-update__title">${escapeNewsHtml(fTitle)}</h3>
+          <p class="featured-update__summary">${escapeNewsHtml(fSummary)}</p>
+          <div class="featured-update__notes-label">${escapeNewsHtml(t('patchNotesLabel'))}</div>
+          <ul class="featured-update__list">
+            ${fHighlights.map((h) => `<li>${escapeNewsHtml(h)}</li>`).join('')}
+          </ul>
+          <div class="featured-update__cta">
+            <a class="btn btn--gold" href="${escapeNewsHtml(apkHref)}" download="${escapeNewsHtml(apkFile)}">
+              ${escapeNewsHtml(t('downloadApkShort'))} ${escapeNewsHtml(CONFIG.version || featured.version)} (${escapeNewsHtml(CONFIG.apkSize || '')})
+            </a>
+          </div>
+        </div>
+      </article>
+    `;
+
+    historyGrid.innerHTML = history
+      .map((item) => {
+        const title = isEn ? item.titleEn : item.titleEs;
+        const summary = isEn ? item.summaryEn : item.summaryEs;
+        const highlights = (isEn ? item.highlightsEn : item.highlightsEs) || [];
+        return `
+          <article class="pixel-card update-card">
+            <div class="update-card__media">
+              <img
+                class="update-card__img"
+                src="${escapeNewsHtml(resolveNewsImg(item))}"
+                alt="${escapeNewsHtml(title)}"
+              />
+            </div>
+            <div class="update-card__body">
+              <div class="update-card__meta">
+                <span class="pixel-badge pixel-badge--danger">${escapeNewsHtml(item.tag)}</span>
+                <span class="pixel-badge">${escapeNewsHtml(item.version)}</span>
+                <span class="updates-date">${escapeNewsHtml(item.date)}</span>
+              </div>
+              <h4 class="update-card__title">${escapeNewsHtml(title)}</h4>
+              <p class="update-card__summary">${escapeNewsHtml(summary)}</p>
+              <details class="update-card__details">
+                <summary>${escapeNewsHtml(t('patchNotesLabel'))}</summary>
+                <ul class="update-card__list">
+                  ${highlights.map((h) => `<li>${escapeNewsHtml(h)}</li>`).join('')}
+                </ul>
+              </details>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  function initUpdatesSection() {
+    renderUpdatesSection();
+    const url = (CONFIG.newsApiUrl || './api/news.json') + '?t=' + Date.now();
+    fetch(url, { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          cachedNewsItems = data;
+          renderUpdatesSection();
+        }
+      })
+      .catch(() => {
+        // Keep clean embedded fallback if served offline/file://
+      });
+  }
+
+  /* ------------------------------------------------------------------------
      Bootstrap
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
@@ -1034,6 +1237,7 @@
 
     if (page === 'home') {
       initHeroVideo();
+      initUpdatesSection();
       initScreenshotsGallery();
       initLightbox();
       initFeedbackForm();

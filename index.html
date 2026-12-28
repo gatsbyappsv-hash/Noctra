@@ -4,14 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F1A" />
-  <meta name="description" content="NOCTRA: Juego indie arcade pixel art 16-bit de supervivencia nocturna vertical para Android. Descarga la Beta cerrada y envía tu feedback." />
-  <meta property="og:title" content="NOCTRA Beta Oficial Android" />
-  <meta property="og:description" content="Defiende la fogata, sobrevive la noche y rescata a los perdidos. Descarga la Beta APK para Android." />
+  <meta name="description" content="NOCTRA v1.2.0: Juego indie arcade pixel art 16-bit de supervivencia nocturna vertical para Android. Descarga el APK oficial y consulta las actualizaciones." />
+  <meta property="og:title" content="NOCTRA — Juego Oficial Android (v1.2.0)" />
+  <meta property="og:description" content="Defiende la fogata, cruza la azotea del hospital y escapa del laboratorio de Strain Zero en pixel art 16-bit." />
   <meta property="og:type" content="website" />
-  <title>NOCTRA Beta Oficial Android</title>
+  <meta property="og:image" content="https://gatsbyappsv-hash.github.io/Noctra/assets/branding/portada-noctra.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://gatsbyappsv-hash.github.io/Noctra/assets/branding/portada-noctra.png" />
+  <title>NOCTRA v1.2.0 — Oficial Android</title>
 
-  <!-- Favicon pixel art por defecto (se actualiza a assets/icon.png si existe) -->
-  <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230B0F1A'/%3E%3Crect x='7' y='2' width='2' height='2' fill='%23FFD36B'/%3E%3Crect x='6' y='4' width='4' height='3' fill='%23F0435A'/%3E%3Crect x='5' y='7' width='6' height='4' fill='%23F0435A'/%3E%3Crect x='7' y='6' width='2' height='4' fill='%23FFD36B'/%3E%3Crect x='4' y='11' width='8' height='2' fill='%239FE8FF'/%3E%3C/svg%3E" />
+  <!-- Official Nearest-Neighbor Pixel Art Favicons & PWA Manifest -->
+  <link id="site-favicon" rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
 
   <!-- Google Fonts: Silkscreen + Pixelify Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,24 +37,19 @@
     <header class="topbar">
       <div class="container topbar__inner">
         <a class="brand" href="#top" aria-label="NOCTRA">
-          <span class="brand__icon" id="brand-icon-slot" aria-hidden="true">
-            <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
-              <rect x="7" y="1" width="2" height="2" fill="#FFD36B" />
-              <rect x="6" y="3" width="4" height="2" fill="#F0435A" />
-              <rect x="5" y="5" width="6" height="5" fill="#F0435A" />
-              <rect x="6" y="6" width="4" height="4" fill="#FFD36B" />
-              <rect x="7" y="8" width="2" height="2" fill="#FFF0B8" />
-              <rect x="3" y="11" width="10" height="2" fill="#9FE8FF" />
-              <rect x="5" y="13" width="6" height="1" fill="#455D96" />
-            </svg>
+          <span class="brand__icon" id="brand-icon-slot">
+            <img src="./assets/branding/logo-apk.png" alt="NOCTRA Logo" class="brand__logo-img" />
           </span>
           <span class="brand__text">
             <span class="brand__logo">NOCTRA</span>
-            <span class="pixel-badge pixel-badge--gold" data-config="version">BETA 0.1</span>
+            <span class="pixel-badge pixel-badge--gold" data-config="version">v1.2.0</span>
           </span>
         </a>
 
         <div class="topbar__actions">
+          <nav class="topbar__nav" aria-label="Navegación">
+            <a class="topbar__nav-link" href="#updates" data-i18n="navUpdates">UPDATES / NEWS</a>
+          </nav>
           <div class="lang-toggle" role="group" aria-label="Idioma / Language">
             <button type="button" class="lang-toggle__btn is-active" data-lang-btn="es" aria-pressed="true">ES</button>
             <span class="lang-toggle__sep" aria-hidden="true">|</span>
@@ -58,43 +60,66 @@
     </header>
 
     <main id="top">
-      <!-- 2. HERO PRINCIPAL: ANIMACIÓN NOCTRA 9:16 PROTAGONISTA + CTA INMEDIATO -->
+      <!-- 2. PORTADA OFICIAL 16:9 + HERO KEY-ART + CTA DESCARGA v1.2.0 -->
       <section class="hero" aria-labelledby="hero-title">
         <div class="container">
           <div class="hero__box">
-            <h1 class="sr-only" id="hero-title">NOCTRA Beta Oficial Android</h1>
+            <h1 class="sr-only" id="hero-title">NOCTRA v1.2.0 Oficial Android</h1>
 
-            <!-- Marco compacto 9:16 con la animación oficial en autoplay loop -->
-            <div class="hero-stage">
-              <div class="hero-video-frame" id="hero-video-frame">
-                <video
-                  id="hero-video"
-                  class="hero-video-frame__video"
-                  autoplay
-                  muted
-                  loop
-                  playsinline
-                  preload="auto"
-                  aria-label="Animación oficial de NOCTRA Beta Android"
-                ></video>
+            <!-- Portada oficial limpia 16:9 (NOCTRA) -->
+            <div class="brand-cover pixel-panel">
+              <img
+                class="brand-cover__img"
+                src="./assets/branding/portada-noctra.png"
+                alt="NOCTRA — Portada Oficial 16-bit"
+              />
+            </div>
 
-                <button
-                  type="button"
-                  id="hero-audio-toggle"
-                  class="audio-toggle-btn"
-                  aria-pressed="false"
-                  data-i18n="soundOff"
-                >🔇 ACTIVAR SONIDO</button>
+            <!-- Key-Art oficial 16:9 + Animación vertical 9:16 -->
+            <div class="hero-media-grid">
+              <div class="hero-keyart pixel-card">
+                <img
+                  class="hero-keyart__img"
+                  src="./assets/branding/banner-hero.png"
+                  alt="NOCTRA — Sobrevivientes alrededor de la fogata"
+                />
+                <div class="hero-keyart__caption">
+                  <span class="pixel-badge pixel-badge--gold" data-config="version">v1.2.0</span>
+                  <span class="hero-keyart__sub" data-i18n="heroKeyartCaption">3 NIVELES DE HISTORIA • SUPERVIVENCIA INFINITA • 9 HÉROES</span>
+                </div>
+              </div>
+
+              <div class="hero-stage">
+                <div class="hero-video-frame" id="hero-video-frame">
+                  <video
+                    id="hero-video"
+                    class="hero-video-frame__video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    aria-label="Animación oficial de NOCTRA Android"
+                  ></video>
+
+                  <button
+                    type="button"
+                    id="hero-audio-toggle"
+                    class="audio-toggle-btn"
+                    aria-pressed="false"
+                    data-i18n="soundOff"
+                  >🔇 ACTIVAR SONIDO</button>
+                </div>
               </div>
             </div>
 
-            <!-- CTA principal inmediatamente visible debajo del video -->
+            <!-- CTA principal inmediatamente visible -->
             <div class="hero__cta-wrap">
               <a
                 id="apk-download-btn"
                 class="btn btn--gold btn--block hero__cta-primary"
-                href="./downloads/noctra-beta.apk"
-                download="noctra-beta.apk"
+                href="./downloads/NOCTRA-v1.2.0.apk"
+                download="NOCTRA-v1.2.0.apk"
               >
                 <svg class="btn__icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
                   <rect x="7" y="1" width="2" height="8" fill="#0B0F1A" />
@@ -103,12 +128,15 @@
                   <rect x="7" y="11" width="2" height="1" fill="#0B0F1A" />
                   <rect x="2" y="13" width="12" height="2" fill="#0B0F1A" />
                 </svg>
-                <span data-i18n="downloadCta">DESCARGAR APK (ANDROID)</span>
+                <span data-i18n="downloadCta">DESCARGAR APK v1.2.0 (ANDROID)</span>
               </a>
 
-              <p class="hero__meta" id="hero-meta">Beta 0.1 • 8.1 MB • Android 8.0+</p>
+              <p class="hero__meta" id="hero-meta">v1.2.0 • Android 8.0+</p>
 
               <div class="hero__secondary-row">
+                <a class="btn btn--secondary btn--sm" href="#updates">
+                  <span data-i18n="navUpdates">UPDATES / NEWS</span>
+                </a>
                 <a class="btn btn--secondary btn--sm" href="#feedback">
                   <svg class="btn__icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
                     <rect x="2" y="3" width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" />
@@ -125,8 +153,32 @@
 
             <p class="hero__notice">
               <span class="hero__notice-dot" aria-hidden="true"></span>
-              <span data-i18n="heroNotice">Versión de prueba cerrada para amigos y testers</span>
+              <span data-i18n="heroNotice">Actualizaciones OTA automáticas dentro de la app • Android APK oficial</span>
             </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.5 NUEVA SECCIÓN DINÁMICA: UPDATES / NEWS (consume api/news.json) -->
+      <section class="section" id="updates" aria-labelledby="updates-title">
+        <div class="container">
+          <div class="section__header">
+            <div class="section__title-group">
+              <span class="section__marker section__marker--gold" aria-hidden="true"></span>
+              <h2 class="section__title" id="updates-title" data-i18n="updatesSectionTitle">UPDATES / NEWS</h2>
+            </div>
+            <span class="pixel-badge pixel-badge--gold" data-config="version">v1.2.0</span>
+          </div>
+
+          <div id="featured-update-slot" class="featured-update-slot">
+            <!-- Renderizado dinámicamente desde api/news.json por app.js -->
+          </div>
+
+          <div class="updates-history-head">
+            <h3 class="updates-history-title" data-i18n="updatesHistoryTitle">HISTORIAL DE ACTUALIZACIONES</h3>
+          </div>
+          <div id="updates-history-grid" class="updates-history-grid">
+            <!-- Renderizado dinámicamente desde api/news.json por app.js -->
           </div>
         </div>
       </section>

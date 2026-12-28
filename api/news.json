@@ -1,0 +1,74 @@
+[
+  {
+    "id": "v1-2-0-hospital-escape",
+    "version": "v1.2.0",
+    "date": "2026-12-27",
+    "tag": "MAJOR UPDATE",
+    "image": "https://gatsbyappsv-hash.github.io/Noctra/assets/branding/news-strainzero.png",
+    "localImage": "./assets/branding/news-strainzero.png",
+    "titleEs": "Escape del Hospital & Strain Zero",
+    "titleEn": "Hospital Escape & Strain Zero",
+    "summaryEs": "Descenso de 10 pisos sin linterna, arquitectura real de hospital con barricadas y camillas, puzzle de códigos (// ENTER CODE \\\\), cámara destrozada de Strain Zero, huida en el Parking Lot y sistema de actualizaciones dentro del juego.",
+    "summaryEn": "10-floor descent with no flashlight, real hospital architecture with barricades and gurneys, security code puzzle (// ENTER CODE \\\\), shattered Strain Zero containment lab, Parking Lot escape, and live in-game updates.",
+    "highlightsEs": [
+      "Nivel 3 completo: 8 planos arquitectónicos únicos (8F–1F) con habitaciones, quirófanos, urgencias, UCI y cuartos de servidores.",
+      "Puzzle de código aleatorio de 4 dígitos (// ENTER CODE \\\\) en 4 terminales y teclado pixel art 16-bit en el Piso 1F.",
+      "Laboratorio B1 de Strain Zero con tanque destrozado, rastro verde mutágeno y diálogo dinámico del héroe.",
+      "Estacionamiento subterráneo B2 con horda intensa y huida en la camioneta de escape.",
+      "Logo oficial de NOCTRA, pantalla de carga animada y actualizaciones OTA dentro del juego."
+    ],
+    "highlightsEn": [
+      "Full Level 3: 8 unique hospital floorplans (8F–1F) with patient wards, operating rooms, ER, ICU, and server bays.",
+      "Randomized 4-digit security code puzzle (// ENTER CODE \\\\) across 4 terminals and a 16-bit pixel keypad on Floor 1F.",
+      "B1 Strain Zero Laboratory with the shattered containment tank, glowing green ooze trail, and dynamic hero dialogue.",
+      "B2 Underground Parking climax horde and escape pickup truck extraction.",
+      "Official NOCTRA logo, animated loading screen, and in-game OTA update system."
+    ]
+  },
+  {
+    "id": "v1-1-0-hospital-rooftop",
+    "version": "v1.1.0",
+    "date": "2026-12-25",
+    "tag": "NEW LEVEL",
+    "image": "https://gatsbyappsv-hash.github.io/Noctra/assets/branding/news-rooftop.png",
+    "localImage": "./assets/branding/news-rooftop.png",
+    "titleEs": "Apagón en la Azotea + Cinemática Aérea",
+    "titleEn": "Rooftop Blackout + Aerial Cutscene",
+    "summaryEs": "Cinemática del helicóptero con retratos dinámicos de los 9 héroes, choque en la azotea del hospital, oscuridad total bajo el faro rojo de la antena gigante, 3 generadores con gasolina 1:1 y mecánica anti-camper de 5 segundos.",
+    "summaryEn": "Helicopter aerial cutscene with dynamic portraits for all 9 heroes, hospital rooftop crash landing, total darkness under the giant red antenna beacon, 3 generators with strict 1:1 fuel logic, and the 5-second anti-camper mechanic.",
+    "highlightsEs": [
+      "Cinemática aérea animada a 60 FPS al completar Nivel 1 con diálogos RPG de los 9 personajes jugables.",
+      "Nivel 2: Azotea del Hospital en forma de Π, linterna rota y pulso global rojo de la antena.",
+      "Sistema estricto 1 bidón = 1 generador (60 s acumulables) y nuevo final entrando por la puerta de la caseta.",
+      "Dificultad elevada con Corredores, Brutos resistentes y horda anti-camper al quedarse 5 segundos quieto."
+    ],
+    "highlightsEn": [
+      "60 FPS animated helicopter cutscene after Level 1 with dynamic RPG dialogues for all 9 playable heroes.",
+      "Level 2: Π-shaped Hospital Rooftop with broken flashlight and full-map red antenna alarm pulse.",
+      "Strict 1 jerrycan = 1 generator logic (60s cumulative fueling) and stairwell door unlock escape ending.",
+      "Raised difficulty featuring Sprinters, knockback-resistant Brutes, and 5-second anti-camper ambush hordes."
+    ]
+  },
+  {
+    "id": "v1-0-0-outbreak-launch",
+    "version": "v1.0.0",
+    "date": "2026-12-20",
+    "tag": "LAUNCH",
+    "image": "https://gatsbyappsv-hash.github.io/Noctra/assets/branding/banner-hero.png",
+    "localImage": "./assets/branding/banner-hero.png",
+    "titleEs": "El Brote & Tienda del Mercader",
+    "titleEn": "The Outbreak & Merchant Shop",
+    "summaryEs": "Lanzamiento inicial con Nivel 1, modo Survival, 9 héroes jugables, sistema de armas y máquina Gachapon.",
+    "summaryEn": "Initial launch with Level 1, endless Survival mode, 9 playable heroes, Armory weapon system, and Gachapon machine.",
+    "highlightsEs": [
+      "Nivel 1 ('El Brote'): mantén viva la fogata 3:30 minutos hasta el rescate en helicóptero.",
+      "Modo Supervivencia infinito con oleadas progresivas y jefes cada 20 niveles.",
+      "9 héroes desbloqueables con ultimates exclusivas, Armería en pared de madera, Sobres de armas y Gachapon."
+    ],
+    "highlightsEn": [
+      "Level 1 ('The Outbreak'): keep the campfire burning for 3:30 until helicopter extraction.",
+      "Endless Survival mode with escalating waves and bosses every 20 player levels.",
+      "9 unlockable heroes with unique ultimates, Wooden Wall Armory, Weapon Packs, and Gachapon."
+    ]
+  }
+]
