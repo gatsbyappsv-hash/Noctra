@@ -1,9 +1,9 @@
 {
-  "version": "1.2.3",
-  "latestWebVersion": "1.2.3",
+  "version": "1.2.4",
+  "latestWebVersion": "1.2.4",
   "minNativeVersionCode": 5,
-  "bundleUrl": "https://gatsbyappsv-hash.github.io/Noctra/updates/noctra-web-1.2.3.zip",
-  "apkUrl": "https://gatsbyappsv-hash.github.io/Noctra/downloads/NOCTRA-v1.2.3.apk",
-  "changelogEs": "Remaster visual del Nivel 1, 10 nuevas habilidades universales con 20 íconos 16-bit, nueva economía con Fichas de Gachapon, cartas 16-bit en tienda y personajes, OTA 100% in-app, pantallas de carga aleatorias con consejos y auto-cierre inteligente en segundo plano.",
-  "changelogEn": "Full Level 1 visual remaster, 10 new universal skills with 20 redesigned 16-bit icons, rebalanced economy with Gachapon Tokens, 16-bit cards in Shop & Characters, 100% in-app OTA updates, randomized loading screens with tips & automatic 5-min background cleanup."
+  "bundleUrl": "https://gatsbyappsv-hash.github.io/Noctra/updates/noctra-web-1.2.4.zip",
+  "apkUrl": "https://gatsbyappsv-hash.github.io/Noctra/downloads/NOCTRA-v1.2.4.apk",
+  "changelogEs": "Horda Remasterizada: 8 enemigos rediseñados en pixel art 16-bit chunky, Nivel 4 Autopista Congelada, cinemática final del Nivel 3 y mejoras permanentes en la Tienda.",
+  "changelogEn": "Remastered Horde: 8 chunky 16-bit enemies redesigned, Level 4 Frozen Highway, Level 3 pick-up escape cutscene & Shop Permanent Upgrades."
 }

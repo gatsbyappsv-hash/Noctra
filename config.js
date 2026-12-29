@@ -1,18 +1,18 @@
 ﻿/**
- * NOCTRA — Configuración central del sitio oficial y Updates Hub (v1.2.3)
+ * NOCTRA — Configuración central del sitio oficial y Updates Hub (v1.2.4)
  * Edita este archivo para actualizar versión, enlaces de descarga, video Hero y formulario.
  */
 window.NOCTRA_CONFIG = {
-  version: "v1.2.3",
-  versionCode: 5,
+  version: "v1.2.4",
+  versionCode: 6,
   releaseDate: "29 Diciembre 2026",
   releaseDateEn: "December 29, 2026",
-  apkSize: "32.0 MB",
+  apkSize: "32.8 MB",
   androidMin: "Android 8.0+",
 
-  // Enlace directo al APK v1.2.3 compilado dentro del sitio
-  apkDownloadUrl: "./downloads/NOCTRA-v1.2.3.apk",
-  apkFileName: "NOCTRA-v1.2.3.apk",
+  // Enlace directo al APK v1.2.4 compilado dentro del sitio
+  apkDownloadUrl: "./downloads/NOCTRA-v1.2.4.apk",
+  apkFileName: "NOCTRA-v1.2.4.apk",
   newsApiUrl: "./api/news.json",
 
   // Animación vertical 9:16 protagonista del Hero
@@ -52,24 +52,16 @@ window.NOCTRA_CONFIG = {
 
   changelog: [
     {
-      es: "Remaster visual completo del Nivel 1 (asfalto nevado, edificios, autos, faroles y pinos 16-bit) y sprites in-game pulidos.",
-      en: "Full Level 1 visual remaster (snowy asphalt, buildings, cars, streetlamps & pines) plus refreshed in-game weapon sprites."
+      es: "Rediseño visual completo de los 8 enemigos en estilo pixel art chunky.",
+      en: "Full chunky 16-bit pixel-art redesign for all 8 enemy types."
     },
     {
-      es: "10 nuevas habilidades universales con 20 íconos 16-bit rediseñados y selección aleatoria anti-repetición.",
-      en: "10 new universal level-up skills with 20 redesigned 16-bit icons and anti-repeat random rolls."
+      es: "Animaciones de movimiento, sombras de contacto y efectos de impacto pulidos.",
+      en: "Polished walk wobble, ground contact shadows, and hit-flash feedback."
     },
     {
-      es: "Nueva economía escalable (héroes desde 6,000, Fichas Gachapon cada 200–400 bajas y 2 cofres diarios gratis sin anuncios).",
-      en: "Rebalanced scalable economy (heroes from 6,000, Gachapon Tokens every 200–400 kills, 2 free daily chests with no mock ads)."
-    },
-    {
-      es: "Cartas 16-bit en la Tienda (manta roja con zoom y giro 3D) y en la pestaña Personajes, botón OBJ con pausa y gesto atrás nativo.",
-      en: "16-bit hero cards on the red shop cloth (zoom + 3D flip) and Characters tab, OBJ auto-pause modal, and native Android back gesture."
-    },
-    {
-      es: "Actualizaciones automáticas dentro de la app, pantallas de carga aleatorias con consejos y auto-cierre inteligente en segundo plano.",
-      en: "Seamless in-app OTA updates, randomized loading screens with tips, and automatic background session cleanup."
+      es: "Mayor legibilidad de la horda en oscuridad y rendimiento optimizado.",
+      en: "Sharper horde readability in darkness with optimized rendering."
     }
   ]
 };

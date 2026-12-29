@@ -1,22 +1,22 @@
 /**
- * NOCTRA — App Controller (v1.2.3 • Vanilla ES6, zero build steps)
+ * NOCTRA — App Controller (v1.2.4 • Vanilla ES6, zero build steps)
  * Maneja video Hero 9:16 con control de sonido, i18n (ES/EN), carrusel limpio 1-por-vista,
  * feed dinámico ./api/news.json con respaldo embebido, modal de feedback y cielo sutil.
  */
 (function () {
   'use strict';
 
-  const ASSET_VERSION = '1.2.3';
+  const ASSET_VERSION = '1.2.4';
 
   const CONFIG = window.NOCTRA_CONFIG || {
-    version: 'v1.2.3',
-    versionCode: 5,
+    version: 'v1.2.4',
+    versionCode: 6,
     releaseDate: '29 Diciembre 2026',
     releaseDateEn: 'December 29, 2026',
-    apkSize: '32.0 MB',
+    apkSize: '32.8 MB',
     androidMin: 'Android 8.0+',
-    apkDownloadUrl: './downloads/NOCTRA-v1.2.3.apk',
-    apkFileName: 'NOCTRA-v1.2.3.apk',
+    apkDownloadUrl: './downloads/NOCTRA-v1.2.4.apk',
+    apkFileName: 'NOCTRA-v1.2.4.apk',
     newsApiUrl: './api/news.json',
     heroVideoPath: './assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4',
     trailerLocalPath: './assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4',
@@ -34,7 +34,7 @@
       navGameplay: 'CAPTURAS',
       navUpdates: 'UPDATES',
       navInstall: 'INSTALAR',
-      heroBadge: 'ANDROID BETA · v1.2.3',
+      heroBadge: 'ANDROID BETA · v1.2.4',
       heroHook: 'Sobrevive a la noche. 9 héroes, oscuridad total y terror pixel art 16-bit para Android.',
       downloadPrefix: 'DESCARGAR APK',
       heroSubmeta: 'Android 8.0+ · Actualizaciones automáticas dentro del juego',
@@ -127,7 +127,7 @@
       navGameplay: 'GAMEPLAY',
       navUpdates: 'UPDATES',
       navInstall: 'INSTALL',
-      heroBadge: 'ANDROID BETA · v1.2.3',
+      heroBadge: 'ANDROID BETA · v1.2.4',
       heroHook: 'Survive the night. 9 heroes, pitch-black survival horror in 16-bit pixel art for Android.',
       downloadPrefix: 'DOWNLOAD APK',
       heroSubmeta: 'Android 8.0+ · Automatic in-app updates',
@@ -268,10 +268,10 @@
   }
 
   function hydrateConfigBindings() {
-    const versionText = CONFIG.version || 'v1.2.3';
-    const sizeText = CONFIG.apkSize || '32.0 MB';
-    const apkHref = CONFIG.apkDownloadUrl || './downloads/NOCTRA-v1.2.3.apk';
-    const apkFile = CONFIG.apkFileName || 'NOCTRA-v1.2.3.apk';
+    const versionText = CONFIG.version || 'v1.2.4';
+    const sizeText = CONFIG.apkSize || '32.8 MB';
+    const apkHref = CONFIG.apkDownloadUrl || './downloads/NOCTRA-v1.2.4.apk';
+    const apkFile = CONFIG.apkFileName || 'NOCTRA-v1.2.4.apk';
 
     document.querySelectorAll('[data-config="version"]').forEach((el) => {
       el.textContent = versionText;
@@ -604,31 +604,49 @@
      ------------------------------------------------------------------------ */
   let cachedNewsItems = [
     {
+      id: 'v1-2-4-remastered-horde-enemies',
+      version: 'v1.2.4',
+      date: '2026-12-29',
+      tag: 'MAJOR UPDATE',
+      localImage: './assets/branding/banner-enemigos-v2.png',
+      image: './assets/branding/banner-enemigos-v2.png',
+      titleEs: 'Horda Remasterizada: Nuevos Enemigos 16-Bit',
+      titleEn: 'Remastered Horde: New 16-Bit Enemies',
+      summaryEs: '',
+      summaryEn: '',
+      highlightsEs: [
+        'Rediseño visual completo de los 8 enemigos en estilo pixel art chunky.',
+        'Animaciones de movimiento, sombras de contacto y efectos de impacto pulidos.',
+        'Mayor legibilidad de la horda en oscuridad y rendimiento optimizado.'
+      ],
+      highlightsEn: [
+        'Full chunky 16-bit pixel-art redesign for all 8 enemy types.',
+        'Polished walk wobble, ground contact shadows, and hit-flash feedback.',
+        'Sharper horde readability in darkness with optimized rendering.'
+      ]
+    },
+    {
       id: 'v1-2-3-remaster-skills-economy-ota',
       version: 'v1.2.3',
       date: '2026-12-29',
       tag: 'MAJOR UPDATE',
       localImage: './assets/branding/banner-hero.png',
       image: './assets/branding/banner-hero.png',
-      titleEs: 'Nivel 1 Remasterizado, 10 Habilidades Nuevas, Economía y Parches In-App',
-      titleEn: 'Level 1 Remaster, 10 New Skills, Economy Overhaul & In-App Updates',
-      summaryEs:
-        'Remaster visual completo del Nivel 1, 10 nuevas habilidades universales con 20 íconos 16-bit, nueva economía con Fichas Gachapon, cartas 16-bit en tienda y personajes, OTA 100% in-app y auto-cierre inteligente en segundo plano.',
-      summaryEn:
-        'Full Level 1 visual remaster, 10 new universal skills with 20 redesigned 16-bit icons, rebalanced economy with Gachapon Tokens, 16-bit hero cards in Shop & Characters, seamless in-app OTA updates, and automatic background session cleanup.',
+      titleEs: 'Nivel 1 Remaster, 10 Habilidades y Parches In-App',
+      titleEn: 'Level 1 Remaster, 10 New Skills & In-App Updates',
+      summaryEs: '',
+      summaryEn: '',
       highlightsEs: [
-        'Remaster visual completo del Nivel 1 (asfalto nevado, edificios, autos, faroles y pinos 16-bit) y sprites in-game pulidos.',
-        '10 nuevas habilidades universales con 20 íconos 16-bit rediseñados y selección aleatoria anti-repetición.',
-        'Nueva economía escalable (héroes desde 6,000, Fichas Gachapon cada 200–400 bajas y 2 cofres diarios gratis sin anuncios).',
-        'Cartas 16-bit en la Tienda (manta roja con zoom y giro 3D) y en la pestaña Personajes, botón OBJ con pausa y gesto atrás nativo.',
-        'Actualizaciones automáticas dentro de la app, pantallas de carga aleatorias con consejos y auto-cierre inteligente en segundo plano.'
+        'Nivel 1 remasterizado con nuevos gráficos 16-bit.',
+        '10 habilidades universales nuevas y 20 íconos rediseñados.',
+        'Fichas Gachapon, cofre diario 2/24h y cartas en tienda.',
+        'Parches automáticos in-app y botón OBJ con pausa.'
       ],
       highlightsEn: [
-        'Full Level 1 visual remaster (snowy asphalt, buildings, cars, streetlamps & pines) plus refreshed in-game weapon sprites.',
-        '10 new universal level-up skills with 20 redesigned 16-bit icons and anti-repeat random rolls.',
-        'Rebalanced scalable economy (heroes from 6,000, Gachapon Tokens every 200–400 kills, 2 free daily chests with no mock ads).',
-        '16-bit hero cards on the red shop cloth (zoom + 3D flip) and Characters tab, OBJ auto-pause modal, and native Android back gesture.',
-        'Seamless in-app OTA updates, randomized loading screens with tips, and automatic background session cleanup.'
+        'Level 1 visual remaster with new 16-bit art.',
+        '10 new universal skills and 20 redesigned icons.',
+        'Gachapon Tokens, 2/24h daily chest & shop hero cards.',
+        'In-app OTA updates and auto-pause OBJ tracker.'
       ]
     },
     {
@@ -638,25 +656,19 @@
       tag: 'MAJOR UPDATE',
       localImage: './assets/branding/banner-hero.png',
       image: './assets/branding/banner-hero.png',
-      titleEs: 'Audio 16-bit, Tienda Renovada y Mejoras del Hospital',
-      titleEn: '16-Bit Soundtrack, Shop Overhaul & Hospital Updates',
-      summaryEs:
-        'Banda sonora dinámica estilo industrial synth-metal, nueva pantalla de carga propia de NOCTRA, Tienda del Mercader rediseñada con cartas en la manta y recorrido guiado, pista en sangre en 4F y fix definitivo de Nora.',
-      summaryEn:
-        'Dynamic industrial synth-metal soundtrack, custom NOCTRA loading screen, Merchant Shop overhaul with organic cards inside the cloth & guided tour, Hospital Floor 4F blood clue, and critical Nora fix.',
+      titleEs: 'Audio 16-bit, Tienda y Hospital',
+      titleEn: '16-Bit Audio, Shop & Hospital',
+      summaryEs: '',
+      summaryEn: '',
       highlightsEs: [
-        'Banda sonora dinámica estilo industrial synth-metal (menú, ciudad, oscuridad y huida) con botón de silencio.',
-        'Nueva pantalla de carga animada propia de NOCTRA y mejor ajuste de pantalla superior en Android.',
-        'Tienda del Mercader rediseñada: cartas de héroes integradas en la manta con zoom y recorrido interactivo.',
-        'Hospital Nivel 3: pista visual en sangre en el piso 4F y teclado que solo muestra dígitos descubiertos.',
-        'Fix de Nora: ya no equipa, muestra ni dispara armas principales ni recibe cartas exclusivas de arma.'
+        'Banda sonora 16-bit dinámica con botón de silencio.',
+        'Tienda del Mercader con cartas en la manta y tour guiado.',
+        'Pista en sangre en 4F y fix definitivo de Nora sin armas.'
       ],
       highlightsEn: [
-        'Dynamic industrial synth-metal soundtrack (menu, city, darkness & escape) with mute toggle.',
-        'Brand-new custom NOCTRA loading screen and improved Android top safe-area layout.',
-        'Merchant Shop overhaul: organic hero cards fitted inside the cloth with zoom and interactive guided tour.',
-        'Hospital Level 3: blood clue on floor 4F and keypad displaying only discovered digits.',
-        'Nora bug fix: she no longer equips, displays, or fires primary weapons or rolls weapon-only upgrades.'
+        'Dynamic 16-bit soundtrack with quick mute toggle.',
+        'Merchant Shop cards on the cloth + guided tour.',
+        'Hospital 4F blood clue and Nora no-weapons fix.'
       ]
     },
     {
@@ -668,21 +680,17 @@
       image: './assets/branding/news-strainzero.png',
       titleEs: 'Escape del Hospital & Strain Zero',
       titleEn: 'Hospital Escape & Strain Zero',
-      summaryEs:
-        'Descenso de 10 pisos sin linterna, arquitectura real de hospital, puzzle de códigos (// ENTER CODE \\\\), cámara de Strain Zero y huida en el Parking Lot.',
-      summaryEn:
-        '10-floor pitch-dark descent, real hospital floorplans, security code puzzle (// ENTER CODE \\\\), shattered Strain Zero lab, and Parking Lot escape.',
+      summaryEs: '',
+      summaryEn: '',
       highlightsEs: [
-        'Nivel 3 completo: 8 planos arquitectónicos únicos (8F–1F) con quirófanos, urgencias, UCI y cuartos de servidores.',
-        'Puzzle de código aleatorio de 4 dígitos (// ENTER CODE \\\\) en 4 terminales y teclado 16-bit en Piso 1F.',
-        'Laboratorio B1 de Strain Zero con tanque destrozado, rastro mutágeno y diálogo dinámico del héroe.',
-        'Estacionamiento subterráneo B2 con horda final, huida en camioneta y actualizaciones OTA dentro del juego.'
+        'Nivel 3: 10 pisos del Hospital a oscuras sin linterna.',
+        'Puzzle de código de 4 dígitos en terminales 4F–1F.',
+        'Laboratorio B1 de Strain Zero y escape en Parking B2.'
       ],
       highlightsEn: [
-        'Full Level 3: 8 unique hospital floorplans (8F–1F) with operating rooms, ER, ICU, and server bays.',
-        'Randomized 4-digit security code puzzle (// ENTER CODE \\\\) across 4 terminals and 16-bit keypad on Floor 1F.',
-        'B1 Strain Zero Laboratory with shattered containment tank, glowing green ooze trail, and dynamic dialogue.',
-        'B2 Underground Parking climax horde, pickup truck escape, and live in-game OTA updates.'
+        'Level 3: 10 pitch-dark Hospital floors with no flashlight.',
+        '4-digit security code puzzle across 4F–1F terminals.',
+        'B1 Strain Zero lab and B2 Parking Lot escape.'
       ]
     },
     {
@@ -692,23 +700,19 @@
       tag: 'NEW LEVEL',
       localImage: './assets/branding/news-rooftop.png',
       image: './assets/branding/news-rooftop.png',
-      titleEs: 'Apagón en la Azotea + Cinemática Aérea',
-      titleEn: 'Rooftop Blackout + Aerial Cutscene',
-      summaryEs:
-        'Cinemática del helicóptero con los 9 héroes, choque en la azotea del hospital, oscuridad total bajo el faro rojo y 3 generadores con gasolina 1:1.',
-      summaryEn:
-        'Helicopter aerial cutscene for all 9 heroes, hospital rooftop crash, pitch-black darkness under the red beacon, and 3 generators with 1:1 fuel logic.',
+      titleEs: 'Azotea del Hospital + Cinemática Aérea',
+      titleEn: 'Hospital Rooftop + Aerial Cutscene',
+      summaryEs: '',
+      summaryEn: '',
       highlightsEs: [
-        'Cinemática aérea a 60 FPS al completar Nivel 1 con diálogos RPG de los 9 personajes jugables.',
-        'Nivel 2: Azotea del Hospital en forma de Π, linterna rota y pulso global rojo de la antena.',
-        'Sistema estricto 1 bidón = 1 generador (60 s acumulables) y nuevo final por la puerta de la caseta.',
-        'Dificultad elevada con Corredores, Brutos resistentes y horda anti-camper a los 5 segundos.'
+        'Cinemática aérea del helicóptero con los 9 héroes.',
+        'Nivel 2: Azotea del Hospital bajo el faro rojo.',
+        '3 generadores (1 bidón = 1 generador) y horda anti-camper.'
       ],
       highlightsEn: [
-        '60 FPS helicopter cutscene after Level 1 with dynamic RPG dialogues for all 9 playable heroes.',
-        'Level 2: Π-shaped Hospital Rooftop with broken flashlight and full-map red antenna alarm pulse.',
-        'Strict 1 jerrycan = 1 generator logic (60s cumulative fueling) and stairwell door escape ending.',
-        'Raised difficulty with Sprinters, knockback-resistant Brutes, and 5-second anti-camper hordes.'
+        'Helicopter aerial cutscene with all 9 playable heroes.',
+        'Level 2: Hospital Rooftop under the red antenna beacon.',
+        '3 generators (1 jerrycan each) and anti-camper horde.'
       ]
     },
     {
@@ -720,17 +724,17 @@
       image: './assets/branding/banner-hero.png',
       titleEs: 'El Brote & Tienda del Mercader',
       titleEn: 'The Outbreak & Merchant Shop',
-      summaryEs: 'Lanzamiento inicial con Nivel 1, modo Survival infinito, 9 héroes jugables, Armería y máquina Gachapon.',
-      summaryEn: 'Initial launch with Level 1, endless Survival mode, 9 playable heroes, Armory weapons, and Gachapon machine.',
+      summaryEs: '',
+      summaryEn: '',
       highlightsEs: [
-        'Nivel 1 ("El Brote"): mantén viva la fogata 3:30 minutos hasta el rescate en helicóptero.',
-        'Modo Supervivencia infinito con oleadas progresivas y jefes cada 20 niveles.',
-        '9 héroes desbloqueables con ultimates exclusivas, Armería, Sobres de armas y Gachapon.'
+        'Nivel 1 ("El Brote") con defensa de fogata y rescate.',
+        'Modo Supervivencia infinito con jefes cada 20 niveles.',
+        '9 héroes, Armería, Sobres de armas y Gachapon.'
       ],
       highlightsEn: [
-        'Level 1 ("The Outbreak"): keep the campfire burning for 3:30 until helicopter extraction.',
-        'Endless Survival mode with escalating waves and bosses every 20 player levels.',
-        '9 unlockable heroes with unique ultimates, Wooden Wall Armory, Weapon Packs, and Gachapon.'
+        'Level 1 ("The Outbreak") bonfire defense & rescue.',
+        'Endless Survival mode with bosses every 20 levels.',
+        '9 heroes, Armory, Weapon Packs & Gachapon.'
       ]
     }
   ];
@@ -757,8 +761,7 @@
     const history = cachedNewsItems.slice(1);
 
     const fTitle = isEn ? featured.titleEn : featured.titleEs;
-    const fSummary = isEn ? featured.summaryEn : featured.summaryEs;
-    const fHighlights = ((isEn ? featured.highlightsEn : featured.highlightsEs) || []).slice(0, 5);
+    const fHighlights = ((isEn ? featured.highlightsEn : featured.highlightsEs) || []).slice(0, 4);
     const fImg = resolveNewsImg(featured);
 
     featuredSlot.innerHTML = `
@@ -777,7 +780,6 @@
             <span class="update-date">${escapeHtml(featured.date)}</span>
           </div>
           <h3 class="featured-update__title">${escapeHtml(fTitle)}</h3>
-          <p class="featured-update__summary">${escapeHtml(fSummary)}</p>
           <ul class="patch-list">
             ${fHighlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
           </ul>
@@ -797,8 +799,7 @@
     historyList.innerHTML = history
       .map((item) => {
         const title = isEn ? item.titleEn : item.titleEs;
-        const summary = isEn ? item.summaryEn : item.summaryEs;
-        const highlights = (isEn ? item.highlightsEn : item.highlightsEs) || [];
+        const highlights = ((isEn ? item.highlightsEn : item.highlightsEs) || []).slice(0, 4);
         const imgSrc = resolveNewsImg(item);
         const isOpen = openIds.has(item.id) ? ' open' : '';
 
@@ -819,7 +820,6 @@
                 <img class="pixel-art" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" loading="lazy" />
               </div>
               <div class="history-item__text">
-                <p class="history-item__desc">${escapeHtml(summary)}</p>
                 <ul class="patch-list">
                   ${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
                 </ul>
