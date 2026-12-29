@@ -1,5 +1,31 @@
 [
   {
+    "id": "v1-2-3-economy-tokens-cards-ota",
+    "version": "v1.2.3",
+    "date": "2026-12-29",
+    "tag": "MAJOR UPDATE",
+    "image": "https://gatsbyappsv-hash.github.io/Noctra/assets/branding/banner-hero.png",
+    "localImage": "./assets/branding/banner-hero.png",
+    "titleEs": "Nueva Economía, Fichas Gachapon, Cartas en Tienda y Parches In-App",
+    "titleEn": "Economy Overhaul, Gachapon Tokens, Shop Cards & In-App Updates",
+    "summaryEs": "Economía rebalanceada con techo escalable por nivel y héroes desde 6,000 monedas, nuevas Fichas de Gachapon en combate, cartas 16-bit interactivas en la manta roja con zoom y giro 3D, cofre diario 2/24h sin avisos de anuncios y parches automáticos dentro del juego.",
+    "summaryEn": "Rebalanced economy with scalable per-level coin caps and heroes starting at 6,000 coins, new combat Gachapon Tokens, interactive 16-bit hero cards on the red cloth with zoom & 3D flip, 2/24h daily chest with zero mock ads, and seamless in-app OTA updates.",
+    "highlightsEs": [
+      "Economía rebalanceada con techo escalable por nivel y personajes desde 6,000 monedas.",
+      "Nuevas Fichas de Gachapon: caen de enemigos cada 200–400 bajas (Historia y Survival).",
+      "Cartas de héroes 16-bit en la manta roja con zoom interactivo y giro 3D.",
+      "Cofre diario renovado (2 cofres gratis cada 24h, sin avisos de anuncios) y sobres ajustados.",
+      "Actualizaciones automáticas dentro del juego y nuevas pantallas de carga aleatorias."
+    ],
+    "highlightsEn": [
+      "Rebalanced economy with scalable per-level coin caps and heroes starting at 6,000 coins.",
+      "New Gachapon Tokens dropped by enemies every 200–400 kills (Story & Survival).",
+      "16-bit hero cards on the merchant's red cloth with smooth zoom and 3D flip inspection.",
+      "Daily Chest overhaul (2 free chests every 24h, mock ads removed) and rebalanced packs.",
+      "Seamless in-app OTA updates and new randomized custom NOCTRA loading screens."
+    ]
+  },
+  {
     "id": "v1-2-2-audio-shop-hospital",
     "version": "v1.2.2",
     "date": "2026-12-28",

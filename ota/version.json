@@ -1,5 +1,5 @@
 {
-  "version": "1.2.2",
-  "url": "https://gatsbyappsv-hash.github.io/Noctra/updates/noctra-web-1.2.2.zip",
-  "notes": "Audio 16-bit dinámico, nueva pantalla de carga propia, Tienda del Mercader renovada (cartas en manta + tour), pista en sangre en Hospital 4F y fix de Nora."
+  "version": "1.2.3",
+  "url": "https://gatsbyappsv-hash.github.io/Noctra/updates/noctra-web-1.2.3.zip",
+  "notes": "Economía rebalanceada con tope por nivel y héroes desde 6,000 monedas, Fichas de Gachapon en combate, cartas 16-bit en la manta con zoom y giro 3D, cofre diario 2/24h sin anuncios simulados, OTA 100% in-app y pantallas de carga aleatorias."
 }

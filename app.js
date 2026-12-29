@@ -1,22 +1,22 @@
 /**
- * NOCTRA — App Controller (v1.2.2 • Vanilla ES6, zero build steps)
+ * NOCTRA — App Controller (v1.2.3 • Vanilla ES6, zero build steps)
  * Maneja video Hero 9:16 con control de sonido, i18n (ES/EN), carrusel limpio 1-por-vista,
  * feed dinámico ./api/news.json con respaldo embebido, modal de feedback y cielo sutil.
  */
 (function () {
   'use strict';
 
-  const ASSET_VERSION = '1.2.2';
+  const ASSET_VERSION = '1.2.3';
 
   const CONFIG = window.NOCTRA_CONFIG || {
-    version: 'v1.2.2',
-    versionCode: 4,
-    releaseDate: '28 Diciembre 2026',
-    releaseDateEn: 'December 28, 2026',
-    apkSize: '29.4 MB',
+    version: 'v1.2.3',
+    versionCode: 5,
+    releaseDate: '29 Diciembre 2026',
+    releaseDateEn: 'December 29, 2026',
+    apkSize: '31.4 MB',
     androidMin: 'Android 8.0+',
-    apkDownloadUrl: './downloads/NOCTRA-v1.2.2.apk',
-    apkFileName: 'NOCTRA-v1.2.2.apk',
+    apkDownloadUrl: './downloads/NOCTRA-v1.2.3.apk',
+    apkFileName: 'NOCTRA-v1.2.3.apk',
     newsApiUrl: './api/news.json',
     heroVideoPath: './assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4',
     trailerLocalPath: './assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4',
@@ -34,7 +34,7 @@
       navGameplay: 'CAPTURAS',
       navUpdates: 'UPDATES',
       navInstall: 'INSTALAR',
-      heroBadge: 'ANDROID BETA · v1.2.2',
+      heroBadge: 'ANDROID BETA · v1.2.3',
       heroHook: 'Sobrevive a la noche. 9 héroes, oscuridad total y terror pixel art 16-bit para Android.',
       downloadPrefix: 'DESCARGAR APK',
       heroSubmeta: 'Android 8.0+ · Actualizaciones automáticas dentro del juego',
@@ -127,7 +127,7 @@
       navGameplay: 'GAMEPLAY',
       navUpdates: 'UPDATES',
       navInstall: 'INSTALL',
-      heroBadge: 'ANDROID BETA · v1.2.2',
+      heroBadge: 'ANDROID BETA · v1.2.3',
       heroHook: 'Survive the night. 9 heroes, pitch-black survival horror in 16-bit pixel art for Android.',
       downloadPrefix: 'DOWNLOAD APK',
       heroSubmeta: 'Android 8.0+ · Automatic in-app updates',
@@ -268,10 +268,10 @@
   }
 
   function hydrateConfigBindings() {
-    const versionText = CONFIG.version || 'v1.2.2';
-    const sizeText = CONFIG.apkSize || '29.4 MB';
-    const apkHref = CONFIG.apkDownloadUrl || './downloads/NOCTRA-v1.2.2.apk';
-    const apkFile = CONFIG.apkFileName || 'NOCTRA-v1.2.2.apk';
+    const versionText = CONFIG.version || 'v1.2.3';
+    const sizeText = CONFIG.apkSize || '31.4 MB';
+    const apkHref = CONFIG.apkDownloadUrl || './downloads/NOCTRA-v1.2.3.apk';
+    const apkFile = CONFIG.apkFileName || 'NOCTRA-v1.2.3.apk';
 
     document.querySelectorAll('[data-config="version"]').forEach((el) => {
       el.textContent = versionText;
@@ -600,9 +600,37 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Dynamic UPDATES / NEWS (./api/news.json?v=1.2.2 + Guaranteed Fallback)
+     4. Dynamic UPDATES / NEWS (./api/news.json?v=1.2.3 + Guaranteed Fallback)
      ------------------------------------------------------------------------ */
   let cachedNewsItems = [
+    {
+      id: 'v1-2-3-economy-tokens-cards-ota',
+      version: 'v1.2.3',
+      date: '2026-12-29',
+      tag: 'MAJOR UPDATE',
+      localImage: './assets/branding/banner-hero.png',
+      image: './assets/branding/banner-hero.png',
+      titleEs: 'Nueva Economía, Fichas Gachapon, Cartas en Tienda y Parches In-App',
+      titleEn: 'Economy Overhaul, Gachapon Tokens, Shop Cards & In-App Updates',
+      summaryEs:
+        'Economía rebalanceada con techo escalable por nivel y héroes desde 6,000 monedas, nuevas Fichas de Gachapon en combate, cartas 16-bit interactivas en la manta roja con zoom y giro 3D, cofre diario 2/24h sin avisos de anuncios y parches automáticos dentro del juego.',
+      summaryEn:
+        'Rebalanced economy with scalable per-level coin caps and heroes starting at 6,000 coins, new combat Gachapon Tokens, interactive 16-bit hero cards on the red cloth with zoom & 3D flip, 2/24h daily chest with zero mock ads, and seamless in-app OTA updates.',
+      highlightsEs: [
+        'Economía rebalanceada con techo escalable por nivel y personajes desde 6,000 monedas.',
+        'Nuevas Fichas de Gachapon: caen de enemigos cada 200–400 bajas (Historia y Survival).',
+        'Cartas de héroes 16-bit en la manta roja con zoom interactivo y giro 3D.',
+        'Cofre diario renovado (2 cofres gratis cada 24h, sin avisos de anuncios) y sobres ajustados.',
+        'Actualizaciones automáticas dentro del juego y nuevas pantallas de carga aleatorias.'
+      ],
+      highlightsEn: [
+        'Rebalanced economy with scalable per-level coin caps and heroes starting at 6,000 coins.',
+        'New Gachapon Tokens dropped by enemies every 200–400 kills (Story & Survival).',
+        "16-bit hero cards on the merchant's red cloth with smooth zoom and 3D flip inspection.",
+        'Daily Chest overhaul (2 free chests every 24h, mock ads removed) and rebalanced packs.',
+        'Seamless in-app OTA updates and new randomized custom NOCTRA loading screens.'
+      ]
+    },
     {
       id: 'v1-2-2-audio-shop-hospital',
       version: 'v1.2.2',

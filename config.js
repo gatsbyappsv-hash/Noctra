@@ -1,18 +1,18 @@
 ﻿/**
- * NOCTRA — Configuración central del sitio oficial y Updates Hub (v1.2.2)
+ * NOCTRA — Configuración central del sitio oficial y Updates Hub (v1.2.3)
  * Edita este archivo para actualizar versión, enlaces de descarga, video Hero y formulario.
  */
 window.NOCTRA_CONFIG = {
-  version: "v1.2.2",
-  versionCode: 4,
-  releaseDate: "28 Diciembre 2026",
-  releaseDateEn: "December 28, 2026",
-  apkSize: "29.4 MB",
+  version: "v1.2.3",
+  versionCode: 5,
+  releaseDate: "29 Diciembre 2026",
+  releaseDateEn: "December 29, 2026",
+  apkSize: "31.4 MB",
   androidMin: "Android 8.0+",
 
-  // Enlace directo al APK v1.2.2 compilado dentro del sitio
-  apkDownloadUrl: "./downloads/NOCTRA-v1.2.2.apk",
-  apkFileName: "NOCTRA-v1.2.2.apk",
+  // Enlace directo al APK v1.2.3 compilado dentro del sitio
+  apkDownloadUrl: "./downloads/NOCTRA-v1.2.3.apk",
+  apkFileName: "NOCTRA-v1.2.3.apk",
   newsApiUrl: "./api/news.json",
 
   // Animación vertical 9:16 protagonista del Hero
@@ -52,20 +52,20 @@ window.NOCTRA_CONFIG = {
 
   changelog: [
     {
-      es: "Banda sonora industrial 16-bit dinámica con crossfade suave, botón mute en lobby/pausa y pausa automática en segundo plano.",
-      en: "Dynamic 16-bit industrial soundtrack with smooth crossfades, lobby/pause mute button, and automatic background pause."
+      es: "Economía rebalanceada con techo escalable por nivel y personajes desde 6,000 monedas.",
+      en: "Rebalanced economy with scalable per-level coin caps and heroes starting at 6,000 coins."
     },
     {
-      es: "Nueva pantalla de carga 100% propia de la radio de emergencia + safe-area superior optimizado para Android.",
-      en: "New 100% original emergency radio loading screen + Android upper safe-area layout fix."
+      es: "Nuevas Fichas de Gachapon: caen de enemigos cada 200–400 bajas (Historia y Survival).",
+      en: "New Gachapon Tokens dropped by enemies every 200–400 kills (Story & Survival)."
     },
     {
-      es: "Tienda del Mercader renovada: cartas orgánicas dentro de la manta borgoña con zoom interior y tour guiado de 6 pasos.",
-      en: "Overhauled Merchant Shop: organic hero cards fitted inside the burgundy cloth mat with in-mat zoom and 6-step guided tour."
+      es: "Cartas de héroes 16-bit en la manta roja con zoom interactivo y giro 3D.",
+      en: "16-bit hero cards on the merchant's red cloth with smooth zoom and 3D flip inspection."
     },
     {
-      es: "Hospital Nivel 3 (pista en sangre en 4F, bloqueo de escaleras y teclado con '?') y fix definitivo de Nora sin armas.",
-      en: "Hospital Level 3 (Floor 4F blood clue, terminal stairwell locks & '?' keypad hints) and definitive Nora no-weapons fix."
+      es: "Cofre diario renovado (2 cofres gratis cada 24h, sin avisos de anuncios), sobres ajustados, actualizaciones in-app y pantallas de carga aleatorias.",
+      en: "Daily Chest overhaul (2 free chests every 24h, mock ads removed), rebalanced packs, seamless in-app OTA updates & randomized loading screens."
     }
   ]
 };
