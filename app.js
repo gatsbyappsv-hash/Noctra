@@ -13,7 +13,7 @@
     versionCode: 5,
     releaseDate: '29 Diciembre 2026',
     releaseDateEn: 'December 29, 2026',
-    apkSize: '31.4 MB',
+    apkSize: '32.0 MB',
     androidMin: 'Android 8.0+',
     apkDownloadUrl: './downloads/NOCTRA-v1.2.3.apk',
     apkFileName: 'NOCTRA-v1.2.3.apk',
@@ -269,7 +269,7 @@
 
   function hydrateConfigBindings() {
     const versionText = CONFIG.version || 'v1.2.3';
-    const sizeText = CONFIG.apkSize || '31.4 MB';
+    const sizeText = CONFIG.apkSize || '32.0 MB';
     const apkHref = CONFIG.apkDownloadUrl || './downloads/NOCTRA-v1.2.3.apk';
     const apkFile = CONFIG.apkFileName || 'NOCTRA-v1.2.3.apk';
 
@@ -604,31 +604,31 @@
      ------------------------------------------------------------------------ */
   let cachedNewsItems = [
     {
-      id: 'v1-2-3-economy-tokens-cards-ota',
+      id: 'v1-2-3-remaster-skills-economy-ota',
       version: 'v1.2.3',
       date: '2026-12-29',
       tag: 'MAJOR UPDATE',
       localImage: './assets/branding/banner-hero.png',
       image: './assets/branding/banner-hero.png',
-      titleEs: 'Nueva Economía, Fichas Gachapon, Cartas en Tienda y Parches In-App',
-      titleEn: 'Economy Overhaul, Gachapon Tokens, Shop Cards & In-App Updates',
+      titleEs: 'Nivel 1 Remasterizado, 10 Habilidades Nuevas, Economía y Parches In-App',
+      titleEn: 'Level 1 Remaster, 10 New Skills, Economy Overhaul & In-App Updates',
       summaryEs:
-        'Economía rebalanceada con techo escalable por nivel y héroes desde 6,000 monedas, nuevas Fichas de Gachapon en combate, cartas 16-bit interactivas en la manta roja con zoom y giro 3D, cofre diario 2/24h sin avisos de anuncios y parches automáticos dentro del juego.',
+        'Remaster visual completo del Nivel 1, 10 nuevas habilidades universales con 20 íconos 16-bit, nueva economía con Fichas Gachapon, cartas 16-bit en tienda y personajes, OTA 100% in-app y auto-cierre inteligente en segundo plano.',
       summaryEn:
-        'Rebalanced economy with scalable per-level coin caps and heroes starting at 6,000 coins, new combat Gachapon Tokens, interactive 16-bit hero cards on the red cloth with zoom & 3D flip, 2/24h daily chest with zero mock ads, and seamless in-app OTA updates.',
+        'Full Level 1 visual remaster, 10 new universal skills with 20 redesigned 16-bit icons, rebalanced economy with Gachapon Tokens, 16-bit hero cards in Shop & Characters, seamless in-app OTA updates, and automatic background session cleanup.',
       highlightsEs: [
-        'Economía rebalanceada con techo escalable por nivel y personajes desde 6,000 monedas.',
-        'Nuevas Fichas de Gachapon: caen de enemigos cada 200–400 bajas (Historia y Survival).',
-        'Cartas de héroes 16-bit en la manta roja con zoom interactivo y giro 3D.',
-        'Cofre diario renovado (2 cofres gratis cada 24h, sin avisos de anuncios) y sobres ajustados.',
-        'Actualizaciones automáticas dentro del juego y nuevas pantallas de carga aleatorias.'
+        'Remaster visual completo del Nivel 1 (asfalto nevado, edificios, autos, faroles y pinos 16-bit) y sprites in-game pulidos.',
+        '10 nuevas habilidades universales con 20 íconos 16-bit rediseñados y selección aleatoria anti-repetición.',
+        'Nueva economía escalable (héroes desde 6,000, Fichas Gachapon cada 200–400 bajas y 2 cofres diarios gratis sin anuncios).',
+        'Cartas 16-bit en la Tienda (manta roja con zoom y giro 3D) y en la pestaña Personajes, botón OBJ con pausa y gesto atrás nativo.',
+        'Actualizaciones automáticas dentro de la app, pantallas de carga aleatorias con consejos y auto-cierre inteligente en segundo plano.'
       ],
       highlightsEn: [
-        'Rebalanced economy with scalable per-level coin caps and heroes starting at 6,000 coins.',
-        'New Gachapon Tokens dropped by enemies every 200–400 kills (Story & Survival).',
-        "16-bit hero cards on the merchant's red cloth with smooth zoom and 3D flip inspection.",
-        'Daily Chest overhaul (2 free chests every 24h, mock ads removed) and rebalanced packs.',
-        'Seamless in-app OTA updates and new randomized custom NOCTRA loading screens.'
+        'Full Level 1 visual remaster (snowy asphalt, buildings, cars, streetlamps & pines) plus refreshed in-game weapon sprites.',
+        '10 new universal level-up skills with 20 redesigned 16-bit icons and anti-repeat random rolls.',
+        'Rebalanced scalable economy (heroes from 6,000, Gachapon Tokens every 200–400 kills, 2 free daily chests with no mock ads).',
+        '16-bit hero cards on the red shop cloth (zoom + 3D flip) and Characters tab, OBJ auto-pause modal, and native Android back gesture.',
+        'Seamless in-app OTA updates, randomized loading screens with tips, and automatic background session cleanup.'
       ]
     },
     {

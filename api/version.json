@@ -1,9 +1,9 @@
 {
   "version": "1.2.3",
   "latestWebVersion": "1.2.3",
-  "minNativeVersionCode": 2,
+  "minNativeVersionCode": 5,
   "bundleUrl": "https://gatsbyappsv-hash.github.io/Noctra/updates/noctra-web-1.2.3.zip",
   "apkUrl": "https://gatsbyappsv-hash.github.io/Noctra/downloads/NOCTRA-v1.2.3.apk",
-  "changelogEs": "Economía rebalanceada con tope por nivel y héroes desde 6,000 monedas, Fichas de Gachapon en combate, cartas 16-bit en la manta con zoom y giro 3D, cofre diario 2/24h sin anuncios simulados, OTA 100% in-app y pantallas de carga aleatorias.",
-  "changelogEn": "Rebalanced economy with per-level coin caps & heroes from 6,000 coins, combat Gachapon Tokens, 16-bit shop cards with zoom & 3D flip, 2/24h daily chest with zero mock ads, 100% in-app OTA updates & randomized loading screens."
+  "changelogEs": "Remaster visual del Nivel 1, 10 nuevas habilidades universales con 20 íconos 16-bit, nueva economía con Fichas de Gachapon, cartas 16-bit en tienda y personajes, OTA 100% in-app, pantallas de carga aleatorias con consejos y auto-cierre inteligente en segundo plano.",
+  "changelogEn": "Full Level 1 visual remaster, 10 new universal skills with 20 redesigned 16-bit icons, rebalanced economy with Gachapon Tokens, 16-bit cards in Shop & Characters, 100% in-app OTA updates, randomized loading screens with tips & automatic 5-min background cleanup."
 }

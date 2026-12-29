@@ -7,7 +7,7 @@ window.NOCTRA_CONFIG = {
   versionCode: 5,
   releaseDate: "29 Diciembre 2026",
   releaseDateEn: "December 29, 2026",
-  apkSize: "31.4 MB",
+  apkSize: "32.0 MB",
   androidMin: "Android 8.0+",
 
   // Enlace directo al APK v1.2.3 compilado dentro del sitio
@@ -52,20 +52,24 @@ window.NOCTRA_CONFIG = {
 
   changelog: [
     {
-      es: "Economía rebalanceada con techo escalable por nivel y personajes desde 6,000 monedas.",
-      en: "Rebalanced economy with scalable per-level coin caps and heroes starting at 6,000 coins."
+      es: "Remaster visual completo del Nivel 1 (asfalto nevado, edificios, autos, faroles y pinos 16-bit) y sprites in-game pulidos.",
+      en: "Full Level 1 visual remaster (snowy asphalt, buildings, cars, streetlamps & pines) plus refreshed in-game weapon sprites."
     },
     {
-      es: "Nuevas Fichas de Gachapon: caen de enemigos cada 200–400 bajas (Historia y Survival).",
-      en: "New Gachapon Tokens dropped by enemies every 200–400 kills (Story & Survival)."
+      es: "10 nuevas habilidades universales con 20 íconos 16-bit rediseñados y selección aleatoria anti-repetición.",
+      en: "10 new universal level-up skills with 20 redesigned 16-bit icons and anti-repeat random rolls."
     },
     {
-      es: "Cartas de héroes 16-bit en la manta roja con zoom interactivo y giro 3D.",
-      en: "16-bit hero cards on the merchant's red cloth with smooth zoom and 3D flip inspection."
+      es: "Nueva economía escalable (héroes desde 6,000, Fichas Gachapon cada 200–400 bajas y 2 cofres diarios gratis sin anuncios).",
+      en: "Rebalanced scalable economy (heroes from 6,000, Gachapon Tokens every 200–400 kills, 2 free daily chests with no mock ads)."
     },
     {
-      es: "Cofre diario renovado (2 cofres gratis cada 24h, sin avisos de anuncios), sobres ajustados, actualizaciones in-app y pantallas de carga aleatorias.",
-      en: "Daily Chest overhaul (2 free chests every 24h, mock ads removed), rebalanced packs, seamless in-app OTA updates & randomized loading screens."
+      es: "Cartas 16-bit en la Tienda (manta roja con zoom y giro 3D) y en la pestaña Personajes, botón OBJ con pausa y gesto atrás nativo.",
+      en: "16-bit hero cards on the red shop cloth (zoom + 3D flip) and Characters tab, OBJ auto-pause modal, and native Android back gesture."
+    },
+    {
+      es: "Actualizaciones automáticas dentro de la app, pantallas de carga aleatorias con consejos y auto-cierre inteligente en segundo plano.",
+      en: "Seamless in-app OTA updates, randomized loading screens with tips, and automatic background session cleanup."
     }
   ]
 };
