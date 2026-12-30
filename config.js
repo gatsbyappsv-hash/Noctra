@@ -1,18 +1,18 @@
 ﻿/**
- * NOCTRA — Configuración central del sitio oficial y Updates Hub (v1.2.4)
+ * NOCTRA — Configuración central del sitio oficial y Updates Hub (v1.2.5)
  * Edita este archivo para actualizar versión, enlaces de descarga, video Hero y formulario.
  */
 window.NOCTRA_CONFIG = {
-  version: "v1.2.4",
-  versionCode: 6,
-  releaseDate: "29 Diciembre 2026",
-  releaseDateEn: "December 29, 2026",
-  apkSize: "32.8 MB",
+  version: "v1.2.5",
+  versionCode: 7,
+  releaseDate: "30 Diciembre 2026",
+  releaseDateEn: "December 30, 2026",
+  apkSize: "33.2 MB",
   androidMin: "Android 8.0+",
 
-  // Enlace directo al APK v1.2.4 compilado dentro del sitio
-  apkDownloadUrl: "./downloads/NOCTRA-v1.2.4.apk",
-  apkFileName: "NOCTRA-v1.2.4.apk",
+  // Enlace directo al APK v1.2.5 compilado dentro del sitio
+  apkDownloadUrl: "./downloads/NOCTRA-v1.2.5.apk",
+  apkFileName: "NOCTRA-v1.2.5.apk",
   newsApiUrl: "./api/news.json",
 
   // Animación vertical 9:16 protagonista del Hero

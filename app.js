@@ -1,22 +1,22 @@
 /**
- * NOCTRA — App Controller (v1.2.4 • Vanilla ES6, zero build steps)
+ * NOCTRA — App Controller (v1.2.5 • Vanilla ES6, zero build steps)
  * Maneja video Hero 9:16 con control de sonido, i18n (ES/EN), carrusel limpio 1-por-vista,
  * feed dinámico ./api/news.json con respaldo embebido, modal de feedback y cielo sutil.
  */
 (function () {
   'use strict';
 
-  const ASSET_VERSION = '1.2.4';
+  const ASSET_VERSION = '1.2.5';
 
   const CONFIG = window.NOCTRA_CONFIG || {
-    version: 'v1.2.4',
-    versionCode: 6,
-    releaseDate: '29 Diciembre 2026',
-    releaseDateEn: 'December 29, 2026',
-    apkSize: '32.8 MB',
+    version: 'v1.2.5',
+    versionCode: 7,
+    releaseDate: '30 Diciembre 2026',
+    releaseDateEn: 'December 30, 2026',
+    apkSize: '33.2 MB',
     androidMin: 'Android 8.0+',
-    apkDownloadUrl: './downloads/NOCTRA-v1.2.4.apk',
-    apkFileName: 'NOCTRA-v1.2.4.apk',
+    apkDownloadUrl: './downloads/NOCTRA-v1.2.5.apk',
+    apkFileName: 'NOCTRA-v1.2.5.apk',
     newsApiUrl: './api/news.json',
     heroVideoPath: './assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4',
     trailerLocalPath: './assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4',
@@ -34,7 +34,7 @@
       navGameplay: 'CAPTURAS',
       navUpdates: 'UPDATES',
       navInstall: 'INSTALAR',
-      heroBadge: 'ANDROID BETA · v1.2.4',
+      heroBadge: 'ANDROID BETA · v1.2.5',
       heroHook: 'Sobrevive a la noche. 9 héroes, oscuridad total y terror pixel art 16-bit para Android.',
       downloadPrefix: 'DESCARGAR APK',
       heroSubmeta: 'Android 8.0+ · Actualizaciones automáticas dentro del juego',
@@ -127,7 +127,7 @@
       navGameplay: 'GAMEPLAY',
       navUpdates: 'UPDATES',
       navInstall: 'INSTALL',
-      heroBadge: 'ANDROID BETA · v1.2.4',
+      heroBadge: 'ANDROID BETA · v1.2.5',
       heroHook: 'Survive the night. 9 heroes, pitch-black survival horror in 16-bit pixel art for Android.',
       downloadPrefix: 'DOWNLOAD APK',
       heroSubmeta: 'Android 8.0+ · Automatic in-app updates',
@@ -268,10 +268,10 @@
   }
 
   function hydrateConfigBindings() {
-    const versionText = CONFIG.version || 'v1.2.4';
-    const sizeText = CONFIG.apkSize || '32.8 MB';
-    const apkHref = CONFIG.apkDownloadUrl || './downloads/NOCTRA-v1.2.4.apk';
-    const apkFile = CONFIG.apkFileName || 'NOCTRA-v1.2.4.apk';
+    const versionText = CONFIG.version || 'v1.2.5';
+    const sizeText = CONFIG.apkSize || '33.2 MB';
+    const apkHref = CONFIG.apkDownloadUrl || './downloads/NOCTRA-v1.2.5.apk';
+    const apkFile = CONFIG.apkFileName || 'NOCTRA-v1.2.5.apk';
 
     document.querySelectorAll('[data-config="version"]').forEach((el) => {
       el.textContent = versionText;

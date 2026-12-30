@@ -1,9 +1,9 @@
 {
-  "version": "1.2.4",
-  "latestWebVersion": "1.2.4",
+  "version": "1.2.5",
+  "latestWebVersion": "1.2.5",
   "minNativeVersionCode": 5,
-  "bundleUrl": "https://gatsbyappsv-hash.github.io/Noctra/updates/noctra-web-1.2.4.zip",
-  "apkUrl": "https://gatsbyappsv-hash.github.io/Noctra/downloads/NOCTRA-v1.2.4.apk",
-  "changelogEs": "Horda Remasterizada: 8 enemigos rediseñados en pixel art 16-bit chunky, Nivel 4 Autopista Congelada, cinemática final del Nivel 3 y mejoras permanentes en la Tienda.",
-  "changelogEn": "Remastered Horde: 8 chunky 16-bit enemies redesigned, Level 4 Frozen Highway, Level 3 pick-up escape cutscene & Shop Permanent Upgrades."
+  "bundleUrl": "https://gatsbyappsv-hash.github.io/Noctra/updates/noctra-web-1.2.5.zip",
+  "apkUrl": "https://gatsbyappsv-hash.github.io/Noctra/downloads/NOCTRA-v1.2.5.apk",
+  "changelogEs": "Nivel 4 Autopista Congelada reconstruido con velocímetro analógico, 8 enemigos con caminatas 6/8-frame y animaciones de muerte reales, sierra grande, dron animado, torreta inteligente en 2 piezas y animación de capa del Mercader.",
+  "changelogEn": "Rebuilt Level 4 Frozen Highway with analog speedometer, 6/8-frame walks & real death animations for all 8 enemies, large orbital saw, animated drone, 2-piece smart turret & Merchant cloak reveal."
 }
