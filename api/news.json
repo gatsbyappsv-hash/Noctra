@@ -1,5 +1,27 @@
 [
   {
+    "id": "v1-2-6-visual-arsenal-heroes-highway",
+    "version": "v1.2.6",
+    "date": "2026-12-30",
+    "tag": "MAJOR UPDATE",
+    "image": "https://gatsbyappsv-hash.github.io/Noctra/assets/banner-update.gif?v=1.2.6",
+    "localImage": "./assets/banner-update.gif?v=1.2.6",
+    "titleEs": "Arsenal Visual 360°, Héroes Animados y Autopista Congelada",
+    "titleEn": "360° Visual Arsenal, Animated Heroes & Frozen Highway",
+    "summaryEs": "Las armas cobran vida en las manos de cada héroe, el Molotov arde como fuego real y el Nivel 4 acelera bajo la tormenta.",
+    "summaryEn": "Weapons come alive in each hero's hands, Molotov pools burn with living pixel fire, and Level 4 races through the storm.",
+    "highlightsEs": [
+      "Arsenal Visual en Combate (Sistema de 2 Capas): las armas de la Armería del Mercader y las clásicas ahora se empuñan en vivo con apuntado 360°, retroceso, fogonazos y animación mecánica real al disparar.",
+      "Identidad Pixel Art Renovada: héroes con animaciones fluidas fieles al estilo chunky original de NOCTRA y rediseño completo del fuego del Molotov.",
+      "Nivel 4 — Autopista Congelada: atmósfera invernal viva, velocímetro analógico y pista musical exclusiva (bgm-highway.mp3)."
+    ],
+    "highlightsEn": [
+      "2-Layer Visual Combat Arsenal: Merchant Armory and classic weapons are held live with 360° aiming, recoil, muzzle flashes, and mechanical firing animations.",
+      "Renewed Pixel Art Identity: fluid hero animations faithful to NOCTRA's chunky 16-bit style plus a complete living fire redesign for Molotov puddles.",
+      "Level 4 — Frozen Highway: vivid winter storm atmosphere, analog speedometer HUD, and exclusive soundtrack (bgm-highway.mp3)."
+    ]
+  },
+  {
     "id": "v1-2-4-remastered-horde-enemies",
     "version": "v1.2.4",
     "date": "2026-12-29",

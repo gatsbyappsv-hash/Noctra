@@ -1,23 +1,24 @@
 /**
- * NOCTRA — App Controller (v1.2.5 • Vanilla ES6, zero build steps)
+ * NOCTRA — App Controller (v1.2.6 • Vanilla ES6, zero build steps)
  * Maneja video Hero 9:16 con control de sonido, i18n (ES/EN), carrusel limpio 1-por-vista,
  * feed dinámico ./api/news.json con respaldo embebido, modal de feedback y cielo sutil.
  */
 (function () {
   'use strict';
 
-  const ASSET_VERSION = '1.2.5';
+  const ASSET_VERSION = '1.2.6';
 
   const CONFIG = window.NOCTRA_CONFIG || {
-    version: 'v1.2.5',
-    versionCode: 7,
+    version: 'v1.2.6',
+    versionCode: 8,
     releaseDate: '30 Diciembre 2026',
     releaseDateEn: 'December 30, 2026',
-    apkSize: '33.2 MB',
+    apkSize: '37.4 MB',
     androidMin: 'Android 8.0+',
-    apkDownloadUrl: './downloads/NOCTRA-v1.2.5.apk',
-    apkFileName: 'NOCTRA-v1.2.5.apk',
-    newsApiUrl: './api/news.json',
+    apkDownloadUrl: './downloads/NOCTRA-v1.2.6.apk',
+    apkFileName: 'NOCTRA-v1.2.6.apk',
+    newsApiUrl: './api/news.json?v=1.2.6',
+    updateBannerUrl: './assets/banner-update.gif?v=1.2.6',
     heroVideoPath: './assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4',
     trailerLocalPath: './assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4',
     web3formsAccessKey: '',
@@ -34,7 +35,7 @@
       navGameplay: 'CAPTURAS',
       navUpdates: 'UPDATES',
       navInstall: 'INSTALAR',
-      heroBadge: 'ANDROID BETA · v1.2.5',
+      heroBadge: 'ANDROID BETA · v1.2.6',
       heroHook: 'Sobrevive a la noche. 9 héroes, oscuridad total y terror pixel art 16-bit para Android.',
       downloadPrefix: 'DESCARGAR APK',
       heroSubmeta: 'Android 8.0+ · Actualizaciones automáticas dentro del juego',
@@ -127,7 +128,7 @@
       navGameplay: 'GAMEPLAY',
       navUpdates: 'UPDATES',
       navInstall: 'INSTALL',
-      heroBadge: 'ANDROID BETA · v1.2.5',
+      heroBadge: 'ANDROID BETA · v1.2.6',
       heroHook: 'Survive the night. 9 heroes, pitch-black survival horror in 16-bit pixel art for Android.',
       downloadPrefix: 'DOWNLOAD APK',
       heroSubmeta: 'Android 8.0+ · Automatic in-app updates',
@@ -268,10 +269,10 @@
   }
 
   function hydrateConfigBindings() {
-    const versionText = CONFIG.version || 'v1.2.5';
-    const sizeText = CONFIG.apkSize || '33.2 MB';
-    const apkHref = CONFIG.apkDownloadUrl || './downloads/NOCTRA-v1.2.5.apk';
-    const apkFile = CONFIG.apkFileName || 'NOCTRA-v1.2.5.apk';
+    const versionText = CONFIG.version || 'v1.2.6';
+    const sizeText = CONFIG.apkSize || '37.4 MB';
+    const apkHref = CONFIG.apkDownloadUrl || './downloads/NOCTRA-v1.2.6.apk';
+    const apkFile = CONFIG.apkFileName || 'NOCTRA-v1.2.6.apk';
 
     document.querySelectorAll('[data-config="version"]').forEach((el) => {
       el.textContent = versionText;
@@ -604,6 +605,28 @@
      ------------------------------------------------------------------------ */
   let cachedNewsItems = [
     {
+      id: 'v1-2-6-visual-arsenal-heroes-highway',
+      version: 'v1.2.6',
+      date: '2026-12-30',
+      tag: 'MAJOR UPDATE',
+      localImage: './assets/banner-update.gif?v=1.2.6',
+      image: './assets/banner-update.gif?v=1.2.6',
+      titleEs: 'Arsenal Visual 360°, Héroes Animados y Autopista Congelada',
+      titleEn: '360° Visual Arsenal, Animated Heroes & Frozen Highway',
+      summaryEs: 'Las armas cobran vida en las manos de cada héroe, el Molotov arde como fuego real y el Nivel 4 acelera bajo la tormenta.',
+      summaryEn: 'Weapons come alive in each hero\'s hands, Molotov pools burn with living pixel fire, and Level 4 races through the storm.',
+      highlightsEs: [
+        'Arsenal Visual en Combate (Sistema de 2 Capas): las armas de la Armería del Mercader y las clásicas ahora se empuñan en vivo con apuntado 360°, retroceso, fogonazos y animación mecánica real al disparar.',
+        'Identidad Pixel Art Renovada: héroes con animaciones fluidas fieles al estilo chunky original de NOCTRA y rediseño completo del fuego del Molotov.',
+        'Nivel 4 — Autopista Congelada: atmósfera invernal viva, velocímetro analógico y pista musical exclusiva (bgm-highway.mp3).'
+      ],
+      highlightsEn: [
+        '2-Layer Visual Combat Arsenal: Merchant Armory and classic weapons are held live with 360° aiming, recoil, muzzle flashes, and mechanical firing animations.',
+        'Renewed Pixel Art Identity: fluid hero animations faithful to NOCTRA\'s chunky 16-bit style plus a complete living fire redesign for Molotov puddles.',
+        'Level 4 — Frozen Highway: vivid winter storm atmosphere, analog speedometer HUD, and exclusive soundtrack (bgm-highway.mp3).'
+      ]
+    },
+    {
       id: 'v1-2-4-remastered-horde-enemies',
       version: 'v1.2.4',
       date: '2026-12-29',
@@ -743,11 +766,11 @@
     if (item.localImage) return item.localImage;
     if (item.image) {
       // Convertir cualquier URL absoluta a ruta relativa local para compatibilidad /Noctra/ y local
-      const match = String(item.image).match(/assets\/branding\/[^?#]+$/i);
+      const match = String(item.image).match(/assets\/[^?#]+(?:\?[^#]+)?$/i);
       if (match) return './' + match[0];
       return item.image;
     }
-    return './assets/branding/banner-hero.png';
+    return './assets/banner-update.gif?v=' + ASSET_VERSION;
   }
 
   function renderUpdatesSection() {
@@ -761,18 +784,32 @@
     const history = cachedNewsItems.slice(1);
 
     const fTitle = isEn ? featured.titleEn : featured.titleEs;
+    const fSummary = isEn ? featured.summaryEn : featured.summaryEs;
     const fHighlights = ((isEn ? featured.highlightsEn : featured.highlightsEs) || []).slice(0, 4);
     const fImg = resolveNewsImg(featured);
+    const versionText = CONFIG.version || 'v1.2.6';
+    const sizeText = CONFIG.apkSize || '37.4 MB';
+    const apkHref = CONFIG.apkDownloadUrl || './downloads/NOCTRA-v1.2.6.apk';
+    const apkFile = CONFIG.apkFileName || 'NOCTRA-v1.2.6.apk';
 
     featuredSlot.innerHTML = `
       <article class="featured-update">
         <div class="featured-update__media">
           <img
+            id="featured-update-banner"
             class="featured-update__img pixel-art"
             src="${escapeHtml(fImg)}"
             alt="${escapeHtml(fTitle)}"
-            loading="lazy"
           />
+          <div class="featured-update__scrim" aria-hidden="true"></div>
+          <div class="featured-update__overlay">
+            <span class="badge badge--gold">${escapeHtml(featured.version)} · ${escapeHtml(featured.tag)}</span>
+            <a
+              class="featured-update__cta"
+              href="${escapeHtml(apkHref)}"
+              download="${escapeHtml(apkFile)}"
+            >⬇ APK ${escapeHtml(versionText)} (${escapeHtml(sizeText)})</a>
+          </div>
         </div>
         <div class="featured-update__body">
           <div class="featured-update__meta">
@@ -780,6 +817,7 @@
             <span class="update-date">${escapeHtml(featured.date)}</span>
           </div>
           <h3 class="featured-update__title">${escapeHtml(fTitle)}</h3>
+          ${fSummary ? `<p class="featured-update__summary">${escapeHtml(fSummary)}</p>` : ''}
           <ul class="patch-list">
             ${fHighlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
           </ul>
@@ -835,7 +873,7 @@
     // Render inmediato desde respaldo embebido: la sección JAMÁS queda vacía
     renderUpdatesSection();
     const baseApi = (CONFIG.newsApiUrl || './api/news.json').replace(/^\//, './');
-    const url = `${baseApi}?v=${ASSET_VERSION}`;
+    const url = baseApi.includes('?') ? baseApi : `${baseApi}?v=${ASSET_VERSION}`;
     fetch(url, { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {

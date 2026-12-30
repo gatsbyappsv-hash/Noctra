@@ -1,19 +1,20 @@
 ﻿/**
- * NOCTRA — Configuración central del sitio oficial y Updates Hub (v1.2.5)
+ * NOCTRA — Configuración central del sitio oficial y Updates Hub (v1.2.6)
  * Edita este archivo para actualizar versión, enlaces de descarga, video Hero y formulario.
  */
 window.NOCTRA_CONFIG = {
-  version: "v1.2.5",
-  versionCode: 7,
+  version: "v1.2.6",
+  versionCode: 8,
   releaseDate: "30 Diciembre 2026",
   releaseDateEn: "December 30, 2026",
-  apkSize: "33.2 MB",
+  apkSize: "37.4 MB",
   androidMin: "Android 8.0+",
 
-  // Enlace directo al APK v1.2.5 compilado dentro del sitio
-  apkDownloadUrl: "./downloads/NOCTRA-v1.2.5.apk",
-  apkFileName: "NOCTRA-v1.2.5.apk",
-  newsApiUrl: "./api/news.json",
+  // Enlace directo al APK v1.2.6 compilado dentro del sitio
+  apkDownloadUrl: "./downloads/NOCTRA-v1.2.6.apk",
+  apkFileName: "NOCTRA-v1.2.6.apk",
+  newsApiUrl: "./api/news.json?v=1.2.6",
+  updateBannerUrl: "./assets/banner-update.gif?v=1.2.6",
 
   // Animación vertical 9:16 protagonista del Hero
   heroVideoPath: "./assets/Animate_retro_pixel-art_ending_s…_6bb526f3_1080p.mp4",
@@ -52,16 +53,16 @@ window.NOCTRA_CONFIG = {
 
   changelog: [
     {
-      es: "Rediseño visual completo de los 8 enemigos en estilo pixel art chunky.",
-      en: "Full chunky 16-bit pixel-art redesign for all 8 enemy types."
+      es: "Arsenal Visual en Combate (Sistema de 2 Capas): armas de la Armería y clásicas empuñadas en vivo con apuntado 360°, retroceso, fogonazos y animación mecánica real al disparar.",
+      en: "2-Layer Visual Arsenal in Combat: Armory and classic weapons held live with 360° aiming, physical recoil, muzzle flashes, and real mechanical firing animations."
     },
     {
-      es: "Animaciones de movimiento, sombras de contacto y efectos de impacto pulidos.",
-      en: "Polished walk wobble, ground contact shadows, and hit-flash feedback."
+      es: "Identidad Pixel Art Renovada: héroes con animaciones fluidas fieles al estilo chunky original de NOCTRA y rediseño completo del fuego vivo del Molotov.",
+      en: "Renewed Pixel Art Identity: smooth hero animations faithful to NOCTRA's chunky 16-bit style plus a complete living fire redesign for Molotov puddles."
     },
     {
-      es: "Mayor legibilidad de la horda en oscuridad y rendimiento optimizado.",
-      en: "Sharper horde readability in darkness with optimized rendering."
+      es: "Nivel 4 — Autopista Congelada: atmósfera invernal viva, velocímetro analógico y pista musical exclusiva (bgm-highway.mp3).",
+      en: "Level 4 — Frozen Highway: vivid winter atmosphere, analog speedometer HUD, and exclusive highway soundtrack (bgm-highway.mp3)."
     }
   ]
 };

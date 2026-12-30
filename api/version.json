@@ -1,9 +1,9 @@
 {
-  "version": "1.2.5",
-  "latestWebVersion": "1.2.5",
+  "version": "1.2.6",
+  "latestWebVersion": "1.2.6",
   "minNativeVersionCode": 5,
-  "bundleUrl": "https://gatsbyappsv-hash.github.io/Noctra/updates/noctra-web-1.2.5.zip",
-  "apkUrl": "https://gatsbyappsv-hash.github.io/Noctra/downloads/NOCTRA-v1.2.5.apk",
-  "changelogEs": "Nivel 4 Autopista Congelada reconstruido con velocímetro analógico, 8 enemigos con caminatas 6/8-frame y animaciones de muerte reales, sierra grande, dron animado, torreta inteligente en 2 piezas y animación de capa del Mercader.",
-  "changelogEn": "Rebuilt Level 4 Frozen Highway with analog speedometer, 6/8-frame walks & real death animations for all 8 enemies, large orbital saw, animated drone, 2-piece smart turret & Merchant cloak reveal."
+  "bundleUrl": "https://gatsbyappsv-hash.github.io/Noctra/updates/noctra-web-1.2.6.zip",
+  "apkUrl": "https://gatsbyappsv-hash.github.io/Noctra/downloads/NOCTRA-v1.2.6.apk",
+  "changelogEs": "Arsenal Visual en 2 Capas (armas empuñadas 360° con retroceso y fogonazos), 9 héroes chibi animados, rediseño vivo del Molotov, Santa y Nora con sus estilos propios, y Nivel 4 Autopista Congelada con velocímetro analógico y música exclusiva.",
+  "changelogEn": "2-Layer Visual Arsenal (360° held weapons with recoil & muzzle flashes), 9 animated chibi heroes, living Molotov fire pool redesign, Nora & Santa signature playstyles, and Level 4 Frozen Highway with analog speedometer & exclusive music."
 }
